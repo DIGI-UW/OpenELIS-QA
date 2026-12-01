@@ -433,3 +433,38 @@ by name (OGC-1169), Label Presets content-fields editor (OGC-1218 group), menu f
 (OGC-1151), Overdue STAT alerts (OGC-1372), the `ReferredOutTests` specs (open-question 15), the
 harness vs constitution V.7 question (open-question 14).
 
+## 2026-12-01: Monthly consolidation: coverage delta since 2026-11-01
+
+Method: router re-read (`index-CxKo3av5.js`, logged out, bundle fetched directly) plus develop's
+first-parent log from 2026-11-01 to 2026-12-01 (288 commits; 122 since the last QA merge on 11-23,
+of which 20 `feat`, 63 `fix`), checked against `main` specs and `*.md` by OGC key and route. Nothing
+run. Testing is on develop 3f1f0dc6 (deployed 30 Nov); 38 further merges landed on 1 Dec.
+
+**Closed or narrowed since 2026-11-01 (QA #231 to #277):** OGC-1515 parts 1 to 4, OGC-1598, 1591,
+1587, 1600, 1608, 1609, 1613 to 1617, 1619, 1620, 1549, 1635, 1647, 1362; Runs slice 1 and the empty
+module system (OGC-1200, 1577, #241); OGC-1610 Ebola PCR coded calculated results (#257, #258, #260);
+Microbiology V2 phrase library (OGC-1383, #254); OGC-1364 validation coverage (#249). From the
+2026-11-01 list: Microbiology V2 baseline (open-question 18) and Modify Order search (OGC-1514) now
+have cases.
+
+**UNCOVERED (no case on `main`):**
+- **Legacy results routes now redirect to `/Results`** (router, 2026-12-01): nine spec files open
+  the old pages. NEEDS-GUIDANCE: open-question 20.
+- **Runs slices after slice 3** (OGC-1200, #5188, #5197, #5200, #5203). NEEDS-GUIDANCE:
+  open-question 21.
+- **Pathology prior results and staining/coverslip QC** (OGC-264, #5135, #5102). NEEDS-GUIDANCE:
+  open-question 22.
+- **Module pages under `/m/:moduleId`** once a real module ships (only the empty system is checked).
+- **Community `issue-NNNN` merges with user-facing effect**, none with a case: Active Alerts Clear
+  action and Acknowledge (#4008), admin role checks on the user endpoint (#4955, security), idle
+  timeout keeps the route mounted (#4981), patient info on the validation screen (#3923), analyzer
+  delivery Retry/Dismiss in the audit trail (#4421), site-themed home dashboard tiles (#4765),
+  imported QuestionnaireResponse for eOrders (#4982), clinical interpretation in FHIR
+  DiagnosticReport and Observation (#4964). Expected behaviour is not in an FRS for most of these;
+  NEEDS-GUIDANCE before writing expected results.
+- **Still uncovered from 2026-11-01:** Result Delivery foundation and `/SentMessages` (OGC-439,
+  open-question 16), Workplan batch print (OGC-427, open-question 17), analyzer adoption review
+  (OGC-1054, open-question 19), Modify Order opens once loaded (OGC-1543), users with the same name
+  (OGC-1545), Transifex keys for NCE and dictionary values (OGC-1507), configuration settings by
+  name (OGC-1547). Still open from 2026-10-06: OGC-1169, OGC-1372, `ReferredOutTests` (open-question 15).
+

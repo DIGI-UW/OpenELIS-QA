@@ -385,3 +385,15 @@ none of the August, September or October consolidation branches reached `main`.
 - `bug-triage.md` re-read: Jira is the source of truth and the 2-of-3 revalidation gate stands; no
   embedded status table. No change.
 
+## 2026-12-01 -- monthly consolidation (state only, no test execution)
+
+Branch `skill/consolidation-2026-12`, which merges the never-merged 2026-11 branch (08, 09 and 10
+were never merged either; 11 carried 10). The skill this repo root used to hold is now the
+openelis-qa plugin (#235, 2026-11-03), so this pass refreshed only the harness-side state files.
+Router re-read from bundle `index-CxKo3av5.js`, logged out: every legacy results page now redirects
+to `/Results` (nine spec files affected), `/m/:moduleId` and a `/qa/qi` redirect are new. Coverage
+delta in `coverage-gap-analysis.md`; open questions 20 to 22 added. Automation notes for Casey: 40
+open "Known reds: remove those that passed in run N" PRs (runs 300 to 340, since 17 Nov), none
+merged; three `qa/spec-*` branches from August still carry SPEC-DIVERGENCE flags; ST-2b still marks
+OGC-1156 as open while STW-4 records it fixed on 2026-10-08. No Jira read or written.
+

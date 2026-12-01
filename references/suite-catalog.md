@@ -403,14 +403,14 @@ answers 200 for any path, so an HTTP status never confirms a route; the router d
 at runtime (for example `/analyzers/:id/...`) don't show up as literal strings, so a route missing
 from this list is not proof it was removed. Re-extract each cycle rather than probing by hand.
 
-**Results:** `/Results` (unified worklist), `/AccessionResults`, `/PatientResults(/:patientId)`, `/LogbookResults`, `/RangeResults`, `/StatusResults`, `/AnalyzerResults`, `/result`
+**Results:** `/Results` (unified worklist), `/AnalyzerResults`. **Changed 2026-12-01:** `/result`, `/LogbookResults`, `/PatientResults`, `/AccessionResults`, `/StatusResults` and `/RangeResults` are now one route that **redirects** to `/Results`, keeping only `accessionNumber` and `patientId` from the query string. Specs that `goto()` them land on the worklist (nine spec files, listed in the 2026-12-01 status note)
 **Validation:** `/ResultValidation` (Routine; select a Test Unit to see the triage lanes), `/AccessionValidation`, `/AccessionValidationRange`, `/ResultValidationByTestDate`, `/validation`
 **Workplan:** `/Workplan`, `/Workplan/batch/:id/print` (new 2026-11-01), `/WorkplanByTest`, `/WorkplanByPanel`, `/WorkplanByPriority`, `/WorkPlanByTestSection` (only this one keeps the capital P)
 **Orders:** `/order/clinical/{enter,collect,qa}` (clinical is three steps; `/order/clinical/label` is no longer a literal, it redirects to Prepare Samples per `tests/order-workflow-steps.spec.ts`), `/order/environmental/{enter,label,qa}`, `/order/vector/{enter,label,qa,complete}` (no `collect` literal for environmental or vector in the 2026-11-01 router), `/order/enter`, `/SamplePatientEntry` (legacy), `/ModifyOrder`, `/SampleEdit`, `/SampleManagement`, `/ElectronicOrders`, `/SampleBatchEntrySetup`, `/PrintBarcode`, `/GenericSample/{Order,Edit,Import,Results}`, `/genericProgram`, `/programView/:programSampleId`
 **Patient:** `/PatientManagement/:patientId`, `/PatientHistory`, `/PatientMerge`
 **Reports:** `/Report`, `/ReportPrintQueue` (new in the 2026-11-01 router), `/SentMessages` (new 2026-11-01: Result Delivery's Sent Messages page, D-232; no suite yet), `/RoutineReport(s)`, `/StudyReport(s)`, `/TATReport`, `/LaporanHasil`, `/VectorSurveillanceReport`; generation via JSP `/api/OpenELIS-Global/ReportPrint`
 **Referrals / shipment:** `/SampleShipment` (+ `/:tab`, `/receive`, `/create-box`, `/box/:boxId`, `/reference-lab-results`, `/reports`, `/settings`). `/ReferredOutTests` is **not in the 2026-10-06 router** (no literal anywhere in the bundle; the Referred Out list now renders as a report component). UNVERIFIED logged in; the REST endpoint `/rest/ReferredOutTests` is a separate question
-**Quality (new menu):** `/qa/overview`; QC `/qa/qc/{dashboard,alerts,control-lots,manual-qc,reagent-qc,rule-config}`; QI `/qa/qi/{dashboard,amendment,callback,config,rejection,tat}`; QMS `/qa/qms/{accreditation,audit-trail,capa-register,e-signature-log,nce-register}`
+**Quality (new menu):** `/qa/overview` (`/qa/qi` redirects to `/qa/qi/dashboard`, new 2026-12-01); QC `/qa/qc/{dashboard,alerts,control-lots,manual-qc,reagent-qc,rule-config}`; QI `/qa/qi/{dashboard,amendment,callback,config,rejection,tat}`; QMS `/qa/qms/{accreditation,audit-trail,capa-register,e-signature-log,nce-register}`
 **EQA:** `/qa/eqa/{management,my-programs,my-cycles,participants,follow-up-queue,in-house,analyst-competency}`, `/qa/eqa/lab-performance/{coverage,recent}`, `/qa/eqa/provider/{schemes,follow-ups}`, `/qa/eqa/provider/cycles/:cycleId/workbench`, `/qa/eqa/provider/schemes/:schemeId/{performance,cycles/new}`, `/qa/eqa/in-house/new` (in the 2026-10-06 router); `/qa/eqa/distribution` **redirects** to `/qa/eqa/provider/schemes`. The old `/EQAManagement`, `/EQADistribution`, `/EQAParticipants`, `/EQAResults`, `/EQAOrders`, `/EQAMyPrograms` are now **redirects** into `/qa/eqa/*`
 **Analyzers:** `/analyzers`, `/analyzers/:analyzerId/mapping` and `/analyzers/:analyzerId/adoption` (both new 2026-11-01), `/analyzers/types`, `/analyzers/types/:profileId/mapping`, `/analyzers/qc/charts/:analyzerId`, `/analyzers/qc/instruments/:instrumentId`, `/analyzers/qc/control-lots/{new,:id}`; `/analyzers/qc/{db,control-lots,rule-config}` redirect to `/qa/qc/*`. `/analyzers/errors` is **gone** (retired, open-question 8)
 **NC Events:** `/NceDashboard`, `/ReportNonConformingEvent`, `/ViewNonConformingEvent`, `/NCECorrectiveAction`
@@ -418,6 +418,7 @@ from this list is not proof it was removed. Re-extract each cycle rather than pr
 **Pathology:** `/PathologyDashboard`, `/ImmunohistochemistryDashboard`, `/CytologyDashboard`, each with `…CaseView/:sampleId`
 **Microbiology:** `/Microbiology/worklist`, `/Microbiology/cases/:caseId`, `/Microbiology/whonet` (WHONET export, new 2026-10-06). The 2026-10-01 paths `/MicrobiologyWorklist` and `/MicrobiologyCaseView/:caseId` are now **redirects** to these (query string carried over)
 **Vector / environmental:** `/vector/deconvolution`, `/vector/identification`, `/VectorManualEntry`, `/EnvironmentalDashboard`
+**Module system:** `/m/:moduleId` (new 2026-12-01 read; OpenELIS module system OGC-1577, develop #4954; the shell now loads through a module-federation entry)
 **Other:** `/dashboards/management` (Management Overview, new 2026-11-01; suite `management-overview-test-cases.md`), `/Alerts`, `/Aliquot`, `/AuditTrailReport` (now a **redirect** to `/qa/qms/audit-trail`, search string kept), `/Dashboard`, `/NoteBookDashboard` (+ entry/instance forms: `/NoteBookEntryForm(/:notebookid)`, `/NoteBookInstanceEntryForm/:notebookid`, `/NoteBookInstanceEditForm/:notebookentryid`), `/NotebookSampleOrder/:notebookId(/:notebookEntryId)` (notebook sample order, RESULTS role), `/landing`
 **FHIR:** `<BASE>/api/fhir/metadata` (BUG-14: has timed out at 60s)
 
@@ -425,6 +426,20 @@ from this list is not proof it was removed. Re-extract each cycle rather than pr
 `/SystemLog`, `/Inventory` (capital I), `/Storage/samples`, `/WorkPlanByTest`, `/WorkPlanByPanel`,
 `/WorkPlanByPriority`, `/analyzers/errors`.
 
+> **Route-verification status: 2026-12-01 (monthly consolidation):** router re-read from bundle
+> `index-CxKo3av5.js` (testing redeployed 2026-11-30, develop 3f1f0dc6), logged out, by fetching the
+> bundle and reading its route and redirect declarations (147 route literals, 19 redirect pairs; the
+> count fell from 151 because six results paths became one array route). **Changed:** every legacy
+> results page (`/result`, `/LogbookResults`, `/PatientResults`, `/AccessionResults`,
+> `/StatusResults`, `/RangeResults`) redirects to `/Results` with only `accessionNumber` and
+> `patientId` carried; develop PR not identified. Specs that still `goto()` one of them:
+> `tests/order-entry.spec.ts`, `tests/reflex-testing.spec.ts`, `tests/results-entry.spec.ts`,
+> `tests/system-misc.spec.ts`, `tests/non-conforming.spec.ts`, `tests/accessibility.spec.ts`,
+> `tests/reports.spec.ts`, `tests/results-by-range.spec.ts`, `tests/performance.spec.ts`. Range,
+> status and logbook search modes need a ruling (open-question 20). **New:** `/m/:moduleId`,
+> `/qa/qi` redirect. **Unchanged:** every other route above; `/analyzers/errors`,
+> `/ReferredOutTests` and `/order/clinical/label` still absent. No screen behaviour checked.
+>
 > **Route-verification status: 2026-11-01 (monthly consolidation):** router re-read from bundle
 > `index-BmuW64ma.js` (testing redeployed since 2026-10-07), logged out, via Claude in Chrome
 > (151 route literals, 19 redirect pairs). Every route listed above is still present except as
