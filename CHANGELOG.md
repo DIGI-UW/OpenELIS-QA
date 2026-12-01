@@ -3,6 +3,54 @@
 > **2026-11-03:** the skill this changelog tracked is retired. Its successor is the openelis-qa
 > plugin (`plugin/openelis-qa/`, its own `CHANGELOG.md`). Entries below are history.
 
+## 2026-11-01 - monthly consolidation (state only, no test execution)
+
+- Merged the unmerged `skill/consolidation-2026-10` branch into this pass (none of the 08, 09 or 10
+  consolidation branches reached `main`); `suite-catalog.md` conflict resolved in favour of the
+  router-derived list, keeping main's Inventory note.
+- `references/suite-catalog.md` Section 5: router re-read from `index-BmuW64ma.js`. Clinical order
+  entry is three steps; new `/ReportPrintQueue`, `/SentMessages`, `/dashboards/management`,
+  `/analyzers/:analyzerId/{mapping,adoption}`, `/inventory/{receive,reports}`,
+  `/Workplan/batch/:id/print`; new EQA legacy redirects.
+- `coverage-gap-analysis.md`: 2026-11-01 delta against 168 develop merges.
+- `references/open-questions.md`: questions 16 to 19 (Result Delivery, Workplan batch override,
+  Microbiology V2, analyzer adoption); question 13 updated.
+- `references/validation-history.md`: dated note. `bug-triage.md` re-checked, unchanged.
+- Rebuilt `openelis-test-catalog-qa.skill`.
+
+## 2026-10-07 - consolidation task, third firing (state only, no test execution)
+
+- `references/suite-catalog.md` Section 5: re-checked against bundle `index-BrFrgJ_6.js`
+  (translations-only redeploy); added `/NotebookSampleOrder` and the `/qa/eqa/distribution` redirect.
+- `references/validation-history.md`: dated note. Rebuilt `openelis-test-catalog-qa.skill`.
+
+## 2026-10-06 - monthly consolidation top-up (state only, no test execution)
+
+- `references/suite-catalog.md` Section 5: router re-read from `index-CeaYeajT.js`. Microbiology
+  moved to `/Microbiology/*` (old paths redirect), `/AuditTrailReport` redirects to
+  `/qa/qms/audit-trail`, `/ReferredOutTests` gone, three EQA routes added.
+- `coverage-gap-analysis.md`: 2026-10-06 delta (closed by #197/#202/#203/#204; new uncovered:
+  WHONET export, validation search, critical acknowledgement, Prepare Samples refer-out and labels,
+  Label Presets editor, retired legacy pages; stale `test.fail()` markers for OGC-1156/1157).
+- `references/open-questions.md`: questions 14 (constitution V.7 Test Isolation vs this harness)
+  and 15 (Referred Out Tests route).
+- `references/validation-history.md`: dated note. `bug-triage.md` re-checked, unchanged.
+- Rebuilt `openelis-test-catalog-qa.skill`.
+
+## 2026-10-01 - monthly consolidation (state only, no test execution)
+
+- `references/suite-catalog.md` Section 5 rewritten from the shipped router (bundle
+  `index-DDcS0cc-.js`): EQA and QC now under `/qa/*` with redirects from the old paths, a new
+  Quality menu, Microbiology and vector routes, `/Storage/:resource`, `/analyzers/errors` gone, and
+  a "not routes" list. Supersedes the 2026-07-01 presumed-valid patterns (the 2026-08 branch that
+  rebuilt them was never merged).
+- `coverage-gap-analysis.md`: 2026-10-01 delta (7 uncovered areas, 6 thin).
+- `references/open-questions.md`: questions 9 to 13 (micro lifecycle, pressing Release all clear,
+  blank-sex range display, freshness-manifest build stamps, missing analyzer profiles).
+- `references/validation-history.md`: dated note. `bug-triage.md` re-checked: Jira stays the
+  source of truth and the 2-of-3 revalidation gate stands; no status table re-added.
+- Rebuilt `openelis-test-catalog-qa.skill`.
+
 
 ## 2026-09-21 - the silent-save contract; Label Presets write coverage (testing 3.2.2.0)
 
