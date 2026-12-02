@@ -102,4 +102,66 @@ test.describe('Referral results returned over FHIR', () => {
     test.fail();
     expect(status, 'Accept succeeds').toBe(204);
   });
+
+  // OGC-1742 (2 Dec 2026). The reference lab returns a coded answer as a CodeableConcept.
+  // RET-CODED: first coding LOINC LA11883-8, second coding the local text NOT DETECTED.
+  // RET-CODECTL (control): the local coding only. Both on a coded test whose answers are
+  // MTB DETECTED and NOT DETECTED. Bundles: scripts/fhir-sim/coded-return.py. Tags may carry a
+  // run suffix (RET-CODED-1202), so these match on a pattern.
+  async function findTagged(page: Page, re: RegExp): Promise<{ row: Row; where: string } | null> {
+    for (const v of ['returned', 'history', 'outstanding'] as const) {
+      const row = (await view(page, v)).find(r => re.test(r.requestor ?? ''));
+      if (row) return { row, where: v };
+    }
+    return null;
+  }
+
+  async function storedResult(page: Page, accession: string): Promise<string> {
+    await page.goto(`${BASE}/Results`, { waitUntil: 'domcontentloaded', timeout: 180_000 });
+    const search = page.getByPlaceholder(/Search by lab number/i);
+    await search.fill(accession);
+    await search.press('Enter');
+    const row = page.getByRole('row').filter({ hasText: accession }).first();
+    await expect(row, `results row for ${accession}`).toBeVisible({ timeout: 60_000 });
+    // Read the Result cell only: the Reference Range cell shows the normal answer, and an
+    // unanswered coded result is a dropdown whose text lists every answer.
+    const col = (await page.getByRole('columnheader').allInnerTexts()).findIndex(h => h.trim() === 'Result');
+    expect(col, 'Results table has a Result column').toBeGreaterThan(-1);
+    const cell = row.getByRole('cell').nth(col);
+    const select = cell.locator('select');
+    if (await select.count()) {
+      return select.first().evaluate(el => {
+        const s = el as HTMLSelectElement;
+        return s.selectedIndex >= 0 && s.value ? s.options[s.selectedIndex].text : '';
+      });
+    }
+    return (await cell.innerText()).trim();
+  }
+
+  async function acceptIfWaiting(page: Page, hit: { row: Row; where: string }) {
+    if (hit.where !== 'returned') return;
+    const put = page.waitForResponse(r => r.url().endsWith(`/referrals/${hit.row.id}/accept`));
+    await page.getByText(/Returned — needs action/).first().click();
+    await page.getByRole('row').filter({ hasText: hit.row.labNumber }).getByRole('button', { name: 'Accept' }).click();
+    expect((await put).status(), 'Accept succeeds').toBe(204);
+  }
+
+  test('TC-RRET-08: a coded answer carrying only the local coding is stored (control)', async ({ page }) => {
+    const hit = await findTagged(page, /RET-CODECTL(-\w+)?$/);
+    test.skip(!hit || hit.where === 'outstanding', 'RET-CODECTL fixture not returned on this instance');
+    await acceptIfWaiting(page, hit!);
+    expect(await storedResult(page, hit!.row.labNumber), 'the stored answer').toBe('NOT DETECTED');
+  });
+
+  test('TC-RRET-07: a coded answer whose first coding is LOINC is stored, not finalized empty (OGC-1742)', async ({ page }) => {
+    const hit = await findTagged(page, /RET-CODED(-\w+)?$/);
+    test.skip(!hit || hit.where === 'outstanding', 'RET-CODED fixture not returned on this instance');
+    if (hit!.where === 'returned') {
+      expect(hit!.row.results?.[0]?.value ?? '', 'the Returned card shows the answer').toMatch(/not detected/i);
+    }
+    await acceptIfWaiting(page, hit!);
+    const text = await storedResult(page, hit!.row.labNumber);
+    test.fail(true, 'OGC-1742: only the first coding is matched, so the test is finalized empty');
+    expect(text, 'the stored answer').toBe('NOT DETECTED');
+  });
 });
