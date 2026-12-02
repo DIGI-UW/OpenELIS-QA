@@ -88,8 +88,9 @@ test.describe('Add Order defaults (UTC+10)', () => {
   });
 
   test('TC-TZ-05: Reception Time defaults to the local clock', async () => {
-    // FLIP-WHEN-FIXED (R52). Observed 2026-09-27: 08:50 pre-filled at 18:52 local (UTC).
-    test.fail();
+    // RETIRED 2026-12-01 by RULINGS R-01: defaults follow the server clock, not the browser's.
+    // Was FLIP-WHEN-FIXED (R52). Observed 2026-09-27: 08:50 pre-filled at 18:52 local (UTC).
+    test.skip(true, 'Retired by RULINGS R-01 (dates follow the server time zone)');
     const mins = (hm: string) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
     const diff = Math.abs(mins(defaultReception) - mins(localAtStep));
     expect(Math.min(diff, 1440 - diff), `pre-filled ${defaultReception} vs local ${localAtStep}`).toBeLessThanOrEqual(3);
@@ -103,8 +104,9 @@ test.describe('Add Order defaults (UTC+10)', () => {
   });
 
   test('TC-TZ-02: Order Programs shows the received date the order was saved with', async ({ page }) => {
-    // FLIP-WHEN-FIXED (R48). Observed 2026-09-27: orders received after 14:00 local listed as the next day.
-    test.fail();
+    // RETIRED 2026-12-01 by RULINGS R-01: the day follows the server clock, not the browser's.
+    // Was FLIP-WHEN-FIXED (R48). Observed 2026-09-27: orders received after 14:00 local listed as the next day.
+    test.skip(true, 'Retired by RULINGS R-01 (dates follow the server time zone)');
     await page.goto(`${BASE}/genericProgram`, { waitUntil: 'domcontentloaded' });
     const search = page.getByPlaceholder(/Accession/i).first();
     await search.fill(labNo);

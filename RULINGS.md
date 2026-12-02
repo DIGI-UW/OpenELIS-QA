@@ -12,13 +12,15 @@ to contradict a row, ask Casey which stands; do not pick one yourself.
 
 | Id | Ruling | Since |
 |---|---|---|
-| R-01 | App time follows the **server time zone**. Dates or times shifted by the server zone are never a bug. An admin setting for a lab time zone is designed. | 2026-11-02 |
+| R-01 | **All dates and times follow the server time zone**: display, defaults (such as a pre-filled Reception Time) and the day a record is filed under. Dates or times shifted by the server zone, or differing from the browser clock, are never a bug. A way to set the server time zone easily is being built. | 2026-11-02, 12-01 |
 | R-02 | Each country runs its own server, so relying on the server time zone is acceptable. | 2026-10 |
 | R-03 | Duplicate-patient-ID behaviour is a **lab setting** (labs can configure OpenELIS to refuse a second patient with the same ID), not a regression. | 2026-10-02 |
 | R-04 | Saved export configurations are **shared across users** by intent. Missing duplicate-name prompt, the 20-report limit and no rename are accepted gaps. | 2026-10-02, 10-22 |
 | R-05 | An order with no tests may be saved on Enter Order and finished later, but must not show on Results entry. "Save and exit" with a test-less sample is by design. | 2026-11-02 |
 | R-06 | Questioning an out-of-valid-range value at Save, rather than on leaving the field, is acceptable. | 2026-10-22 |
 | R-07 | Testing instances are disposable. Seeding QA data there is expected; leave useful seed data in place. | 2026-09 |
+| R-08 | Missing translations (French, Spanish and others) for **frontend** strings in an unmerged PR are not a bug: CI blocks edits to the language files and Transifex fills them after merge. Re-check after merge and a Transifex pull. Backend `message_*.properties` text (printed reports, emails) is added by hand in the PR and stays a finding when missing. | 2026-12-01 |
+| R-09 | The patient report results column is headed **"Normal Range"** (`label.results.range`, #4716), not "Reference Range". | 2026-12-01 |
 
 ## Findings go to a redesign, not a ticket
 
@@ -52,6 +54,8 @@ to contradict a row, ask Casey which stands; do not pick one yourself.
 | R-35 | Install | Install the latest release; every release ships an offline package; the online install staying on develop images is fine; recommend the latest Ubuntu LTS. | 2026-10-09 |
 | R-36 | Calculated results | A coded calculated result (OGC-1610 Ebola and Marburg RESULT) works like every other calculated value: an empty result is calculated from its inputs and recalculates when they change; a result entered or edited by hand is kept and not overwritten (as TC-CALCI-04 to 06). Hand entry of RESULT is allowed. Answers OGC-1610 open question 5; corrects the first wording of 18 Nov. | 2026-11-18 |
 | R-37 | Analyzers (OGC-1057) | Guided setup cannot finish until every switched-on assay and its results are mapped, marked "Do not receive", or the assay is switched off. The Verify step must say so (not "You can confirm and connect"). Connecting first and mapping from real traffic is OGC-1573. Unmapped results that do arrive are held and mapped later on the analyzer's mapping page. | 2026-11-18 |
+| R-38 | Microbiology v3 default AST panels (OGC-1528) | Accepted as built: one default panel per organism, chosen by Default for (species, then genus, then lab group), set in the panel file or on the AST panels page. No sample-type targeting or Default switch. Not a finding against R-01, AC-R-01 or AC-R-02. | 2026-12-01 |
+| R-39 | Referral rejected (OGC-1270) | The REFERRAL_REJECTED_NEEDS_RECOLLECTION clinician notification ships switched on. | 2026-12-01 |
 
 ## Release calls
 
@@ -62,6 +66,8 @@ to contradict a row, ask Casey which stands; do not pick one yourself.
 | R-42 | Attachments JPEG/PNG/PDF up to 10 MB, HTTP backup receiver removed, SVG logos no longer served, study CSVs need Reports access: all OK as they are. | 2026-11-02 |
 | R-43 | The release go/no-go verdict is Casey's call. QA writes what blocks a cut and what flips it to GO. | 2026-10-15 |
 | R-44 | Runs (OGC-1200): the /AnalyzerResults redirect and the menu retirement ship with slice 3 (Accept on the run view), not slice 1. Until then the old import page stays reachable and is not a finding. | 2026-11-05 |
+| R-45 | A pathology or cytology case that can be released to Completed with no findings (R51, TC-PATHW-03) is OK for now: the stage gating was changed on purpose. Keep it on the list for final release testing; not a ticket. | 2026-12-01 |
+| R-46 | Panel domain upgrade (OGC-1599): the upgrade re-derives existing panels' domains only. Existing vector tests may stay Clinical on upgraded sites; new installs are what matter. | 2026-12-01 |
 
 ## Who gets a ticket
 
