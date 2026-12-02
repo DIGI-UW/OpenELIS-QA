@@ -88,8 +88,9 @@ test.describe('Validation review panel provenance', () => {
   });
 
   test('TC-TZ-06: "Entered on" shows the local time the result was saved', async ({ page }) => {
-    // FLIP-WHEN-FIXED (R55). Observed 2026-09-27 at UTC+10: 09:12 shown for a 19:12 save.
-    test.fail();
+    // RETIRED 2026-12-01 by RULINGS R-01: times follow the server clock, not the browser's.
+    // Was FLIP-WHEN-FIXED (R55). Observed 2026-09-27 at UTC+10: 09:12 shown for a 19:12 save.
+    test.skip(true, 'Retired by RULINGS R-01 (dates follow the server time zone)');
     const text = await (await openReviewPanel(page)).innerText();
     const shown = (text.match(/Entered on\s*\n?\s*\d{2}\/\d{2}\/\d{4}\s+(\d{2}:\d{2})/) ?? [])[1] ?? '';
     const mins = (hm: string) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
