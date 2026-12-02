@@ -41,5 +41,8 @@ One card per finding. Casey reads the card, not your reasoning, so it must stand
 
 The plugin refuses `createJiraIssue` when the description lacks a **QA checks** section with all
 six lines (Confirmed, Searched, Rulings, Spec, Build, Not checked) filled in. When the section is
-complete it asks Casey to approve the create. If Casey says "file it" for a finding whose card
-you have not written, write the card first.
+complete it asks Casey to approve the create, unless his last message asked for a batch ("file
+all the bugs", "file them", "go ahead with all of these"): that ask approves every ticket in it, so
+file them one after another without stopping. If Casey says "file it" for a finding whose card you
+have not written, write the card first. Review sub-tasks under OGC-1271 (openelis-docs) need no
+card.

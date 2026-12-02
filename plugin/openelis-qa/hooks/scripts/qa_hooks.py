@@ -4,6 +4,7 @@
 Subcommands (each reads the hook's JSON from stdin):
   session-start    print the QA context reminder
   jira-create      gate createJiraIssue on a complete "QA checks" section, then ask Casey
+                   (no ask when his last message asked for a batch, e.g. "file all the bugs")
   git-guard        refuse `git add -A` / `git add .` / force pushes in the public QA repo
   tracker-reminder on Stop, ask once for a tracker update after Jira or QA-repo writes
 
@@ -24,6 +25,7 @@ CARD_LINES = ["Confirmed", "Searched", "Rulings", "Spec", "Build", "Not checked"
 PLACEHOLDER = re.compile(r"^\s*(tbd|todo|\?+|-|\.\.\.|<.*>)\s*$", re.I)
 JIRA_WRITE = re.compile(r"(createJiraIssue|editJiraIssue|transitionJiraIssue|addCommentToJiraIssue)$")
 QA_REPO = re.compile(r"openelis-qa", re.I)
+DOCS_REVIEW_PARENT = "OGC-1271"
 
 
 def read_input() -> dict:
@@ -48,6 +50,57 @@ def session_start(_: dict) -> None:
     path = os.path.join(ROOT, "hooks", "context.md")
     with open(path, encoding="utf-8") as f:
         sys.stdout.write(f.read())
+
+
+# ---------------------------------------------------------------- batch approval
+# Casey's standing rule (2 Dec 2026): when he explicitly asks for a batch ("file all the bugs",
+# "assign the review tasks", "publish them all"), that ask approves every item in it. The gate
+# still checks each call; only the per-item "ask" is skipped. Anything else still asks.
+BATCH_VERB = r"(?:file|create|raise|assign|publish|clear|label|promote|approve|go ahead with)"
+BATCH_SET = r"(?:all|every|each|them|these|those|the rest|everything|both|the batch|the lot)"
+BATCH_ASK = [
+    re.compile(r"\b" + BATCH_VERB + r"\b[^.?!\n]{0,60}?\b" + BATCH_SET + r"\b", re.I),
+    re.compile(r"\b(?:yes|ok|okay)\s+to\s+all\b|\ball\s+of\s+(?:them|these|those)\b", re.I),
+]
+BATCH_NO = re.compile(r"\b(?:don'?t|do not|never|not yet|hold off|wait|stop|only (?:one|the first))\b", re.I)
+REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
+
+
+def last_user_text(transcript_path: str) -> str:
+    """Text of the last message Casey typed (tool results and system reminders skipped)."""
+    last = ""
+    try:
+        with open(transcript_path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    d = json.loads(line)
+                except Exception:
+                    continue
+                if d.get("type") != "user" or d.get("isMeta"):
+                    continue
+                content = (d.get("message") or {}).get("content")
+                if isinstance(content, str):
+                    parts = [content]
+                elif isinstance(content, list):
+                    if any(isinstance(i, dict) and i.get("type") == "tool_result" for i in content):
+                        continue
+                    parts = [i.get("text") or "" for i in content
+                             if isinstance(i, dict) and i.get("type") == "text"]
+                else:
+                    continue
+                text = REMINDER.sub("", "\n".join(parts)).strip()
+                if text:
+                    last = text
+    except Exception:
+        return ""
+    return last
+
+
+def batch_approved(data: dict) -> bool:
+    text = last_user_text(str(data.get("transcript_path") or ""))
+    if not text or BATCH_NO.search(text):
+        return False
+    return any(rx.search(text) for rx in BATCH_ASK)
 
 
 # ---------------------------------------------------------------- jira-create
@@ -96,6 +149,14 @@ def jira_create(data: dict) -> None:
     ti = data.get("tool_input") or {}
     summary = str(ti.get("summary") or "")
     description = adf_text(ti.get("description") or "")
+    extra0 = ti.get("additional_fields") or {}
+    parent = ti.get("parent") or extra0.get("parent") or ""
+    parent = parent.get("key", "") if isinstance(parent, dict) else str(parent)
+    if parent.upper() == DOCS_REVIEW_PARENT:
+        # openelis-docs review sub-task, not a QA finding: no filing card applies.
+        if batch_approved(data):
+            pre_tool("allow", "openelis-qa: docs review sub-task covered by Casey's batch ask.")
+        return
     problems = check_card(description)
     extra = ti.get("additional_fields") or {}
     labels = extra.get("labels") or []
@@ -109,6 +170,9 @@ def jira_create(data: dict) -> None:
                  ". Write the filing card first (qa-file-bug skill, references/filing-card.md) "
                  "and put its QA checks section at the end of the description: "
                  + ", ".join(f"{n}:" for n in CARD_LINES) + ".")
+        return
+    if batch_approved(data):
+        pre_tool("allow", f"openelis-qa: card complete; covered by Casey's batch ask. Creating \"{summary[:120]}\".")
         return
     pre_tool("ask", f"Casey approves every QA ticket. Create \"{summary[:120]}\"?")
 

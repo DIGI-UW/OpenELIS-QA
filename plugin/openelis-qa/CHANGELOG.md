@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-02)
+
+- Jira filing gate: no per-ticket prompt when Casey's last message asked for a batch ("file all
+  the bugs", "file them", "go ahead with all of these"). The card check still runs on every
+  ticket; a single "file it", or a message with "don't", "wait" or "hold off", still asks.
+- Review sub-tasks under OGC-1271 (openelis-docs) no longer need a QA filing card.
+
 ## 0.1.0 (2026-11-03)
 
 First version. Replaces the `openelis-test-catalog-qa` skill (last installed 28 Sep, with three
