@@ -124,6 +124,9 @@ test.describe('Lab unit visibility — choosers vs viewers (OGC-189)', () => {
   });
 
   test('G-2: [FLIP-WHEN-FIXED] the filtering is inverted — the VIEWER hides inactive units while the CHOOSER offers them', async ({ page }) => {
+    // RETIRED 2026-12-01 by RULINGS R-47: an inactive unit must stay visible only while it holds
+    // pending work; catalog content alone does not require it. TO-5 (orderability semantics) checks R-47.
+    test.skip(true, 'Retired by RULINGS R-47 (TO-5 checks pending work instead)');
     // One test for the inversion itself, because the two halves only make sense together.
     // 2026-10-08: CI run 126 failed this on a fresh stack that has NO inactive lab unit, where
     // both halves read false; locally (with inactive units) it still holds. The precondition
@@ -261,6 +264,9 @@ test.describe('Lab unit visibility — choosers vs viewers (OGC-189)', () => {
   });
 
   test('G-4: [GUARDRAIL] no lab unit holding content is hidden from every viewer at once', async ({ page }) => {
+    // RETIRED 2026-12-01 by RULINGS R-47: an inactive unit must stay visible only while it holds
+    // pending work; catalog content alone does not require it. TO-5 (orderability semantics) checks R-47.
+    test.skip(true, 'Retired by RULINGS R-47 (TO-5 checks pending work instead)');
     // The self-cleaning property the design relies on: a unit may leave the viewers only once
     // it holds nothing. Read-only, and it passes today because all 22 inactive units are empty.
     await goAdmin(page);

@@ -243,52 +243,49 @@ test.describe('Orderability semantics — active vs orderable', () => {
     ).toEqual([]);
   });
 
-  test('TO-5: [GUARDRAIL] work in a lab unit stays reachable for completion — the Results Lab Unit filter must not hide a unit that holds tests', async ({ page }) => {
+  test('TO-5: [GUARDRAIL] work in a lab unit stays reachable for completion — the Results Lab Unit filter must offer an inactive unit while it holds pending work', async ({ page }) => {
     // Casey's invariant: "ALL tests should be able to be completed, and the historical data
-    // viewed, regardless of these settings."
+    // viewed, regardless of these settings." Ruling R-47 (2026-12-01): an inactive lab unit
+    // stays in the Results filter while it still holds open work, and drops out once it has none.
     //
-    // Measured 2026-09-02: the unified /Results Lab Unit filter offers 13 options for 34 lab
-    // units — the 12 ACTIVE ones plus a blank. All 22 inactive units are hidden. That is
-    // harmless today only because every inactive unit happens to hold zero tests, so there is
-    // no in-flight work behind the hidden entries.
-    //
-    // This test asserts the INVARIANT rather than the current option list: either no inactive
-    // unit holds tests, or the filter offers inactive units too. OGC-189's deactivation cascade
-    // is what will break it — deactivate a populated unit and its pending analyses become
-    // unreachable from the worklist that exists to finish them. When that happens, this fails.
+    // Rewritten 2026-12-02. The earlier version counted catalog tests (testCount), not pending
+    // work, and read <option> elements from a control that is now a Carbon combobox, so it read
+    // an empty list and failed on a unit holding one catalog test and no pending results.
+    // Checked on testing 2026-12-02: QA unit 403 deactivated with 5 pending results stayed in
+    // the filter (restored afterwards).
     await page.goto(`${BASE}/Results`);
     await page.waitForFunction(() => !!localStorage.getItem('CSRF'), null, { timeout: 15000 });
 
     const filter = page.locator('#unifiedResultsLabUnit');
-    // Wait for the control before deciding to skip. waitForFunction(CSRF) resolves before React
-    // has finished rendering, so an immediate count() made this GUARDRAIL skip ITSELF on some
-    // runs — and a skipped test reads as green, so the guardrail silently was not checked.
-    // Observed 2026-09-02: TO-5 skipped on every run until this was fixed; G-2/G-4 skipped
-    // intermittently. Only skip when the route is genuinely off.
     await filter.waitFor({ state: 'attached', timeout: 15000 }).catch(() => {});
     test.skip((await filter.count()) === 0, 'unified results route is off on this instance');
 
-    const offered = await filter.locator('option').evaluateAll((os) =>
-      os.map((o) => (o as HTMLOptionElement).text.trim()).filter(Boolean),
-    );
     const units = await labUnits(page);
-    const inactiveWithTests = units.filter((u) => !u.isActive && u.testCount > 0);
-    const inactiveOffered = units.filter((u) => !u.isActive && offered.includes(u.name));
+    const inactiveWithWork: { name: string; pending: number }[] = [];
+    for (const u of units.filter((x) => !x.isActive)) {
+      const r = await api(page, `/LogbookResults?testSectionId=${u.id}`);
+      expect(r.lapsed, 'harness session is still authenticated').toBe(false);
+      const pending = ((r.body?.testResult as any[]) || []).length;
+      if (pending > 0) inactiveWithWork.push({ name: u.name, pending });
+    }
 
-    if (inactiveWithTests.length === 0) {
-      // Today's state. Recorded explicitly so the test documents WHY it is passing.
-      expect(
-        inactiveWithTests.map((u) => u.name),
-        'no inactive lab unit holds tests, so hiding inactive units from the filter strands nothing',
-      ).toEqual([]);
+    if (inactiveWithWork.length === 0) {
+      // Nothing in flight behind an inactive unit: the filter may hide every inactive unit.
+      expect(inactiveWithWork, 'no inactive lab unit holds pending work').toEqual([]);
       return;
     }
 
+    await filter.click();
+    const listbox = page.getByRole('listbox').last();
+    await listbox.waitFor({ state: 'visible', timeout: 10000 });
+    const offered = (await listbox.getByRole('option').allInnerTexts()).map((t) => t.trim());
+    await page.keyboard.press('Escape');
+
+    const missing = inactiveWithWork.filter((u) => !offered.includes(u.name));
     expect(
-      inactiveOffered.length,
-      `GUARDRAIL BREACH: ${inactiveWithTests.map((u) => `${u.name} (${u.testCount} tests)`).join(', ')} ` +
-        'are inactive but still hold tests, and the Results Lab Unit filter does not offer them — ' +
-        'any in-flight analysis in those units cannot be reached from the worklist meant to complete it',
-    ).toBeGreaterThan(0);
+      missing.map((u) => `${u.name} (${u.pending} pending)`),
+      'GUARDRAIL BREACH: inactive lab units with pending work are not offered in the Results Lab Unit filter, ' +
+        'so that work cannot be reached from the worklist meant to complete it',
+    ).toEqual([]);
   });
 });
