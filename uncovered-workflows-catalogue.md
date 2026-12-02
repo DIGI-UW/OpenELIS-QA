@@ -531,6 +531,32 @@ Reference Lab Results > Enter result opens Results for the referred analysis. **
 One referral covering two tests; the reference lab returns one result and marks the other not performed. Not run yet: `createDispatchedReferral` seeds one test per referral, and setReferralResult carries "TODO make this work for multiple service requests". Manual. **Criterion:** CROSS-LINK.
 
 
+### TC-RRET-07: A coded answer whose first coding is LOINC is stored, not finalized empty
+RET-CODED: the Observation's CodeableConcept has LOINC LA11883-8 first and the local text NOT DETECTED second; the Returned card reads "MTB not detected". **Today:** Accept 204 and the referred test is Results final with an empty result: only the first coding's code is compared, literally, with the dictionary text (OGC-1742; seen 2 Dec 2026 on testing 18a90f51, 2600043L). Bundles: `scripts/fhir-sim/coded-return.py`. Automated (test.fail). **Criterion:** CROSS-LINK.
+
+### TC-RRET-08: A coded answer carrying only the local coding is stored
+RET-CODECTL: the same answer with only the local coding NOT DETECTED. Stored as NOT DETECTED (2600043M). Control for TC-RRET-07. Automated. **Criterion:** CROSS-LINK.
+
+## Analyzer coded results that match no answer (TC-ANCF)
+
+An analyzer code bound to a coded test with no answer mappings (the shipped GeneXpert default for MTB on Xpert MTB/RIF). A call that is not an exact answer text is stored as whichever answer row comes first (OGC-1740; RULINGS R-33, R-37). `tests/analyzer-coded-fallback.spec.ts` reads fixture orders named in ANCF_ACCESSIONS and skips when absent; the fixture needs the Bridge (`scripts/analyzer-sim/send-genexpert-astm.py`), so CI skips it.
+
+### TC-ANCF-01: GeneXpert "MTB NOT DETECTED" is stored as sent, or held for mapping
+**Today:** saved as MTB DETECTED and waiting in Validation with no warning (2600042H, 2600043P, testing 2 Dec 2026). Automated (test.fail). **Criterion:** CROSS-LINK.
+
+## Critical alerts from Validation's Modify (TC-VMCA)
+
+A value saved into the critical range must reach the Alerts dashboard whichever screen saved it (AlertType CRITICAL_RESULT). `tests/validation-modify-critical-alert.spec.ts` seeds its own test (normal 3.5 to 5.1, critical below 2.5 or above 6.5) and two Serum orders.
+
+### TC-VMCA-00: Seed a test with critical bounds and two orders
+Setup case; order A gets 4.2 at Results Entry. Automated. **Criterion:** PERSIST.
+
+### TC-VMCA-01: A critical value typed on Results Entry creates a Critical Result alert
+Order B, 7.1 with the acknowledgement: the CRITICAL_RESULT alert names the order. Works. Automated. **Criterion:** CROSS-LINK.
+
+### TC-VMCA-02: A value changed into the critical range by Validation Modify creates a Critical Result alert
+Order A, Modify 4.2 to 7.1 with the acknowledgement. **Today:** no alert, before or after release (OGC-1743; testing 3f1f0dc6, 2600042F). Automated (test.fail). **Criterion:** CROSS-LINK.
+
 ## Patient configuration on open screens (TC-PCFG)
 
 From Casey's report (2026-09-28): a National ID was demanded while editing a patient although it was switched off in admin. `tests/patient-config-stale.spec.ts`; release-qa-3.2.3 R97.
