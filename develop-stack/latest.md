@@ -1,15 +1,15 @@
-# develop-stack: develop `cf7966aa`
+# develop-stack: develop `79b82596`
 
-test(reports): expect the Normal Range column heading in the patient PDF (#5299)
+HBM to JPA Annotations: for SourceOfSample and StatusOfSample.java (#4063)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/46784118700 · TZ UTC · 2026-12-02T03:10:31.257Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/47005821765 · TZ Pacific/Port_Moresby · 2026-12-03T03:18:11.383Z
 
-**13 NEW FAILURE(S)**: 102 failing = 89 known + 13 new; 5 known reds now pass.
+**13 NEW FAILURE(S)**: 99 failing = 86 known + 13 new; 5 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 354 | 10 | 2 | 1 | 21 | 0 |
-| census | 124 | 5 | 0 | 0 | 5 | 0 |
+| all-tc | 354 | 8 | 2 | 0 | 28 | 0 |
+| census | 124 | 5 | 0 | 0 | 6 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 0 | 1 | 0 | 0 | 1 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
@@ -19,17 +19,17 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/46784118700 · TZ UTC �
 | guards | 18 | 1 | 0 | 0 | 4 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 1 | 0 | 0 | 1 | 0 |
-| modules | 1321 | 60 | 10 | 4 | 112 | 8 |
+| modules | 1326 | 59 | 10 | 5 | 109 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
-| personas-admin | 9 | 2 | 1 | 0 | 0 | 0 |
+| personas-admin | 9 | 2 | 1 | 0 | 1 | 0 |
 | personas-roles | 13 | 1 | 0 | 0 | 1 | 0 |
 | pr3987 | 10 | 3 | 0 | 0 | 2 | 0 |
 | preflight | 4 | 0 | 0 | 0 | 0 | 0 |
 | probe-combo | 3 | 0 | 0 | 0 | 0 | 0 |
 | qa | 0 | 1 | 0 | 0 | 2 | 0 |
-| rbac | 57 | 0 | 0 | 0 | 4 | 0 |
+| rbac | 57 | 0 | 0 | 0 | 5 | 0 |
 | regression-chains | 84 | 13 | 0 | 0 | 4 | 0 |
 | regression-seed | 16 | 0 | 0 | 0 | 0 | 0 |
 | reval2 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -40,16 +40,16 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/46784118700 · TZ UTC �
 
 ## Slowest tests
 
-- 464 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 456 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
 - 360 s `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control → save → validate`
-- 241 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 230 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
-- 137 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 236 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 224 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 133 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
 - 125 s `qa|setup|auth.setup.ts|authenticate`
-- 123 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-13: Submit order and verify success message`
+- 122 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-13: Submit order and verify success message`
+- 100 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is styled identically to an ABNORMAL value at result entry (bug present → PASS; flips when a distinct critical marker ships)`
 - 96 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-12: Fill order details (dates, requester, site)`
-- 89 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is styled identically to an ABNORMAL value at result entry (bug present → PASS; flips when a distinct critical marker ships)`
-- 88 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 80 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test is allowed without a prompt (CONTRACT FACT — unbuilt OGC-189 AC, FLIP-WHEN-FIXED)`
 
 ## New failures (13)
 
@@ -70,10 +70,10 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/46784118700 · TZ UTC �
 ## Known reds now passing (remove from ci-known-reds.json, check the ticket) (5)
 
 - `modules|modules|tests/cphl-field-report.spec.ts|Results entry Method list (OGC-1614) > TC-CPHL-31: the Method list offers the test's linked active methods, A to Z`
+- `modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)`
 - `modules|modules|tests/ogc-1515-part3.spec.ts|OGC-1515 part 3: searchable lists (#4929) > TC-1515-22 TAT report: sample type and ordering site are searchable`
 - `modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)`
 - `modules|modules|tests/programs-admin.spec.ts|Programs admin (TC-PRGW) > TC-PRGW-03: Order Programs lists each order once`
-- `all-tc|test-catalog|test-catalog-lab-unit-visibility.spec.ts|Lab unit visibility — choosers vs viewers (OGC-189) > G-2: [FLIP-WHEN-FIXED] the filtering is inverted — the VIEWER hides inactive units while the CHOOSER offers them`
 
 ## Known reds by ticket
 
@@ -81,8 +81,6 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/46784118700 · TZ UTC �
 - OGC-730: 12
 - harness: 9
 - ci-env: 4
-- lead: 3
+- lead: 2
 - OGC-1446: 1
 - OGC-1367: 1
-- OGC-189: 1
-- question: 1
