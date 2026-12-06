@@ -2,13 +2,13 @@
 
 fix(esig): the signature log names its time zone, its subjects and its range (OGC-1496) (#5413)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/47665090613 · TZ UTC · 2026-12-06T17:08:27.042Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/47682162883 · TZ UTC · 2026-12-06T20:00:27.542Z
 
 **15 NEW FAILURE(S)**: 100 failing = 85 known + 15 new; 5 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 354 | 8 | 2 | 0 | 20 | 0 |
+| all-tc | 354 | 8 | 2 | 0 | 24 | 0 |
 | census | 124 | 5 | 0 | 0 | 5 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 0 | 1 | 0 | 0 | 1 | 0 |
@@ -19,7 +19,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/47665090613 · TZ UTC �
 | guards | 18 | 1 | 0 | 0 | 4 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 1 | 0 | 0 | 1 | 0 |
-| modules | 1324 | 59 | 11 | 5 | 110 | 8 |
+| modules | 1324 | 59 | 11 | 5 | 112 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -30,7 +30,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/47665090613 · TZ UTC �
 | probe-combo | 3 | 0 | 0 | 0 | 0 | 0 |
 | qa | 0 | 1 | 0 | 0 | 0 | 0 |
 | rbac | 57 | 0 | 0 | 0 | 4 | 0 |
-| regression-chains | 83 | 14 | 1 | 0 | 4 | 0 |
+| regression-chains | 83 | 14 | 1 | 0 | 3 | 0 |
 | regression-seed | 16 | 0 | 0 | 0 | 0 | 0 |
 | reval2 | 4 | 0 | 0 | 0 | 0 | 0 |
 | revalidate | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -40,16 +40,16 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/47665090613 · TZ UTC �
 
 ## Slowest tests
 
-- 466 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 463 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
 - 360 s `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control → save → validate`
-- 240 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 222 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 239 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 229 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
 - 137 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 122 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-13: Submit order and verify success message`
-- 95 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-12: Fill order details (dates, requester, site)`
+- 123 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-13: Submit order and verify success message`
+- 96 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-12: Fill order details (dates, requester, site)`
+- 93 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is styled identically to an ABNORMAL value at result entry (bug present → PASS; flips when a distinct critical marker ships)`
 - 89 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
-- 88 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is styled identically to an ABNORMAL value at result entry (bug present → PASS; flips when a distinct critical marker ships)`
-- 75 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test is allowed without a prompt (CONTRACT FACT — unbuilt OGC-189 AC, FLIP-WHEN-FIXED)`
+- 77 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test is allowed without a prompt (CONTRACT FACT — unbuilt OGC-189 AC, FLIP-WHEN-FIXED)`
 
 ## New failures (15)
 
