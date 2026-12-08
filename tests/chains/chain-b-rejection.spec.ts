@@ -51,6 +51,7 @@ test.describe.serial('Chain B — Rejection → NCE → Report', () => {
   let order: ChainOrderRef | null = null;
   let baselineRejectedCount: number | null = null;
   let pdfBuf: Buffer | null = null;
+  let rejectedItemId: string | null = null;
 
   test.beforeAll(() => {
     // eslint-disable-next-line no-console
@@ -113,36 +114,28 @@ test.describe.serial('Chain B — Rejection → NCE → Report', () => {
     requireStep('B', 3, !!order, '!order');
     await page.goto(BASE);
 
-    // Payload shape inferred from Phase 23 BUG-29 evidence and the
-    // SampleEdit POST patterns used by Modify Order. The exact field
-    // names may vary — if Step 3 FAILs with 400, the response body's
-    // validation error will tell us what shape the backend expects.
-    const payload = {
-      labNumber: order!.accession,
-      sampleItems: [
-        {
-          sampleTypeId: order!.testId ? '' : '',
-          sampleRejected: true,
-          rejectionReasonId: '1', // first rejection reason; instance-specific
-        },
-      ],
-    };
-
-    const post = await apiCall<unknown>(
-      page,
-      '/api/OpenELIS-Global/rest/SampleEdit',
-      { method: 'POST', body: payload }
-    );
-
-    if (!post.ok) {
-      markStep('B', 3, 'BLOCKED',
-        `SampleEdit POST returned HTTP ${post.status}`,
-        `Either the rejection API path differs from this guess, or BUG-31-class hang. ` +
-        `Body preview: ${typeof post.body === 'string' ? post.body.slice(0, 120) : JSON.stringify(post.body).slice(0, 120)}`);
-      test.info().annotations.push({ type: 'blocked', description: `SampleEdit POST ${post.status}` });
-      return;
+    // REWRITTEN 8 Dec 2026: the guessed SampleEdit POST answers 400 error.request.unreadable (CI runs
+    // 354 and 355). Sample Check rejects a specimen with POST
+    // /rest/sample-acceptance-checklist/sample-item/{sampleItemId}/reject {reason, comment}, the
+    // reason being one of the lab's REJECTION_REASONS. The sample item comes from SampleEdit.
+    const edit = await apiCall<{ existingTests?: Array<{ sampleItemId?: string }> }>(
+      page, `/api/OpenELIS-Global/rest/SampleEdit?accessionNumber=${encodeURIComponent(order!.accession)}`);
+    const sampleItemId = ((edit.body as any)?.existingTests ?? []).map((t: any) => t.sampleItemId).find(Boolean);
+    const reasons = await apiCall<Array<{ id?: string }>>(page, '/api/OpenELIS-Global/rest/displayList/REJECTION_REASONS');
+    const reason = (Array.isArray(reasons.body) ? reasons.body : []).map((r) => r.id).find(Boolean);
+    if (!sampleItemId || !reason) {
+      markStep('B', 3, 'FAIL', `nothing to reject with: sampleItemId=${sampleItemId} reason=${reason}`);
+      expect(sampleItemId && reason).toBeTruthy(); return;
     }
-    markStep('B', 3, 'PASS', `Rejection POST returned HTTP ${post.status}`);
+    rejectedItemId = String(sampleItemId);
+    const post = await apiCall<{ rejected?: boolean }>(
+      page, `/api/OpenELIS-Global/rest/sample-acceptance-checklist/sample-item/${sampleItemId}/reject`,
+      { method: 'POST', body: { reason, comment: 'QA_AUTO chain B rejection' } });
+    if (!post.ok) {
+      markStep('B', 3, 'FAIL', `Sample Check reject returned HTTP ${post.status}: ${JSON.stringify(post.body ?? '').slice(0, 160)}`);
+      expect(post.ok).toBeTruthy(); return;
+    }
+    markStep('B', 3, 'PASS', `Sample item ${sampleItemId} rejected through Sample Check (HTTP ${post.status})`);
   });
 
   // ---------------------------------------------------------------------------
@@ -154,29 +147,23 @@ test.describe.serial('Chain B — Rejection → NCE → Report', () => {
     requireStep('B', 4, !!order, '!order');
     await page.goto(BASE);
 
-    const read = await apiCall<{
-      sampleItems?: Array<{ sampleRejected?: boolean; rejectionReasonId?: string }>;
-    }>(page, `/api/OpenELIS-Global/rest/SampleEdit?labNumber=${encodeURIComponent(order!.accession)}`);
-
+    // Read back on Edit Order: a rejected specimen's tests leave the order (the specimen is no longer
+    // offered there), so the rejected sample item no longer appears among existingTests.
+    requireStep('B', 4, !!rejectedItemId, '!rejectedItemId');
+    const read = await apiCall<{ existingTests?: Array<{ sampleItemId?: string }> }>(
+      page, `/api/OpenELIS-Global/rest/SampleEdit?accessionNumber=${encodeURIComponent(order!.accession)}`);
     if (!read.ok) {
       markStep('B', 4, 'FAIL', `SampleEdit read-back returned HTTP ${read.status}`);
       expect(read.ok).toBeTruthy();
       return;
     }
-
-    const items = (typeof read.body === 'object' && read.body !== null)
-      ? ((read.body as { sampleItems?: Array<{ sampleRejected?: boolean }> }).sampleItems || [])
-      : [];
-    const anyRejected = items.some(item => item.sampleRejected === true);
-
-    if (!anyRejected) {
-      markStep('B', 4, 'FAIL',
-        `Read-back shows no sample_item.sampleRejected=true`,
-        `Either Step 3 didn't actually persist (silent fail, BUG-8 class) or the payload shape was wrong.`);
-      expect(anyRejected, 'Rejection not visible in read-back').toBeTruthy();
+    const still = ((read.body as any)?.existingTests ?? []).filter((t: any) => String(t.sampleItemId) === rejectedItemId);
+    if (still.length) {
+      markStep('B', 4, 'FAIL', `sample item ${rejectedItemId} still carries ${still.length} test(s) on Edit Order after the rejection`);
+      expect(still.length, 'the rejected specimen has left the order').toBe(0);
       return;
     }
-    markStep('B', 4, 'PASS', `Rejection persisted: at least one sample_item has sampleRejected=true`);
+    markStep('B', 4, 'PASS', `Rejection persisted: sample item ${rejectedItemId} has left the order on Edit Order`);
   });
 
   // ---------------------------------------------------------------------------

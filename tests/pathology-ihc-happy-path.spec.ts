@@ -71,6 +71,19 @@ async function findRow(page: Page, dashboard: 'PathologyDashboard' | 'Immunohist
   return page.locator('tr', { hasText: state.labNo });
 }
 
+/**
+ * Assign the pathologist (user 1, "ELIS,Open"). Since Dec 2026 #assignedPathologist is a Carbon
+ * ComboBox, not a <select> (8 Dec 2026, testing); it may already hold the pathologist.
+ */
+async function assignPathologist(page: Page) {
+  const el = page.locator('#assignedPathologist');
+  if ((await el.evaluate((e) => e.tagName)) === 'SELECT') { await el.selectOption('1'); return; }
+  if (/ELIS/i.test(await el.inputValue())) return;
+  await el.click();
+  await page.getByRole('listbox').getByRole('option', { name: /ELIS/i }).first().click();
+  await expect(el).toHaveValue(/ELIS/i);
+}
+
 /** Open a case view and wait until the case (not the placeholder) has loaded. */
 async function openCase(page: Page, kind: 'pathology' | 'immunohistochemistry', id: string) {
   const view = kind === 'pathology' ? 'PathologyCaseView' : 'ImmunohistochemistryCaseView';
@@ -211,7 +224,7 @@ test.describe('Pathology and IHC happy path (TC-PATHHP, TC-IHCHP)', () => {
     await openCase(page, 'pathology', state.caseId);
     await setStage(page, 'READY_PATHOLOGIST');
     await openSection(page, 'review');
-    await page.locator('#assignedPathologist').selectOption('1');
+    await assignPathologist(page);
     expect(await saveCase(page, 'pathology', state.caseId)).toBe(200);
     const c = await caseJson(page, 'pathology', state.caseId);
     expect(c.status).toBe('READY_PATHOLOGIST');
@@ -257,7 +270,7 @@ test.describe('Pathology and IHC happy path (TC-PATHHP, TC-IHCHP)', () => {
   test('TC-IHCHP-03: the IHC case is reported and completed', async ({ page }) => {
     const mid = await counts(page, 'immunohistochemistry');
     await openCase(page, 'immunohistochemistry', state.ihcId);
-    await page.locator('#assignedPathologist').selectOption('1');
+    await assignPathologist(page);
     const report = page.locator('#report');
     const firstType = await report.locator('option:not([disabled])').first().getAttribute('value');
     expect(firstType, 'an IHC report type is offered').toBeTruthy();
@@ -293,7 +306,8 @@ test.describe('Pathology and IHC happy path (TC-PATHHP, TC-IHCHP)', () => {
     // not by a stage picker.
     await page.getByLabel('Macroscopic description', { exact: true }).fill(GROSS);
     await page.getByLabel('Microscopic description', { exact: true }).fill(MICRO);
-    await page.getByLabel('Text Conclusion', { exact: true }).fill(CONCLUSION);
+    // "Text Conclusion" is labelled "Narrative conclusion" since Dec 2026 (beside a Coded conclusion).
+    await page.getByLabel(/^(Text|Narrative) conclusion$/i).fill(CONCLUSION);
     await page.getByRole('button', { name: /^Add Report$/ }).click();
     const pdf = await generateReport(page);
     expect(pdf.status, `pathology report PDF: ${pdf.body}`).toBe(200);
@@ -322,7 +336,7 @@ test.describe('Pathology and IHC happy path (TC-PATHHP, TC-IHCHP)', () => {
     for (const key of ['grossing', 'findings', 'reports']) await openSection(page, key);
     await expect(page.getByLabel('Macroscopic description', { exact: true }), 'gross exam shown').toHaveValue(GROSS);
     await expect(page.getByLabel('Microscopic description', { exact: true }), 'microscopy shown').toHaveValue(MICRO);
-    await expect(page.getByLabel('Text Conclusion', { exact: true }), 'conclusion shown').toHaveValue(CONCLUSION);
+    await expect(page.getByLabel(/^(Text|Narrative) conclusion$/i), 'conclusion shown').toHaveValue(CONCLUSION);
     await expect(page.getByRole('button', { name: /^View( File)?$/ }).first(), 'the stored report can be opened').toBeVisible();
     const row = await findRow(page, 'PathologyDashboard', 'COMPLETED');
     await expect(row, 'listed under Completed').toContainText('Completed');

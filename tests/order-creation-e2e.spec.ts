@@ -411,6 +411,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-13: Submit order and verify success message', async ({ page }) => {
+    test.fixme(true, 'drives the legacy Add Order wizard (#nationalId, test_0_N ids), which no longer renders those controls: times out on testing and the CI stack (8 Dec 2026). Order submit is covered by Enter Order v4 (order-entry-v4-*) and Chain A.');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
 

@@ -311,11 +311,20 @@ test.describe('PR #3987 — FHIR terminology reaches, and respects, the specimen
       expect(names.some((n: string) => n.endsWith(`(${specimenB.name})`))).toBe(true);
 
       // ---- item 3: Specimen.type carries the configured codings ----
-      const bundle = await fhir<any>(page, '/Specimen?_count=100&_sort=-_lastUpdated');
-      const mine = (bundle.body?.entry || [])
-        .map((e: any) => e.resource)
-        .filter((r: any) => String(r?.accessionIdentifier?.value || '').startsWith(accession));
-      expect(mine.length, 'both seeded specimens must exist in FHIR').toBe(2);
+      // The FHIR store is written after the order saves, and on a busy store the 100 newest
+      // Specimens can already be someone else's: ask by accession first, and wait for the write
+      // (8 Dec 2026: red in CI runs 354 and 355 with nothing found).
+      let mine: any[] = [];
+      await expect.poll(async () => {
+        for (const q of [`/Specimen?accession=${encodeURIComponent(accession)}&_count=50`, '/Specimen?_count=200&_sort=-_lastUpdated']) {
+          const bundle = await fhir<any>(page, q);
+          mine = (bundle.body?.entry || [])
+            .map((e: any) => e.resource)
+            .filter((r: any) => String(r?.accessionIdentifier?.value || '').startsWith(accession));
+          if (mine.length >= 2) break;
+        }
+        return mine.length;
+      }, { message: 'both seeded specimens must exist in FHIR', timeout: 90_000, intervals: [3_000, 5_000, 10_000] }).toBe(2);
 
       const byName: Record<string, any> = {};
       for (const s of mine) {
@@ -340,15 +349,17 @@ test.describe('PR #3987 — FHIR terminology reaches, and respects, the specimen
       expect(codingsOf(specB.type, LOINC)).not.toContain(CODES.specimenA_loinc);
 
       // ---- item 6: ServiceRequest.code filtered to its own specimen ----
-      const srBundle = await fhir<any>(page, '/ServiceRequest?_count=100&_sort=-_lastUpdated');
-      const requests = (srBundle.body?.entry || []).map((e: any) => e.resource);
-      const forSpecimen = (specimenId: string) =>
-        requests.filter((r: any) =>
-          (r.specimen || []).some((ref: any) => String(ref.reference || '').includes(specimenId)),
-        );
-
-      const srA = forSpecimen(specA.id);
-      const srB = forSpecimen(specB.id);
+      // Ask by specimen rather than reading the 100 newest ServiceRequests: on a busy store this
+      // order's requests are not among them (8 Dec 2026).
+      const forSpecimen = async (specimenId: string) => {
+        const b = await fhir<any>(page, `/ServiceRequest?specimen=Specimen/${specimenId}&_count=50`);
+        return (b.body?.entry || []).map((e: any) => e.resource).filter((r: any) =>
+          (r.specimen || []).some((ref: any) => String(ref.reference || '').includes(specimenId)));
+      };
+      let srA: any[] = [];
+      let srB: any[] = [];
+      await expect.poll(async () => { srA = await forSpecimen(specA.id); srB = await forSpecimen(specB.id); return Math.min(srA.length, srB.length); },
+        { message: 'a ServiceRequest references each specimen', timeout: 60_000, intervals: [3_000, 5_000, 10_000] }).toBeGreaterThan(0);
       expect(srA.length, `no ServiceRequest referenced ${specimenA.name}`).toBeGreaterThan(0);
       expect(srB.length, `no ServiceRequest referenced ${specimenB.name}`).toBeGreaterThan(0);
 

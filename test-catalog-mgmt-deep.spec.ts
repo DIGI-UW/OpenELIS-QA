@@ -30,7 +30,13 @@ async function login(page: Page) {
   // on that so this is a no-op with storageState (it used to fill nonexistent login inputs → 30s hang).
   await page.goto(`${BASE}/MasterListsPage`);
   await page.waitForLoadState('domcontentloaded');
-  if (!/\/login/i.test(page.url())) return;
+  // The SPA decides late whether to bounce to /login, so the URL right after domcontentloaded says
+  // nothing (8 Dec 2026: beforeAll's bare browser.newPage() read "signed in", then sat on /login).
+  // Wait for either the password field or the signed-in header.
+  const pwd = page.locator('input[type="password"]').first();
+  const signedIn = page.getByRole('button', { name: /^user$/i }).or(page.locator('#notification-Icon')).first();
+  await pwd.or(signedIn).first().waitFor({ state: 'visible', timeout: 30000 });
+  if (!(await pwd.isVisible())) return;
   await page.locator('input[type="text"], input[placeholder*="user" i]').first().fill(ADMIN.user);
   await page.locator('input[type="password"]').first().fill(ADMIN.pass);
   await page.locator('button:has-text("Login"), button[type="submit"]').first().click();

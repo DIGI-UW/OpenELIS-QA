@@ -14,23 +14,18 @@
  "bootstrap": false,
  "reds": {
   "all-tc|test-catalog|test-catalog-chaos-admin.spec.ts|Test Catalog chaos: Sample Types (TC-CX-STY) > TC-CX-STY-03: the domain rule holds from the sample type side: a vector test cannot be linked to a clinical sample type": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test is allowed without a prompt (CONTRACT FACT — unbuilt OGC-189 AC, FLIP-WHEN-FIXED)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "The VECTOR test was seeded with ids 169/106 that exist on no stack (422); now made or looked up at run time. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Clicked the first \"Active\"/\"Inactive\" text, which is the new tracked-media switch on develop; now #lu-active. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "all-tc|test-catalog|test-catalog-lab-unit-management.spec.ts|Lab Unit Management — first-increment CRUD contract (OGC-189, PR #4121) > LU-5: assigned-tests contract returns the expected per-test shape for a populated lab unit (ROUND-TRIP)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Asserted Biochemistry (id 56) holds >= 400 tests; now reads the unit with the most tests from the list. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "all-tc|test-catalog|tests/reference-lab-results-fhir-contract.spec.ts|Reference Lab Results — FHIR contract (OGC-802 / 805 / 809) > RLR-FHIR-04 [OGC-802/805]: a returned referral carries the peer result card, or says why none exists": {
@@ -38,114 +33,89 @@
    "note": "harness call() truncates responses at 4000 characters",
    "since": "2026-10-15"
   },
-  "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-analyzers-errors: Analyzer Error Dashboard renders": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
   "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-DOMAIN: domain change is guarded by sample-type consistency (422) [CONTRACT]": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "login() read the URL before the SPA bounced beforeAll's bare page to /login; now waits for the password field or the signed-in header. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-METHOD-LINK: link a method reads back via REST [ROUND-TRIP]": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Skipped behind the beforeAll login failure (see TC-DEEP-DOMAIN). Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-PANEL-ASSIGN: assign test to a panel reads back via REST [ROUND-TRIP]": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is styled identically to an ABNORMAL value at result entry (bug present → PASS; flips when a distinct critical marker ships)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control → save → validate": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "guards|guards|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is styled identically to an ABNORMAL value at result entry (bug present → PASS; flips when a distinct critical marker ships)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-5: [DEFECT] the field that hard-blocks Submit is not marked required, and its error is never wired to the input": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Skipped behind the beforeAll login failure (see TC-DEEP-DOMAIN). Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-add-order: Add Order (legacy wizard) has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-admin: Admin landing has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-alerts: Alerts has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-enter-order: Enter Order (v4) has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-eqa-my-cycles: EQA My Cycles has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-home: Home dashboard has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-inventory: Inventory Management has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-locations: Locations & Organizations has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-case: Pathology case view has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-dashboard: Pathology dashboard has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-patient: Patient Management has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-results: Results Entry has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-storage: Storage Management has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-validation: Validation has no new serious or critical WCAG violations": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-02: dictionary/relational calc built in the UI persists testId + dictionary value": {
@@ -154,44 +124,34 @@
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-04-low: a failed save on a record low in a long list is reported where the user pressed Save (OGC-1263)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "The tripwire \"passed\" on the short CI list (record near the top, no scroll); now skips when the page did not scroll, or when the record is not on the first 100 rows (testing). Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-04-ok: a save that succeeds on a record low in a long list says so where the user is looking (control for TC-LORG-04)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Same as TC-LORG-04-low: skips when the page did not scroll. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-07g: the default sort (Name) lists records in name order across pages (FR-B1, FR-B2) [FIXED OGC-1363]": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "ci-env",
+   "note": "Passes on testing (8 Dec); red on the CI stack where seeded QA_ and QA- names interleave in the sort (\"QA Loc Renamed\" before \"QA-EQA-DEEP\"). Collation of \"_\"/\"-\" on a fresh database; recheck with a CI run. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-18: edits keep the FHIR UUID; Shipment Settings still points at its organization; FHIR and legacy reads still answer (FR-A5)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Assumed the code search lists 2 rows (1 on testing), and soft-checked Shipment Settings where none is set (CI answers orgId \"\"). Now counts the rows and checks only a set site organization. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-28t: exporting the referral labs and re-importing that file in Replace mode changes nothing (AC12)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-13: Submit order and verify success message": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "ci-env",
+   "note": "Tripwire passes as expected on testing (export, Replace re-import changes something); on the CI stack the referral-lab set is empty, so the export/re-import round trip has nothing to compare. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/order-entry-defaults.spec.ts|Add Order defaults (UTC+10) > TC-I18NK-04: payment status options are labels, not message keys": {
    "ticket": "harness",
    "note": "tripwire (R53d) that flips: it passed (labels, not normalCash keys) in 13 of the 23 runs from 16 to 20 Oct on the same develop commits, and failed as expected in the others. Find why the Order step sometimes renders the keys before making it a guard.",
    "since": "2026-10-20"
-  },
-  "modules|modules|tests/order-entry-release-blockers.spec.ts|Order entry — the patient blockers > BLK-AL-2 — National ID, when the config requires it, is marked required in the DOM": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
   },
   "modules|modules|tests/reference-lab-results-fhir-contract.spec.ts|Reference Lab Results — FHIR contract (OGC-802 / 805 / 809) > RLR-FHIR-04 [OGC-802/805]: a returned referral carries the peer result card, or says why none exists": {
    "ticket": "harness",
@@ -283,49 +243,39 @@
    "note": "shipment",
    "since": "2026-10-15"
   },
-  "modules|modules|tests/table-labels.spec.ts|Tables > TC-TBL-00: CANARY the Inventory table offers several page sizes": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
   "personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 3 — Pull Rejection Report PDF (REPORTABLE, BUG-29 catch)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Asked for report=sampleRejection (404); now sends what the Rejection Report page sends (type=indicator&report=sampleRejectionReport), which answers the rejection CSV. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 4 — Enable EQA (the hidden-requirement catch)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Read /rest/SampleEntryConfigurationMenu (404); now GET SampleEntryConfigMenu and POST SampleEntryConfig?ID= as the page does. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "personas-roles|persona-pa-role|tests/personas/persona-pa-receptionist.spec.ts|Persona PA — Receptionist > Step 4 — Place order on Routine Testing program (PERSIST)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Order POST 400: the patient needs birth date and sex on this site; step 5 now reads SampleEdit by accessionNumber, step 6 prints through LabelMakerServlet. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "pr3987|pr3987-fhir|fhir-specimen-terminology-pr3987.spec.ts|PR #3987 — FHIR terminology reaches, and respects, the specimen > items 3 + 6 + 4 — specimen codings emitted, filtered per specimen, names distinct": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|follow-up — Add Order photo remains editable on a read-only patient panel": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Read the 100 newest Specimens/ServiceRequests; on a busy FHIR store the order is not among them. Now asks by accession and specimen and waits for the write. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|item 10 — photo dialogs escape the disabled fieldset and keep their controls live": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "The read-only viewer's Close is an icon button with no text; found by its accessible name now. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "qa|setup|auth.setup.ts|authenticate": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "question",
+   "note": "qa.config.ts logs in to pngdemo.openelis-global.org, which no longer resolves (ERR_NAME_NOT_RESOLVED). Not a product bug. Casey to call: drop the qa config from develop-stack CI, or point it at a live server. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-ab|tests/chains/chain-ab-env-holding-time.spec.ts|Chain AB — Env Holding-Time + Sertifikat Hasil Uji > Step 2 — Expired sample shows \"Holding Time Exceeded\" + boxed result (CROSS-LINK)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "ci-env",
+   "note": "Step 2 needs HT_ACCESSION, a back-dated environmental order; the chain does not seed one and the CI stack has none. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-a|tests/chains/chain-a-order-lifecycle.spec.ts|Chain A — Order Lifecycle > Step 6 — Lab number present on PDF (REPORTABLE)": {
@@ -334,8 +284,8 @@
    "since": "2026-10-20"
   },
   "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 3 — Reject the sample via API substitute (PERSIST)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Guessed a SampleEdit POST (400 unreadable); now rejects through Sample Check (POST /rest/sample-acceptance-checklist/sample-item/{id}/reject) and reads the specimen leaving the order. Steps 1-4 green on testing; step 5 then meets OGC-515. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-c|tests/chains/chain-c-reflex-trigger.spec.ts|Chain C — Reflex Trigger > Step 2 — Find matching reflex rule (FUNCTION)": {
@@ -344,63 +294,58 @@
    "since": "2026-10-15"
   },
   "regression-chains|chain-d|tests/chains/chain-d-calculated-value.spec.ts|Chain D — Calculated Value > Step 4 — Verify all operand results persisted (ROUND-TRIP)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Compared strings: the LIS stores 12 as \"12.0\"; now compares numbers. Green on testing. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-e|tests/chains/chain-e-sample-validation-lifecycle.spec.ts|Chain E — Sample Validation Lifecycle > Step 2 — Enter initial (wrong) result via API (PERSIST, §11.5)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
-   "since": "2026-10-15"
-  },
-  "regression-chains|chain-f|tests/chains/chain-f-eqa-distribution.spec.ts|Chain F — EQA Distribution > Step 3 — Create EQA distribution / shipment (PERSIST)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "Invented LogbookResults / ResultValidation bodies (400); rewritten on the read-modify-write helpers and the Validation panel retest call. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-g|tests/chains/chain-g-cold-chain-excursion.spec.ts|Chain G — Cold-Chain Excursion > Step 1 — Cold Storage device exists (FUNCTION)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "The chain probes /rest/cold-storage/* (404), but Cold Storage Monitoring is now in the menu under another API. Rewrite against the shipped module queued; not fixed in this PR. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-k|tests/chains/chain-k-fhir-round-trip.spec.ts|Chain K — FHIR Round-trip > Step 5 — POST a new Patient via FHIR (PERSIST, write surface)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "FHIR Patient POST answers 400 OperationOutcome not-supported: declared in known-gaps.ts (K:5, K:6) for that exact outcome only. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-m|tests/chains/chain-m-vector-surveillance.spec.ts|Chain M — Vector Surveillance (deep round-trip) > Step 1 — Vector Identification worklist read-back contract (ROUND-TRIP)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "ci-env",
+   "note": "The vector identification worklist is empty on the fresh CI stack (no vector lots seeded). Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-n|tests/chains/chain-n-environmental-sampling.spec.ts|Chain N — Environmental Sampling (deep round-trip) > Step 4 — Env order create -> read-back (ROUND-TRIP)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "The payload carried another stack's sample type 51, tests 767/769 and site 4 (500); now resolved at run time. Green on testing. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-o|tests/chains/chain-o-referral-roundtrip.spec.ts|Chain O — Referral round-trip > Step 2 — Search returns referral rows with contract fields (CROSS-LINK)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "ci-env",
+   "note": "No referrals on the fresh CI stack, so the referral search returns no rows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-y|tests/chains/chain-y-compliance-reporting.spec.ts|Chain Y — SILNAS compliance reporting > Step 1 — Compliance dashboard summary contract (ROUND-TRIP)": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "ci-env",
+   "note": "complianceRate is present on testing (79.8); the fresh CI stack, with no environmental orders, leaves it out of the summary. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "rtype|rtype|tests/result-type-coverage.spec.ts|TC-RTYPE — result type coverage > TC-RTYPE-1: no configured test declares a result type the results UI cannot render": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "lead",
+   "note": "Now reads every active test (was five ids from another stack). On testing, 322 Histopathology examination and 382 Controle Interne ADN have a PRIMARY component with no result type. Casey to call: configure them, or skip components with no type. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "rtype|rtype|tests/result-type-coverage.spec.ts|TC-RTYPE — result type coverage > TC-RTYPE-2: the editor does not offer a type the results UI cannot render": {
-   "ticket": "untriaged",
-   "note": "develop-stack run 38791266222 (develop 7472c304, 15 Oct 2026); not yet triaged",
+   "ticket": "harness",
+   "note": "T (Titer) is renderable since OGC-1185 shipped (TCC-T results a Titer test). Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/admin-config.spec.ts|Admin Configuration (TC-ADMIN) > TC-ADMIN-02: Reference labs list accessible": {
-   "ticket": "untriaged",
-   "note": "A browser set to US English gets frontend/src/languages/en_US.json (App.jsx keeps the region since #4155), and that Transifex bundle reads British ('Locations & Organisations') while en.json reads 'Organizations'. QA lead with Casey, 16 Nov 2026.",
+   "ticket": "harness",
+   "note": "Read the page text before /organizationManagement had redirected and rendered, then fell through to an empty fallback route; now waits for the Organizations heading. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-11-16"
   },
   "modules|modules|tests/calculation-rule-integrity.spec.ts|Calculated value rules cannot loop or overwrite entered results > TC-CALCI-04 a value entered for the rule's test before its input is kept (OGC-1587)": {
@@ -408,19 +353,9 @@
    "note": "Fresh stack only (43961492669): the rule overwrote the entered 5.5 with 6, which OGC-1587 forbids; passes on testing. Check on a fresh Mac stack. 17 Nov 2026.",
    "since": "2026-11-16"
   },
-  "modules|modules|tests/cphl-field-report.spec.ts|Results entry Method list (OGC-1614) > TC-CPHL-31: the Method list offers the test's linked active methods, A to Z": {
-   "ticket": "ci-env",
-   "note": "The CI catalog links no active method to Creatinine, so the Method list has nothing to offer; passes on testing. 17 Nov 2026.",
-   "since": "2026-11-16"
-  },
   "modules|modules|tests/fhir-integration.spec.ts|Suite FHIR-RESOURCES — Clinical Resource Queries (TC-FHIR-04–08) > TC-FHIR-07: FHIR Observation search returns a Bundle": {
    "ticket": "ci-env",
    "note": "GET /fhir/Observation answers 500 (OperationOutcome) on the fresh stack only; passes on testing. 17 Nov 2026.",
-   "since": "2026-11-16"
-  },
-  "modules|modules|tests/ogc-1515-part3.spec.ts|OGC-1515 part 3: searchable lists (#4929) > TC-1515-22 TAT report: sample type and ordering site are searchable": {
-   "ticket": "ci-env",
-   "note": "The fresh stack has one ordering site, the case wants two options to search among. 17 Nov 2026.",
    "since": "2026-11-16"
   },
   "modules|modules|tests/report-required-components.spec.ts|Patient report and Required result components (OGC-1608) > TC-RPTCOMP-00 upgrade: on an existing test only the primary component is Required": {
@@ -444,44 +379,64 @@
    "since": "2026-11-16"
   },
   "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEntry-verify: Patient Double Entry renders": {
-   "ticket": "untriaged",
-   "note": "Legacy study pages (retroCIEntryByProject.jsp): initializeStudySelection() calls selectStudy(null) on a first visit, an uncaught TypeError since 2023 with nothing shown to the user; picking a study works (checked on testing 16 Nov). The census spec that asserts no page errors is new (#242, 9 Nov).",
+   "ticket": "question",
+   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-11-16"
   },
   "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEdit-rw: Patient Edit renders": {
-   "ticket": "untriaged",
-   "note": "Legacy study pages (retroCIEntryByProject.jsp): initializeStudySelection() calls selectStudy(null) on a first visit, an uncaught TypeError since 2023 with nothing shown to the user; picking a study works (checked on testing 16 Nov). The census spec that asserts no page errors is new (#242, 9 Nov).",
+   "ticket": "question",
+   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-11-16"
   },
   "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEdit-ro: Patient View renders": {
-   "ticket": "untriaged",
-   "note": "Legacy study pages (retroCIEntryByProject.jsp): initializeStudySelection() calls selectStudy(null) on a first visit, an uncaught TypeError since 2023 with nothing shown to the user; picking a study works (checked on testing 16 Nov). The census spec that asserts no page errors is new (#242, 9 Nov).",
+   "ticket": "question",
+   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-11-16"
   },
   "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEntry-initial: Patient Initial Entry renders": {
-   "ticket": "untriaged",
-   "note": "Legacy study pages (retroCIEntryByProject.jsp): initializeStudySelection() calls selectStudy(null) on a first visit, an uncaught TypeError since 2023 with nothing shown to the user; picking a study works (checked on testing 16 Nov; Initial Entry joined in develop-stack 44020392687, 17 Nov). The census spec that asserts no page errors is new (#242, 9 Nov).",
+   "ticket": "question",
+   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-11-17"
   },
   "modules|modules|tests/order-entry-v4-handoff.spec.ts|R-TIME one clock > TC-OEV4-TIME-04 order entry and its dashboard use one date format (R-TIME-4)": {
-   "ticket": "untriaged",
-   "note": "Passed on develop a2e66aed (run 293), fails on 75047cde (run 295): with the locale English the Order Dashboard filters read mm/dd/yyyy and Enter Order dd/mm/yyyy. Between the two builds: #5101 (download only the active locale) and #5106 (Transifex pull). Lead until checked on testing after its next deploy. 17 Nov 2026.",
+   "ticket": "harness",
+   "note": "Read the dashboard From placeholder at first paint; now waits for it to take the site format. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-11-17"
   },
   "modules|modules|tests/programs-admin.spec.ts|Programs admin (TC-PRGW) > TC-PRGW-03: Order Programs lists each order once": {
    "ticket": "R49",
-   "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026.",
+   "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026. Rechecked on testing 8 Dec 2026: still lists DEV01260000000000314 twice, so R49 holds there; it passed on the CI stack in run 355 (fewer orders).",
    "since": "2026-11-17"
   },
   "modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)": {
-   "ticket": "untriaged",
-   "note": "CI only, on and off since October (run 216): the searched patient's row is not in the result list when the case picks it. Passes on testing. 17 Nov 2026.",
+   "ticket": "harness",
+   "note": "Intermittent on the CI stack since run 216; passed in run 355 and on testing (8 Dec). Kept until it is green for a week. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-11-17"
   },
   "modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)": {
    "ticket": "lead",
    "note": "develop-stack run 44049333844 (develop 82f5bebe, 17 Nov 2026): home-dashboard/metrics averageTurnAroudTime = -1 (hours from started to released, averaged over analyses finalized today). Depends on the data other suites seeded that day. Lead until the dashboard tile is checked in the UI.",
    "since": "2026-11-17"
+  },
+  "regression-chains|chain-a|tests/chains/chain-a-order-lifecycle.spec.ts|Chain A — Order Lifecycle > Step 8 — FHIR Observation matches the stored result (ROUND-TRIP)": {
+   "ticket": "lead",
+   "note": "New in run 355: FHIR Observation carries the typed 12.5, the LIS stores 13 (rounded to the test's precision). Ruling 31 Oct keeps the full clinical value for flags; Casey to call whether FHIR should carry the clinical or the reported value. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "since": "2026-12-08"
+  },
+  "modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: coded calculated values (Ebola and Marburg PCR) > TC-EBOV-02: a calculated-values file loads coded rules that read each call and write an answer to RESULT": {
+   "ticket": "ci-env",
+   "note": "New in run 355: on the CI stack the imported QA EBOV tests run on 0 specimens (no Plasma there), so every rule row is skipped \"runs on 0 specimens, name one\". Green on testing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "since": "2026-12-08"
+  },
+  "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 5 — NCE list contains accession (CROSS-LINK, BUG-29 Symptom A)": {
+   "ticket": "OGC-515",
+   "note": "Reached once step 3 rejects for real: the rejection creates no NCE record (BUG-29 Symptom A), seen on testing 8 Dec. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "since": "2026-12-08"
+  },
+  "personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 4 — Pull weekly Statistics Report (REPORTABLE)": {
+   "ticket": "lead",
+   "note": "Reached once step 3 passes: the Statistics Report answers 500 when the Vector Pathogen Detection lab unit (or All) is ticked, 200 for every other unit (testing 8 Dec). Filing card for Casey. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "since": "2026-12-08"
   }
  }
 }

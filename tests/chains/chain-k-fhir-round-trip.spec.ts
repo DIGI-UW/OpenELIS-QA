@@ -132,6 +132,13 @@ test.describe.serial('Chain K — FHIR Round-trip', () => {
           birthDate: '2000-01-01',
         },
       });
+    // Only the known answer (400 OperationOutcome saying the operation is not supported) is the
+    // declared gap K:5; any other refusal is a failure to look at.
+    const notSupported = r.status === 400 && /OperationOutcome/.test(JSON.stringify(r.body ?? '')) && /not[- ]supported|not supported|unsupported/i.test(JSON.stringify(r.body ?? ''));
+    if (!r.ok && !notSupported) {
+      markStep('K', 5, 'FAIL', `FHIR Patient POST returned HTTP ${r.status}: ${JSON.stringify(r.body ?? '').slice(0, 200)}`);
+      expect(r.ok).toBeTruthy(); return;
+    }
     if (!r.ok) {
       markStep('K', 5, 'BLOCKED',
         `FHIR Patient POST returned HTTP ${r.status}`,

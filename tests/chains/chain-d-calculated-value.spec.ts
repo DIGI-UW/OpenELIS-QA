@@ -314,7 +314,10 @@ test.describe.serial('Chain D — Calculated Value', () => {
       markStep('D', 4, 'FAIL', `Read-back HTTP ${read.status}`);
       return;
     }
-    const missing = operandTestIds.filter(tid => read.values.get(tid) !== String(operandValues.get(tid)));
+    // Compare as numbers: the LIS stores 12 as "12.0" since the precision work (OGC-1544/1574), which
+    // is the same value (CI run 355: "Expected 25=12; read 25=12.0").
+    const same = (a: unknown, b: unknown) => a !== undefined && a !== null && String(a).trim() !== '' && Number(a) === Number(b);
+    const missing = operandTestIds.filter(tid => !same(read.values.get(tid), operandValues.get(tid)));
     if (missing.length > 0) {
       markStep('D', 4, 'FAIL',
         `${missing.length} of ${operandTestIds.length} operands missing or wrong on read-back: [${missing.join(',')}]`,

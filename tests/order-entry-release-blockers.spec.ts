@@ -317,7 +317,7 @@ test.describe('Order entry — the patient blockers', () => {
   });
 
   test('BLK-AL-2 — National ID, when the config requires it, is marked required in the DOM', async ({ page }) => {
-    // [FLIP-WHEN-FIXED] Required fields are marked for sighted users only.
+    // [FIXED, guard] Was: required fields are marked for sighted users only.
     //
     // CORRECTED 2026-09-24. The first version of this case checked `#patientId`. On develop
     // that control is the patient SEARCH box ("Enter subject number, national ID, or ST
@@ -327,7 +327,8 @@ test.describe('Order entry — the patient blockers', () => {
     // PATIENT_NATIONAL_ID_REQUIRED is not "false" and sets neither `required` nor
     // `aria-required`. Same defect as BLK-LAB-4, on a second control. On develop there are
     // 74 visual-only required markers in 30 files and no `aria-required` anywhere.
-    test.fail();
+    // GUARD since 8 Dec 2026: the tripwire passed in CI (runs 354 and 355): CreatePatientForm now
+    // sets aria-required on National ID when the configuration requires it. Skips where the flag is off.
     await open(page, ENTER);
 
     const props = await configProps(page);

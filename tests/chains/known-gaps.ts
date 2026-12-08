@@ -54,6 +54,14 @@ export const DECLARED_GAPS: Record<string, DeclaredGap> = {
     ticket: 'OGC-1064',
     retireWhen: 'the QA instances seed at least one active compliance standard, or the step is rewritten to seed its own.',
   },
+  'K:5': {
+    reason: 'OpenELIS serves FHIR Patient read-only: POST /fhir/Patient answers 400 OperationOutcome "not supported" (develop-stack CI runs 354 and 355, testing 17 Nov 2026). The write surface is not part of the product.',
+    retireWhen: 'a FHIR Patient create is offered (POST answers 201), or the product decides it never will and the step is removed.',
+  },
+  'K:6': {
+    reason: 'Depends on K:5: with no FHIR Patient write surface there is no FHIR-created patient to look for in the UI.',
+    retireWhen: 'K:5 retires.',
+  },
 };
 
 /** True when this step has a reviewed, written-down reason to be absent. */

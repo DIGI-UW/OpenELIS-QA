@@ -73,11 +73,14 @@ test.describe.serial('Persona PD — Lab Manager', () => {
   test('Step 3 — Pull Rejection Report PDF (REPORTABLE, BUG-29 catch)', async ({ page }) => {
     await page.goto(BASE);
     const today = new Date();
-    const dd = String(today.getDate()).padStart(2, '0');
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const yyyy = today.getFullYear();
-    const url = `/api/OpenELIS-Global/ReportPrint?report=sampleRejection&startDate=${dd}/${mm}/${yyyy}&endDate=${dd}/${mm}/${yyyy}`;
-    const r = await apiCall<string>(page, url, { accept: 'application/pdf', expectBinary: true });
+    // What the Reports > Rejection Report page sends (menu_reports_management_rejection,
+    // /Report?type=indicator&report=sampleRejectionReport). The old report=sampleRejection with
+    // startDate/endDate is a 404 on develop (8 Dec 2026, testing and CI). The report answers either a
+    // PDF or the rejection list as CSV, depending on the build; both are the audit trail asked for.
+    const weekAgo = new Date(today.getTime() - 7 * 86400000);
+    const f = (d: Date) => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    const url = `/api/OpenELIS-Global/ReportPrint?type=indicator&report=sampleRejectionReport&lowerDateRange=${f(weekAgo)}&upperDateRange=${f(today)}`;
+    const r = await apiCall<string>(page, url, { accept: 'application/pdf, text/csv, */*', expectBinary: true });
     if (!r.ok) {
       markStep(PERSONA, 3, 'FAIL',
         `BUG-29 catch: Rejection Report HTTP ${r.status}`,
@@ -86,11 +89,12 @@ test.describe.serial('Persona PD — Lab Manager', () => {
     }
     const buf = Buffer.from(String(r.body), 'base64');
     const isPdf = buf.length >= 4 && buf.toString('ascii', 0, 4) === '%PDF';
-    if (!isPdf) {
-      markStep(PERSONA, 3, 'FAIL', 'Rejection Report not a PDF');
-      expect(isPdf).toBeTruthy(); return;
+    const isCsv = /^\uFEFF?\s*Lab No\b/i.test(buf.toString('utf8', 0, 200));
+    if (!isPdf && !isCsv) {
+      markStep(PERSONA, 3, 'FAIL', 'Rejection Report is neither a PDF nor the rejection CSV');
+      expect(isPdf || isCsv, `starts ${JSON.stringify(buf.toString('utf8', 0, 60))}`).toBeTruthy(); return;
     }
-    markStep(PERSONA, 3, 'PASS', `Rejection Report PDF ${buf.length} bytes`);
+    markStep(PERSONA, 3, 'PASS', `Rejection Report ${isPdf ? 'PDF' : 'CSV'} ${buf.length} bytes`);
   });
 
   test('Step 4 — Pull weekly Statistics Report (REPORTABLE)', async ({ page }) => {
@@ -98,7 +102,15 @@ test.describe.serial('Persona PD — Lab Manager', () => {
     const today = new Date();
     const weekAgo = new Date(today.getTime() - 7 * 86400000);
     const fmt = (d: Date): string => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
-    const url = `/api/OpenELIS-Global/ReportPrint?report=statisticsReport&startDate=${fmt(weekAgo)}&endDate=${fmt(today)}`;
+    // What the Statistics Report page sends with every box ticked (captured on testing 8 Dec 2026):
+    // lab units, priorities, reception time frames and the year. The old startDate/endDate form, like
+    // the page with nothing ticked, answers 500 (filing card candidate from 17 Nov 2026).
+    void fmt; void weekAgo;
+    const units = await apiCall<Array<{ id: string; isActive?: boolean }>>(page, '/api/OpenELIS-Global/rest/test-catalog/lab-units');
+    const sections = (Array.isArray(units.body) ? units.body : []).filter((u) => u.isActive !== false).map((u) => `labSections=${u.id}`).join('&');
+    const prio = ['ROUTINE', 'ASAP', 'STAT', 'TIMED', 'FUTURE_STAT'].map((x) => `priority=${x}`).join('&');
+    const url = `/api/OpenELIS-Global/ReportPrint?report=statisticsReport&type=indicator&${sections}&${prio}`
+      + `&receptionTime=NORMAL_WORK_HOURS&receptionTime=OUT_OF_NORMAL_WORK_HOURS&upperYear=${today.getFullYear()}`;
     const r = await apiCall<string>(page, url, { accept: 'application/pdf', expectBinary: true });
     if (!r.ok) {
       markStep(PERSONA, 4, 'FAIL',

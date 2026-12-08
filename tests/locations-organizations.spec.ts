@@ -339,6 +339,15 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     { k: 'no-response', abort: true },
   ];
 
+  /**
+   * The "low in a long list" record must be on the page the list opened. On a server with more than 100
+   * QA records (testing, 8 Dec 2026) it falls on page 2 and there is nothing to edit: skip, saying so.
+   */
+  async function skipUnlessListed(page: Page, id: string) {
+    const listed = await page.getByTestId(`locations-edit-${id}`).waitFor({ state: 'attached', timeout: 15_000 }).then(() => true, () => false);
+    test.skip(!listed, `record ${id} is not on the first 100 "QA" rows of this server's list`);
+  }
+
   /** Force the record's PUT to fail one way, press Save, and report what the user sees. */
   async function failedSave(page: Page, fcase: (typeof FAILURES)[number], id: string, open: 'search' | 'low' = 'search', waitAfter = 0) {
     await page.goto(LOCATIONS);
@@ -353,6 +362,7 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     });
     if (open === 'low') await openList(page, '', { q: 'QA', pageSize: '100' });
     else await openList(page, '', { q: S, pageSize: '100' });
+    if (open === 'low') await skipUnlessListed(page, id);
     const form = await openEdit(page, id);
     await form.locator(`#name-${id}`).fill(typed);
     await form.getByTestId('locations-save').click();
@@ -410,6 +420,9 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     test.fail();
     const o = await failedSave(page, FAILURES[0], F.low ?? F.f1, 'low');
     note('TC-LORG-04-low', o);
+    // Only a scrolled page tests the claim: a short list (the fresh CI stack) keeps the record near the
+    // top, and the tripwire then "passes" for the wrong reason (CI runs 354 and 355).
+    test.skip(o.scrollY < 200, `the page did not scroll (scrollY ${o.scrollY}): the list is too short to put the record low`);
     expect(o.fieldKept).toBe(o.typed);
     expect(o.onScreen, `the error is on screen (page scrolled ${o.scrollY}px)`).toBe(true);
   });
@@ -421,6 +434,7 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     await page.goto(LOCATIONS);
     const id = F.low ?? F.f1;
     await openList(page, '', { q: 'QA', pageSize: '100' });
+    await skipUnlessListed(page, id);
     const form = await openEdit(page, id);
     await form.locator(`#contact-${id}`).fill(`QA ok ${S}`);
     await form.getByTestId('locations-save').click();
@@ -429,6 +443,7 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     const obs = { onScreen: await inView(n), scrollY: await page.evaluate(() => window.scrollY) };
     note('TC-LORG-04-ok', obs);
     expect((await getDetail(page, id)).contactName).toBe(`QA ok ${S}`);
+    test.skip(obs.scrollY < 200, `the page did not scroll (scrollY ${obs.scrollY}): the list is too short to put the record low`);
     expect(obs.onScreen, `the success message is on screen (page scrolled ${obs.scrollY}px)`).toBe(true);
   });
 
@@ -1879,12 +1894,16 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     const uuid = () => db(`select fhir_uuid from clinlims.organization where id=${F.f1}`);
     const u0 = uuid();
     await openList(page, '', { q: `QLF${S}` });
+    // The search lists the record and whatever else carries the same code stem (its annex on CI, 2 rows;
+    // 1 row on testing, 8 Dec 2026): count what it lists rather than assume 2.
+    await expect(rows(page).first()).toBeVisible({ timeout: 15_000 });
+    const listed = await rows(page).count();
     const form = await openEdit(page, F.f1);
     const name = await form.locator(`#name-${F.f1}`).inputValue();
     await form.locator(`#name-${F.f1}`).fill(`${name} x`);
     await form.getByTestId('locations-save').click();
     await expect(notice(page)).toContainText('saved.');
-    await search(page, `QLF${S}`, 2);
+    await search(page, `QLF${S}`, listed);
     const f2 = await openEdit(page, F.f1);
     await f2.locator(`#name-${F.f1}`).fill(name);
     await f2.getByTestId('locations-save').click();
@@ -1898,7 +1917,10 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     const menu = await api(page, 'GET', '/rest/OrganizationMenu');
     note('TC-LORG-18', { ship: ship.text.slice(0, 200), alpha, fhirStatus: fhir?.status(), fhir: fhirText, menu: menu.status });
     expect(ship.status).toBe(200);
-    if (alpha) expect.soft(ship.text, 'Shipment Settings site organization is still Alpha').toContain(alpha);
+    // Only meaningful where Shipment Settings names a site organization at all: on the fresh CI stack it
+    // answers {"fhirUuid":"","orgId":""} (runs 354 and 355), so there is nothing to keep.
+    const shipSet = /"orgId"\s*:\s*"[^"]+"/.test(ship.text);
+    if (alpha && shipSet) expect.soft(ship.text, 'Shipment Settings site organization is still Alpha').toContain(alpha);
     expect(menu.status, 'legacy OrganizationMenu still answers').toBe(200);
     if (fhir) {
       expect.soft(fhir.status(), 'FHIR Organization read').toBe(200);

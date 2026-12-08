@@ -145,11 +145,11 @@ test.describe('EQA provider lane, deep (TC-EQAP)', () => {
       const r = await api(page, 'POST', '/eqa/provider/cycles', wizardBody({ participantOrganizationIds: [F.orgs.A, F.orgs.H] }));
       expect(r.status, r.text).toBe(422);
     });
-    test('TC-EQAP-18: a submission deadline before the distribution date [FLIP-WHEN-FIXED]', async ({ page }) => {
-      // FLIP-WHEN-FIXED (found 2026-10-12). ISO/IEC 17043 7.3.5.2: the participant is told the last
+    test('TC-EQAP-18: a submission deadline before the distribution date is refused [FIXED]', async ({ page }) => {
+      // GUARD since 8 Dec 2026: the tripwire passed in develop-stack CI run 355 (develop 075c003f): the
+      // wizard now answers 422. testing (an older deploy) still accepts it. Was FLIP-WHEN-FIXED (found 2026-10-12). ISO/IEC 17043 7.3.5.2: the participant is told the last
       // date results are accepted; a deadline before dispatch cannot be met. The wizard endpoint
       // checks neither date against the other (EQACycleServiceImpl.createProviderCycle).
-      test.fail();
       const r = await api(page, 'POST', '/eqa/provider/cycles', wizardBody({ cycleName: `QA-EQA-DEEP Backwards ${F.S}`, plannedStartDate: day(10), plannedEndDate: day(2) }));
       note('EQAP-18', { status: r.status, body: r.text.slice(0, 200) });
       expect(r.status, 'deadline before distribution is refused').toBe(422);

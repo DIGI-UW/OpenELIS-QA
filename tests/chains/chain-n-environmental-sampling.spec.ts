@@ -234,8 +234,26 @@ test.describe.serial('Chain N — Environmental Sampling (deep round-trip)', () 
       return;
     }
 
+    // Resolve the sample type, a test on it and a sampling site on THIS instance (8 Dec 2026): the
+    // payload's defaults (type 51, tests 767/769, site 4) belong to the stack it was captured on and
+    // answer 500 elsewhere (testing, and CI runs 354 and 355).
+    const types = await apiCall<Array<{ id?: string; value?: string }>>(page, VE_ENV_SAMPLE_TYPES);
+    const sites = await apiCall<Array<{ id?: number | string; code?: string; name?: string; active?: boolean }>>(page, VE_ENV_SAMPLING_SITES);
+    let sampleTypeId = '';
+    let testIds = '';
+    for (const t of (Array.isArray(types.body) ? types.body : [])) {
+      const tt = await apiCall<{ tests?: Array<{ id?: string }> }>(page, `/api/OpenELIS-Global/rest/sample-type-tests?sampleType=${t.id}`);
+      const first = ((tt.body as any)?.tests ?? []).map((x: any) => x.id).find(Boolean);
+      if (first) { sampleTypeId = String(t.id); testIds = String(first); break; }
+    }
+    const site = (Array.isArray(sites.body) ? sites.body : []).find((x) => x.active !== false && x.id);
+    if (!sampleTypeId || !site) {
+      markStep('N', 4, 'FAIL', `no environmental sample type with a test, or no sampling site (type=${sampleTypeId} site=${site?.id})`);
+      expect(sampleTypeId && site).toBeTruthy(); return;
+    }
     const date = ddMMyyyy();
-    const payload = buildEnvOrderPayload({ labNo, date });
+    const payload = buildEnvOrderPayload({ labNo, date, sampleTypeId, testIds,
+      samplingSiteId: String(site.id), samplingSiteName: site.name ?? '', samplingSiteCode: site.code ?? '' });
     const post = await apiCall(page, VE_CREATE, { method: 'POST', body: payload });
 
     if (!post.ok) {

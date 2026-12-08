@@ -54,9 +54,14 @@ test.describe('Add Order defaults (UTC+10)', () => {
     await page.waitForTimeout(1500);
 
     localAtStep = await page.evaluate(() => new Date().toTimeString().slice(0, 5));
-    // The browser's date when the order was entered: the assertion runs later, and a run that
-    // crosses midnight compared against the next day (CI run 293, 16/17 Nov 2026).
-    enteredOn = await page.evaluate(() => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`; });
+    // The SERVER's date when the order was entered (RULINGS R-01: dates follow the server time zone,
+    // not the browser's). Read now: the assertion runs later, and a run that crosses midnight compared
+    // against the next day (CI run 293). The browser date failed in CI run 355 (22:43 UTC is the next
+    // day in Port Moresby).
+    const st = await apiGet<{ date?: string }>(page, '/rest/server-time');
+    const [y, mo, d] = String(st.json?.date ?? '').split('-');
+    expect(d, `server date from /rest/server-time: ${st.text.slice(0, 80)}`).toBeTruthy();
+    enteredOn = `${d}/${mo}/${y}`;
     defaultReception = `${await page.locator('#order_receivedTime_hour').inputValue()}:${await page.locator('#order_receivedTime_minute').inputValue()}`;
     await expect(page.locator('#order_nextVisitDate'), 'Date of next visit starts empty').toHaveValue('');
     orderStepText = await page.locator('main').innerText();
@@ -84,7 +89,7 @@ test.describe('Add Order defaults (UTC+10)', () => {
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
     const r = await apiGet<{ sampleOrderItems?: { receivedTime?: string; receivedDateForDisplay?: string } }>(page, `/rest/SampleEdit?accessionNumber=${labNo}`);
     expect(r.json?.sampleOrderItems?.receivedTime, 'received time as entered').toBe('20:00');
-    expect(r.json?.sampleOrderItems?.receivedDateForDisplay, 'received on the day it was entered (local)').toBe(enteredOn);
+    expect(r.json?.sampleOrderItems?.receivedDateForDisplay, 'received on the day it was entered (server date, R-01)').toBe(enteredOn);
   });
 
   test('TC-TZ-05: Reception Time defaults to the local clock', async () => {

@@ -299,7 +299,9 @@ test('item 10 — photo dialogs escape the disabled fieldset and keep their cont
   await page.locator('.image-display').click();
   const open = page.locator('.cds--modal.is-visible');
   await expect(open).toBeVisible({ timeout: 10_000 });
-  const closeBtn = open.locator('button', { hasText: /^Close$/ }).first();
+  // The read-only viewer's Close is an icon button named "Close" (no text) since the caller passes
+  // `disabled` (8 Dec 2026), so find it by its accessible name.
+  const closeBtn = open.getByRole('button', { name: /^Close$/ }).first();
   await expect(closeBtn, 'the open dialog must expose an enabled Close').toBeEnabled();
   await closeBtn.click();
   await expect(open).toBeHidden({ timeout: 10_000 });
@@ -319,7 +321,7 @@ test('item 10 — photo dialogs escape the disabled fieldset and keep their cont
  * whichever way it is resolved (caller passes `disabled`, or the product decides
  * photo editing here is intended).
  */
-test('follow-up — Add Order photo remains editable on a read-only patient panel', async ({
+test('follow-up: Add Order photo opens read-only on a read-only patient panel', async ({
   page,
 }) => {
   const patientId = await patientWithPhoto(page);
@@ -348,28 +350,21 @@ test('follow-up — Add Order photo remains editable on a read-only patient pane
   });
 
   expect(state.fieldsetDisabled).toBe(true);
-  expect(
-    state.selectorDisabledProp,
-    'if this is now true, the caller was fixed to pass `disabled` in sync with the ' +
-      'fieldset — clicking should open the read-only viewer and this test should be ' +
-      'inverted to assert that instead',
-  ).toBe(false);
+  // INVERTED 8 Dec 2026 (testing): the caller now passes `disabled` in sync with the fieldset, so on
+  // a read-only patient panel the photo opens in the read-only viewer, as this note asked for.
+  // The component's `disabled` prop is not read off the fiber any more (the name it carries varies by
+  // build); what the user sees is the oracle: the read-only viewer opens.
+  test.info().annotations.push({ type: 'observed', description: `PatientImageSelector disabled prop: ${state.selectorDisabledProp}` });
 
   await page.locator('.image-display').click();
   const open = page.locator('.cds--modal.is-visible');
   await expect(open).toBeVisible({ timeout: 10_000 });
 
   const heading = (await open.locator('.cds--modal-header__heading').textContent())?.trim();
-  expect(
-    heading,
-    'documents current behaviour: the EDITABLE picker opens on a read-only panel',
-  ).toBe('Select Patient Photo');
-
-  // The edit affordances are genuinely reachable — evidence without performing a write.
+  expect(heading, 'the read-only viewer opens, not the editable picker').toBe('View Photo');
   for (const label of ['Import', 'Take Photo', 'Change Image', 'Confirm']) {
-    const btn = open.locator('button', { hasText: new RegExp(`^${label}$`) }).first();
-    if (await btn.count()) await expect(btn, `${label} is live`).toBeEnabled();
+    await expect(open.getByRole('button', { name: new RegExp(`^${label}$`) }), `no ${label} in the viewer`).toHaveCount(0);
   }
 
-  await open.locator('button', { hasText: /^Close$/ }).first().click();
+  await open.getByRole('button', { name: /^Close$/ }).first().click();
 });

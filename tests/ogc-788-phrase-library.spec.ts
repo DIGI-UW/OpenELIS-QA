@@ -30,6 +30,20 @@ const HX = { code: '.qa_hx', expansionText: 'Fever for 3 days, no antibiotics', 
 const BULK_A = { code: '.qa_bulk_a', expansionText: 'QA bulk phrase A', category: 'REPORTING', contexts: ['MICROBIOLOGY_CASE_NOTE'], active: true };
 const BULK_B = { code: '.qa_bulk_b', expansionText: 'QA bulk phrase B', category: 'REPORTING', contexts: ['MICROBIOLOGY_CASE_NOTE'], active: true };
 
+/**
+ * Tick one row of the phrase table. The table re-renders once its data settles, and a tick landing
+ * before that is lost ("Clicking the checkbox did not change its state", CI runs 354 and 355), so
+ * tick until it holds.
+ */
+async function tickRow(page: Page, code: string) {
+  const box = page.getByRole('checkbox', { name: `Select ${code}` });
+  await box.waitFor({ state: 'attached', timeout: 20_000 });
+  await expect(async () => {
+    if (!(await box.isChecked())) await box.click({ force: true });
+    await expect(box).toBeChecked({ timeout: 2_000 });
+  }).toPass({ timeout: 20_000 });
+}
+
 test.describe.configure({ mode: 'serial' });
 
 async function findPhrase(page: Page, code: string): Promise<any | undefined> {
@@ -201,8 +215,7 @@ test.describe('Phrase library (TC-PHR, OGC-788)', () => {
     const pick = async () => {
       await page.goto(url);
       for (const code of ['.qa_bulk_a', '.qa_bulk_b']) {
-        await page.getByRole('checkbox', { name: `Select ${code}` }).check({ force: true, timeout: 20_000 });
-        await expect(page.getByRole('checkbox', { name: `Select ${code}` })).toBeChecked();
+        await tickRow(page, code);
       }
     };
     await pick();
@@ -244,8 +257,7 @@ test.describe('Phrase library (TC-PHR, OGC-788)', () => {
     await ensurePhrase(page, BULK_A);
     await ensurePhrase(page, BULK_B);
     await page.goto(`${LIB}?q=.qa_bulk&context=all&category=all&status=all&sort=code%3Aasc&page=1&pageSize=20`);
-    await page.getByRole('checkbox', { name: 'Select .qa_bulk_b' }).check({ force: true, timeout: 20_000 });
-    await expect(page.getByRole('checkbox', { name: 'Select .qa_bulk_b' })).toBeChecked();
+    await tickRow(page, '.qa_bulk_b');
     await page.getByRole('button', { name: 'Remove local phrases' }).click();
     const dialog = page.getByRole('dialog').filter({ hasText: /Remove/ });
     await expect(dialog).toContainText('.qa_bulk_b');

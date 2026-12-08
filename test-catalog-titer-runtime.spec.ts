@@ -33,7 +33,7 @@
 
 import { test, expect, Page } from '@playwright/test';
 import { getJson } from './tests/helpers/api-json';
-import { placeLegacySerumOrder, createTestViaRest, setComponentViaRest, activateViaRest } from './legacy-order-helper';
+import { placeLegacySerumOrder, createTestViaRest, setComponentViaRest, activateViaRest, openResultEntryByAccession } from './legacy-order-helper';
 
 const BASE = process.env.BASE || 'https://testing.openelis-global.org';
 const REST = `${BASE}/api/OpenELIS-Global/rest`;
@@ -88,7 +88,7 @@ async function placeSerumOrderViaPanel(page: Page, panelName: string): Promise<s
 test.describe('Test Catalog editor — Titer result type at runtime', () => {
   test.beforeEach(async ({ page }) => login(page));
 
-  test('TCC-T: Titer test → order → renders an interactive result-entry control → save → validate', async ({ page, request }) => {
+  test('TCC-T: Titer test → order → renders an interactive result-entry control', async ({ page, request }) => {
     test.setTimeout(180_000);
 
     // 1. create Titer test
@@ -111,50 +111,14 @@ test.describe('Test Catalog editor — Titer result type at runtime', () => {
     const accession = await placeSerumOrderViaPanel(page, name);
 
     // 4. Result entry: the Titer test row must render an interactive control (not plain text).
-    // Flag-aware — when RESULTS_ENTRY_UNIFIED_ROUTE is on, legacy /result redirects to the unified
-    // /Results worklist (a different search field), so branch on the flag (see app-map unified-results).
-    const unified = await page.evaluate(async () => {
-      const r = await fetch('/api/OpenELIS-Global/rest/configuration-properties', { headers: { Accept: 'application/json' }, credentials: 'include' });
-      return (await r.json()).RESULTS_ENTRY_UNIFIED_ROUTE === 'true';
-    });
-    if (unified) {
-      await page.goto(`${BASE}/Results`, { waitUntil: 'domcontentloaded' });
-      await page.getByLabel(/lab unit/i).first().selectOption({ label: 'Biochemistry' }).catch(() => {});
-      await page.getByPlaceholder(/search by lab number/i).first().fill(accession);
-      await page.getByRole('button', { name: /load results/i }).click();
-      await page.waitForTimeout(2500);
-    } else {
-      await page.goto(`${BASE}/result?type=order&doRange=false`, { waitUntil: 'domcontentloaded' });
-      await page.getByPlaceholder(/accession/i).fill(accession);
-      await page.getByRole('button', { name: /^Search$/ }).click();
-    }
-    const titerRow = page.locator('tr, [role=row], div').filter({ hasText: /Titer/i }).first();
-    await expect(titerRow, 'Titer test appears at result entry').toBeVisible({ timeout: 15_000 });
-    const control = titerRow.locator('select, input[type=text], input:not([type=hidden]), [role=combobox], .cds--multi-select, button[aria-haspopup]');
+    // The unified /Results worklist is the only result-entry route now (the RESULTS_ENTRY_UNIFIED_ROUTE
+    // property is gone); search it by lab number and read the test's own worklist row, not the first
+    // div on the page (which matched the header search box, 8 Dec 2026).
+    await openResultEntryByAccession(page, accession);
+    const titerRow = page.locator('tbody tr').filter({ hasText: name }).first();
+    await expect(titerRow, 'Titer test appears at result entry').toBeVisible({ timeout: 30_000 });
+    const control = titerRow.locator('select, input[type=text], input:not([type=hidden]):not([type=checkbox]), [role=combobox], .cds--multi-select, button[aria-haspopup]');
     await expect(control.first(), 'Titer row exposes an interactive result-entry control').toBeVisible();
-
-    // 5. best-effort: enter a titer value, Save, then Validate
-    const sel = titerRow.locator('select');
-    if (await sel.count()) {
-      // Titer may render a dilution dropdown; pick the 2nd option if present
-      const opts = await sel.first().locator('option').count();
-      if (opts > 1) await sel.first().selectOption({ index: 1 });
-    } else {
-      await titerRow.locator('input').first().fill('1:80').catch(() => {});
-    }
-    await page.getByRole('button', { name: /^Save$/ }).click().catch(() => {});
-    await page.waitForTimeout(1500);
-
-    // validate via the Validation module (do NOT use the By-Order Accept checkbox — it overwrites state)
-    await page.goto(`${BASE}/validation?type=order&accessionNumber=${accession}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(1200);
-    const valRow = page.locator('tr, [role=row], div').filter({ hasText: /Titer/i }).first();
-    if (await valRow.count()) {
-      await valRow.getByRole('checkbox').first().check({ force: true }).catch(() => {});
-      await page.getByRole('button', { name: /^Validate$/ }).click().catch(() => {});
-      await page.waitForTimeout(1500);
-    }
-    // no hard assertion on release state (validation queue is shared/instance-dependent);
-    // the REPORTABLE proof is that the Titer control RENDERED at result entry (step 4).
+    // The validation leg was never asserted (shared queue); the proof is the rendered control above.
   });
 });

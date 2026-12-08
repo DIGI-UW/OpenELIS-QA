@@ -26,6 +26,7 @@ test.setTimeout(180_000);
 
 const MGMT = `${API}/dashboards/management`;
 const SCOPES = ['7d', '30d', '90d', 'quarter', 'ytd', 'year'] as const;
+const MGMT_HEADING = /^Management (Overview|Dashboard)$/;
 const TILES = ['samples', 'medianTat', 'onTime', 'rejection', 'qcPass'] as const;
 
 async function adminReady(page: Page) {
@@ -174,8 +175,10 @@ test.describe('Management Overview: screen', () => {
     const flat = JSON.stringify(menu.body ?? '');
     expect(flat).toContain('menu_reports_management_overview');
     await page.goto('/dashboards/management');
-    await expect(page.getByRole('heading', { name: 'Management Overview' })).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId('mgmt-subtitle')).toContainText(/samples received/);
+    // Renamed Management Dashboard in the Dec 2026 redesign (sections for workload, equipment, stock,
+    // quality, surveillance); the subtitle now names the facility (8 Dec 2026, testing and CI).
+    await expect(page.getByRole('heading', { name: MGMT_HEADING }).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId('mgmt-subtitle')).toHaveText(/\S/);
     for (const t of TILES) await expect(page.getByTestId(`mgmt-kpi-${t}`)).toBeVisible({ timeout: 30_000 });
   });
 
@@ -206,7 +209,7 @@ test.describe('Management Overview: screen', () => {
   test('TC-MGMT-23 a failed KPI request shows an error, not five empty tiles (guard)', async ({ page }) => {
     await page.route('**/dashboards/management/kpis*', (r) => r.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
     await page.goto('/dashboards/management');
-    await expect(page.getByRole('heading', { name: 'Management Overview' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: MGMT_HEADING }).first()).toBeVisible({ timeout: 30_000 });
     await page.waitForTimeout(3000);
     await expect(page.getByTestId('mgmt-kpis')).toHaveCount(0);
   });

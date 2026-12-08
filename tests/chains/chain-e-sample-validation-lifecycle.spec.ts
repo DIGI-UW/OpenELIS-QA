@@ -17,12 +17,14 @@
  */
 
 import { test, expect } from '@playwright/test';
-import { BASE, apiCall, findOrSeedOrder, markStep, requireStep, ChainOrderRef } from './_common';
+import { pdfText } from '../helpers/eqa-deep';
+import { BASE, apiCall, findOrSeedOrder, markStep, requireStep, ChainOrderRef, enterResultsForLabNumber, readResultsForLabNumber, validateResultsForLabNumber } from './_common';
 
 test.describe.serial('Chain E — Sample Validation Lifecycle', () => {
   let order: ChainOrderRef | null = null;
-  const initialValue = '99.9';
-  const retestValue = '50.0';
+  // Whole numbers: the LIS rounds to the test's precision (99.9 stored as 100 on testing, 8 Dec 2026).
+  const initialValue = '88';
+  const retestValue = '50';
 
   test.beforeAll(() => {
     // eslint-disable-next-line no-console
@@ -37,72 +39,73 @@ test.describe.serial('Chain E — Sample Validation Lifecycle', () => {
     markStep('E', 1, 'PASS', `Order ${order.accession} / test ${order.testName}`);
   });
 
+  // REWRITTEN 8 Dec 2026. The hand-built { paging, resultList } and ResultValidation bodies were
+  // invented and answer 400 (CI runs 354 and 355). Result entry and validation now go through the
+  // read-modify-write helpers Chain A uses (LogbookResults, AccessionValidation), and the re-test
+  // through the Validation review panel's own call, POST /rest/AccessionValidation/analysis/{id}/retest.
+  const enter = async (page: import('@playwright/test').Page, n: number, value: string) => {
+    const res = await enterResultsForLabNumber(page, order!.accession, {
+      valueByTestId: order!.testId ? { [order!.testId]: value } : undefined, defaultNumeric: value,
+    });
+    if (!res.ok) markStep('E', n, 'FAIL', `result entry failed: ${res.reason}`);
+    const back = await readResultsForLabNumber(page, order!.accession);
+    const landed = Array.from(back.values.values()).some((v) => v !== '' && Number(v) === Number(value));
+    expect(landed, `${value} reads back on ${order!.accession} (read [${Array.from(back.values.values()).join(', ')}])`).toBe(true);
+  };
+
   test('Step 2 — Enter initial (wrong) result via API (PERSIST, §11.5)', async ({ page }) => {
     requireStep('E', 2, !!order, '!order');
     await page.goto(BASE);
-    const post = await apiCall<unknown>(page, '/api/OpenELIS-Global/rest/LogbookResults', {
-      method: 'POST',
-      body: { paging: { totalPages: 1 }, resultList: [{ accessionNumber: order!.accession, testId: order!.testId, value: initialValue, isAccept: true, isReject: false }] },
-    });
-    if (!post.ok) {
-      markStep('E', 2, 'BLOCKED', `LogbookResults POST HTTP ${post.status}`);
-      test.info().annotations.push({ type: 'blocked', description: `result POST ${post.status}` });
-      return;
-    }
+    await enter(page, 2, initialValue);
     markStep('E', 2, 'PASS', `Initial result ${initialValue} entered for ${order!.accession}`);
   });
 
   test('Step 3 — Reject result for re-test via Validation API (PERSIST)', async ({ page }) => {
     requireStep('E', 3, !!order, '!order');
     await page.goto(BASE);
-    // Validation rejection is different from sample rejection: result is
-    // marked retest=true via the ResultValidation POST.
-    const post = await apiCall<unknown>(page, '/api/OpenELIS-Global/rest/ResultValidation', {
-      method: 'POST',
-      body: { paging: { totalPages: 1 }, validationList: [{ accessionNumber: order!.accession, testId: order!.testId, accepted: false, rejected: true, retest: true }] },
+    const q = await apiCall<{ resultList?: Array<Record<string, any>> }>(
+      page, `/api/OpenELIS-Global/rest/AccessionValidation?accessionNumber=${encodeURIComponent(order!.accession)}`);
+    const rows: Array<Record<string, any>> = (q.body as any)?.resultList ?? [];
+    const row = rows.find((r) => String(r.testId) === String(order!.testId)) ?? rows[0];
+    if (!row?.analysisId) {
+      markStep('E', 3, 'FAIL', `nothing waiting for validation on ${order!.accession} (HTTP ${q.status}, ${rows.length} rows)`);
+      expect(row?.analysisId, 'a result waiting for validation').toBeTruthy(); return;
+    }
+    const post = await apiCall<unknown>(page, `/api/OpenELIS-Global/rest/AccessionValidation/analysis/${row.analysisId}/retest`, {
+      method: 'POST', body: { ...row, note: 'QA_AUTO chain E: send for retest' },
     });
     if (!post.ok) {
-      markStep('E', 3, 'BLOCKED', `ResultValidation reject HTTP ${post.status}`);
-      test.info().annotations.push({ type: 'blocked', description: 'reject for retest' });
-      return;
+      markStep('E', 3, 'FAIL', `send for retest HTTP ${post.status}: ${JSON.stringify(post.body ?? '').slice(0, 160)}`);
+      expect(post.ok).toBeTruthy(); return;
     }
-    markStep('E', 3, 'PASS', `Result marked for retest`);
+    markStep('E', 3, 'PASS', `Analysis ${row.analysisId} sent for retest`);
   });
 
   test('Step 4 — Re-enter corrected result (PERSIST)', async ({ page }) => {
     requireStep('E', 4, !!order, '!order');
     await page.goto(BASE);
-    const post = await apiCall<unknown>(page, '/api/OpenELIS-Global/rest/LogbookResults', {
-      method: 'POST',
-      body: { paging: { totalPages: 1 }, resultList: [{ accessionNumber: order!.accession, testId: order!.testId, value: retestValue, isAccept: true, isReject: false, isRetest: true }] },
-    });
-    if (!post.ok) {
-      markStep('E', 4, 'BLOCKED', `Retest POST HTTP ${post.status}`);
-      test.info().annotations.push({ type: 'blocked', description: 'retest write' });
-      return;
-    }
+    await enter(page, 4, retestValue);
     markStep('E', 4, 'PASS', `Corrected result ${retestValue} entered`);
   });
 
   test('Step 5 — Validate the corrected result (PERSIST)', async ({ page }) => {
     requireStep('E', 5, !!order, '!order');
     await page.goto(BASE);
-    const post = await apiCall<unknown>(page, '/api/OpenELIS-Global/rest/ResultValidation', {
-      method: 'POST',
-      body: { paging: { totalPages: 1 }, validationList: [{ accessionNumber: order!.accession, testId: order!.testId, accepted: true, rejected: false }] },
-    });
-    if (!post.ok) {
-      markStep('E', 5, 'BLOCKED', `Validate HTTP ${post.status}`);
-      test.info().annotations.push({ type: 'blocked', description: 'final validation' });
-      return;
+    const val = await validateResultsForLabNumber(page, order!.accession);
+    if (!val.ok) {
+      markStep('E', 5, 'FAIL', `validation failed: ${val.reason}`);
+      expect(val.ok, val.reason).toBeTruthy(); return;
     }
-    markStep('E', 5, 'PASS', `Validation submitted`);
+    markStep('E', 5, 'PASS', `Validation submitted: ${val.reason}`);
   });
 
   test('Step 6 — Patient report contains corrected value, not initial value (CROSS-LINK, ROUND-TRIP)', async ({ page }) => {
     requireStep('E', 6, !!order, '!order');
     await page.goto(BASE);
-    const url = `/api/OpenELIS-Global/ReportPrint?report=patient&type=patient&accessionNumber=${encodeURIComponent(order!.accession)}`;
+    // The Patient Status Report as the Routine Reports screen sends it (see Chain A step 5): report
+    // patientCILNSP_vreduit, the lab number as a one-order range.
+    const a = encodeURIComponent(order!.accession);
+    const url = `/api/OpenELIS-Global/ReportPrint?report=patientCILNSP_vreduit&type=patient&accessionDirect=${a}&highAccessionDirect=${a}&dateOfBirthSearchValue=&selPatient=&referringSiteId=&onlyResults=false&_onlyResults=on&dateType=RESULT_DATE&lowerDateRange=&upperDateRange=`;
     const r = await apiCall<string>(page, url, { accept: 'application/pdf', expectBinary: true });
     if (!r.ok) { markStep('E', 6, 'FAIL', `ReportPrint HTTP ${r.status}`); expect(r.ok).toBeTruthy(); return; }
     const buf = Buffer.from(String(r.body), 'base64');
@@ -113,9 +116,11 @@ test.describe.serial('Chain E — Sample Validation Lifecycle', () => {
     }
     // PDF text extraction is noisy — just check that the corrected
     // value appears and the initial wrong value doesn't.
-    const text = buf.toString('latin1');
-    const hasCorrected = text.includes(retestValue);
-    const hasInitial = text.includes(initialValue);
+    const text = pdfText(buf);
+    // The report prints the value at the test's precision (50.0 may print as 50): match the number.
+    const num = (v: string) => new RegExp(`(^|[^0-9.])${String(Number(v)).replace('.', '\\.')}(\\.0+)?([^0-9]|$)`);
+    const hasCorrected = num(retestValue).test(text);
+    const hasInitial = num(initialValue).test(text);
     if (!hasCorrected) {
       markStep('E', 6, 'FAIL',
         `Corrected value ${retestValue} NOT in patient report`,

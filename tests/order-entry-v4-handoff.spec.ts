@@ -260,7 +260,13 @@ test.describe('R-TIME one clock', () => {
       await openEnter(page);
       const enterFmt = await page.getByRole('textbox', { name: 'Date of Birth' }).getAttribute('placeholder');
       await page.goto('/order/clinical', { waitUntil: 'domcontentloaded' });
-      const dashFmt = await page.getByRole('textbox', { name: 'From' }).getAttribute('placeholder', { timeout: 60_000 });
+      // The dashboard's pickers take the site format once its configuration has loaded; read the
+      // placeholder until it settles rather than at first paint (8 Dec 2026).
+      const from = page.getByRole('textbox', { name: 'From' });
+      await from.waitFor({ state: 'visible', timeout: 60_000 });
+      let dashFmt: string | null = null;
+      await expect.poll(async () => (dashFmt = await from.getAttribute('placeholder')),
+        { message: `dashboard From placeholder vs Enter Order ${enterFmt}`, timeout: 20_000 }).toBe(enterFmt);
       expect(dashFmt, `dashboard ${dashFmt} vs Enter Order ${enterFmt}`).toBe(enterFmt);
     } finally {
       await setLocale(page, before);

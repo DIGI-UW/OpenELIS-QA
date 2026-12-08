@@ -282,10 +282,14 @@ test.describe('Removing a test from an environmental order (OGC-1613)', () => {
     await page.waitForLoadState('networkidle');
     await page.locator('main').getByRole('button', { name: /^Tests & Panels/ }).first().click();
     // The tick list renders before its state settles; untick until the box really is clear.
-    const box = page.locator('main').getByRole('checkbox', { name: testName, exact: true });
+    // The test's own tick box in the Tests & Panels list (id test-<n>-<testId>). Since Dec 2026 the
+    // order also shows a compliance-plan checkbox with the same name (compliance-plan-<testId>), so
+    // the name alone matches two boxes (8 Dec 2026, testing and CI run 355).
+    const box = page.locator('main').getByRole('checkbox', { name: testName, exact: true }).and(page.locator('[id^="test-"]'));
     await expect(box, `${testName} is ticked`).toBeChecked({ timeout: 20_000 });
+    const boxId = await box.getAttribute('id');
     await expect(async () => {
-      if (await box.isChecked()) await page.locator('main label, main span', { hasText: new RegExp(`^${testName}$`) }).last().click();
+      if (await box.isChecked()) await page.locator(`main label[for="${boxId}"]`).click();
       await expect(box).not.toBeChecked({ timeout: 2_000 });
     }, `${testName} unticked`).toPass({ timeout: 20_000 });
     await page.locator('main').getByRole('button', { name: /^Save$/ }).first().click();

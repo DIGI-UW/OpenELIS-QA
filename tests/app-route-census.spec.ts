@@ -52,7 +52,7 @@ const ROUTES: Array<{ id: string; path: string; label: string }> = [
   { id: 'Storage-boxes', path: '/Storage/boxes', label: 'Storage - Boxes' },
   { id: 'SampleShipment', path: '/SampleShipment', label: 'Sample Shipment' },
   { id: 'analyzers', path: '/analyzers', label: 'Analyzers List' },
-  { id: 'analyzers-errors', path: '/analyzers/errors', label: 'Analyzer Error Dashboard' },
+  // analyzers-errors (/analyzers/errors) retired 8 Dec 2026: no menu item leads there and the route redirects away.
   { id: 'analyzers-types', path: '/analyzers/types', label: 'Analyzer Types' },
   { id: 'analyzers-qc-db', path: '/analyzers/qc/db', label: 'QC Dashboard' },
   { id: 'analyzers-qc-rule', path: '/analyzers/qc/rule-config', label: 'QC Rule Configuration' },

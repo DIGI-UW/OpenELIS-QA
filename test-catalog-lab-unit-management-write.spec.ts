@@ -220,7 +220,7 @@ async function setUnitActive(page: Page, unitId: string, active: boolean): Promi
   const current = (await api(page, `/lab-units-management/${unitId}`)).body?.data?.isActive;
   if (current === active) return;
   await page.goto(`${BASE}${LIST_ROUTE}/${unitId}/basic-info`);
-  await page.getByText(/^(Active|Inactive)$/).first().click();
+  await page.locator('#lu-active').click();
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await page.waitForTimeout(2000);
 }
@@ -347,7 +347,7 @@ test.describe('Lab Unit Management — write paths (OGC-189, PR #4121)', () => {
 
     // Make sure Active ends up ON whatever it was before, so the fixture is left usable.
     const beforeActive = (await api(page, `/lab-units-management/${id}`)).body?.data?.isActive;
-    if (!beforeActive) await page.getByText(/^(Active|Inactive)$/).first().click();
+    if (!beforeActive) await page.locator('#lu-active').click();
 
     await page.getByRole('button', { name: 'Save', exact: true }).click();
 
@@ -475,30 +475,24 @@ test.describe('Lab Unit Management — write paths (OGC-189, PR #4121)', () => {
     ).toEqual(realOrderBefore);
   });
 
-  test('LU-W-10: deactivating a lab unit that still holds an assigned test is allowed without a prompt (CONTRACT FACT — unbuilt OGC-189 AC, FLIP-WHEN-FIXED)', async ({ page }) => {
-    // OGC-189's Activation/Deactivation AC requires an impact summary and three options
-    // (keep / deactivate all / reassign) before a unit goes inactive. None of it is built today:
-    // the toggle saves silently even with tests still attached. Casey confirmed 2026-09-02 that
-    // the cascade IS wanted, so this asserts the present state and fails — deliberately — the
-    // moment the flow ships, which is the signal to rewrite it against the new behaviour.
-    // See LU-W-11 for the order-entry half of the same gap.
+  test('LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)', async ({ page }) => {
+    // GUARD since 8 Dec 2026 (was a CONTRACT FACT tripwire, "allowed without a prompt"). OGC-189's
+    // deactivation flow shipped (17 Nov 2026): turning Active off on a unit that holds tests opens
+    // "Deactivate lab unit" with what it holds and the keep / deactivate all / reassign choice. The
+    // old case clicked the first "Active"/"Inactive" text on the page, which since the tracked-media
+    // switch is often not the Active switch, so it "passed" without deactivating anything.
     const id = await ensureFixture(page);
-    await page.goto(`${BASE}${LIST_ROUTE}/${id}/basic-info`);
-
-    await page.getByText(/^(Active|Inactive)$/).first().click();
-    await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await page.waitForTimeout(2000);
-
-    expect(
-      await page.locator('.cds--modal.is-visible').count(),
-      'no confirmation modal stands between the toggle and deactivation today',
-    ).toBe(0);
-
-    // Leave the fixture Active.
     await setUnitActive(page, id, true);
-    await expect
-      .poll(async () => (await api(page, `/lab-units-management/${id}`)).body?.data?.isActive, { timeout: 20000 })
-      .toBe(true);
+    const tests = (await api(page, `/lab-units-management/${id}/tests`)).body;
+    test.skip(!Array.isArray(tests) || tests.length === 0, 'the fixture unit holds no test, so there is nothing to ask about');
+    await page.goto(`${BASE}${LIST_ROUTE}/${id}/basic-info`);
+    await page.locator('#lu-active').click();
+    const dialog = page.getByRole('dialog').filter({ hasText: /Deactivate lab unit/i });
+    await expect(dialog, 'turning Active off on a unit with tests asks first').toBeVisible({ timeout: 15000 });
+    await dialog.getByRole('button', { name: /^Cancel$/ }).click();
+    await expect(dialog).toBeHidden({ timeout: 10000 });
+    // Nothing was deactivated.
+    expect((await api(page, `/lab-units-management/${id}`)).body?.data?.isActive, 'the unit is still active').toBe(true);
   });
 
   test('LU-W-11: [SPEC-DIVERGENCE] deactivating a lab unit does NOT remove its active tests from order entry (FLIP-WHEN-FIXED)', async ({ page }) => {

@@ -73,12 +73,15 @@ async function listDashboardOrders(page: Page, domain: DomainLane): Promise<Arra
   await page.goto('/order/' + domain, { waitUntil: 'domcontentloaded' }).catch(() => undefined);
   await page.waitForTimeout(4500);
   if (page.url().includes('/login')) return [];
+  // The dashboard shows a "Loading..." row for up to ~20 s on testing; wait it out (17 Nov 2026).
+  await page.waitForFunction(() => !/Loading/i.test(document.querySelector('table tbody')?.textContent || 'Loading'), null, { timeout: 30_000 }).catch(() => undefined);
   return page.evaluate(() => {
     const rows = Array.from(document.querySelectorAll('table tbody tr'));
     const out: Array<{ labNumber: string; progress: string }> = [];
     for (const r of rows) {
       const cells = Array.from(r.querySelectorAll('td')).map((c) => (c.textContent || '').trim());
-      const lab = cells.find((c) => /^[A-Z]{2,4}[0-9]{10,}/.test(c));
+      // DEV0126... on the CI stack; site formats such as 260001V3 on testing.
+      const lab = cells.find((c) => /^([A-Z]{2,4}[0-9]{10,}|[0-9]{6}[A-Z0-9]{2,4})$/.test(c));
       if (!lab) continue;
       const prog = cells.find((c) => /^[0-9]+\/[0-9]+/.test(c)) || '';
       out.push({ labNumber: lab, progress: prog });
@@ -108,7 +111,20 @@ export async function seedDomainOrder(page: Page, domain: DomainLane = 'clinical
     return m ? Number(m[1]) / Number(m[2]) : 0;
   };
   const rank = (a: { progress: string }, b: { progress: string }) => score(b.progress) - score(a.progress);
-  const workable = existing.filter((o) => score(o.progress) < 1).sort(rank);
+  // Only reuse orders for QA patients that carry tests: a writing chain must not touch other
+  // people's orders on a shared server (17 Nov 2026: the seeder picked a patientless order).
+  const isQa = async (labNumber: string) => {
+    const r = await page.evaluate(async (lab) => {
+      const res = await fetch('/api/OpenELIS-Global/rest/SampleEdit?accessionNumber=' + encodeURIComponent(lab), { credentials: 'include', headers: { Accept: 'application/json' } });
+      return res.ok ? res.json() : null;
+    }, labNumber).catch(() => null);
+    const who = [r?.patientName, r?.nationalId, r?.subjectNumber].map((x) => String(x ?? '')).join(' ');
+    return !!r && (r.existingTests?.length ?? 0) > 0 && /Sebby|0123456|\bqa[-_]|QA_AUTO|Qaauto/i.test(who);
+  };
+  const workable: typeof existing = [];
+  for (const o of existing.filter((x) => score(x.progress) < 1).sort(rank)) {
+    if (await isQa(o.labNumber)) { workable.push(o); break; }
+  }
 
   if (workable.length) {
     const best = workable[0];

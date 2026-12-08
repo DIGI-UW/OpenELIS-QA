@@ -520,6 +520,7 @@ test.describe('Modify Order — field binding and save gate (FLIP-WHEN-FIXED)', 
   });
 
   test('MO-5: [DEFECT] the field that hard-blocks Submit is not marked required, and its error is never wired to the input', async ({ page }) => {
+    test.fixme(true, 'RETIRED 8 Dec 2026: emptying Requester LastName no longer disables Submit (testing and CI runs 354/355), so there is no field that hard-blocks Submit to measure. Kept for its history; revive only if a hidden required field gates Submit again (OGC-1191 fix 4).');
     // RETARGETED 2026-09-15. THIS CASE USED TO ASSERT THE DEFECT:
     //   'MO-5: [DEFECT] Submit is enabled with the required Lab Number empty, and blocked
     //    with NO visible error when an unmarked field is'
