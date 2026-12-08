@@ -335,8 +335,8 @@ Enter a QA_Water pH result above the QA Water Quality Standard threshold. **Expe
 
 ## Cross-cutting: tables (TC-TBL)
 
-### TC-TBL-00: The Inventory table offers several page sizes
-Canary for TC-TBL-01. Automated: `tests/table-labels.spec.ts`. **Criterion:** RENDER.
+### TC-TBL-00: The Test Catalog list offers several page sizes
+Canary for TC-TBL-01 (moved off Inventory 8 Dec 2026: the CI stack has no inventory rows, so no pager). Automated: `tests/table-labels.spec.ts`. **Criterion:** RENDER.
 
 ### TC-TBL-01: Every paged table offers the standard page sizes
 Results, Validation, Cytology, IHC, Order dashboards. **Expected:** 10/20/50/100 (as Inventory and Alerts do). **Today:** one option equal to the current row count (R55). Automated (test.fail): `tests/table-labels.spec.ts`. **Criterion:** FUNCTION.

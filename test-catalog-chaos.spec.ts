@@ -127,21 +127,37 @@ test.describe('Test Catalog chaos: Basic Info save faults (TC-CHAOS-BI)', () => 
     await b.context().close();
   });
 
-  test('CHAOS-BI-06: markup typed into the description is stored and shown as text, never run', async ({ page }) => {
+  test('CHAOS-BI-06: markup typed into the description is refused or stored as text, never run', async ({ page }) => {
+    // Since early Dec 2026 the server refuses markup in a field: 400 error.request.markupNotAllowed
+    // (8 Dec 2026, testing and the CI stack). Either outcome is safe; what must hold is that the user
+    // is told when it is refused, nothing is stored half-way, and nothing runs.
     const t = await seed(page, 'BI6');
+    const before = (await basicOf(page, t.id)).description;
     const markup = `QA <b>bold</b><img src=x onerror="window.__qaXss=1"> ${RUN}`;
     let dialogs = 0;
     page.on('dialog', (d) => { dialogs++; void d.dismiss(); });
     await open(page, `/MasterListsPage/TestCatalogEditor/${t.id}/basic-info`);
+    await watchToasts(page);
     const desc = page.locator('#basic-info-description');
     await desc.waitFor({ state: 'visible', timeout: 60_000 });
     await desc.fill(markup);
     const resp = nextResponse(page, 'PUT', BASIC);
     await page.getByRole('button', { name: /^save$/i }).last().click();
-    expect((await resp).status()).toBe(200);
-    expect((await basicOf(page, t.id)).description, 'stored as typed').toBe(markup);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#basic-info-description'), 'shown back as plain text').toHaveValue(markup, { timeout: 60_000 });
+    const r = await resp;
+    const body = await r.text().catch(() => '');
+    test.info().annotations.push({ type: 'observed', description: `save answered ${r.status()}: ${body.slice(0, 200)}` });
+    if (r.status() === 400) {
+      expect(body, 'refused because of the markup').toMatch(/markup/i);
+      await expect.poll(async () => (await errorToasts(page)).length
+        + await page.locator('.cds--inline-notification--error, .cds--form-requirement').count(),
+      { message: 'the user is told the save was refused', timeout: 15_000 }).toBeGreaterThan(0);
+      expect((await basicOf(page, t.id)).description, 'nothing stored').toBe(before);
+    } else {
+      expect(r.status(), `save answered ${r.status()}: ${body.slice(0, 300)}`).toBe(200);
+      expect((await basicOf(page, t.id)).description, 'stored as typed').toBe(markup);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#basic-info-description'), 'shown back as plain text').toHaveValue(markup, { timeout: 60_000 });
+    }
     expect(await page.evaluate(() => (window as any).__qaXss ?? 0), 'the onerror handler never ran').toBe(0);
     expect(await page.locator('main img[src="x"]').count(), 'no <img> was injected into the page').toBe(0);
     expect(dialogs, 'no dialog was raised').toBe(0);

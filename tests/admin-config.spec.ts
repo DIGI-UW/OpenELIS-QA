@@ -136,8 +136,15 @@ test.describe('Admin Configuration (TC-ADMIN)', () => {
       '/MasterListsPage/ExternalInstitutes',
     ];
 
+    // The verified route first, and wait for the SPA to paint before judging (8 Dec 2026: the body was
+    // read at load, before /organizationManagement had redirected to /locations and rendered, so the
+    // loop fell through to the last fallback route, which renders an empty page).
     let found = false;
-    for (const u of refLabUrls) {
+    await page.goto(`${BASE}${refLabUrls[0]}`);
+    if (await page.getByRole('heading', { name: ORG_HEADING }).first().waitFor({ state: 'visible', timeout: 20_000 }).then(() => true, () => false)) {
+      found = true;
+    }
+    for (const u of found ? [] : refLabUrls) {
       const res = await page.goto(`${BASE}${u}`).catch(() => null);
       if (res && res.ok() && !page.url().includes('LoginPage')) {
         const text = await page.textContent('body') ?? '';

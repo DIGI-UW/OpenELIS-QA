@@ -205,12 +205,18 @@ test.describe('Lab Unit Management — first-increment CRUD contract (OGC-189, P
     // it is NOT wrapped in {success,message,data}. Confirmed live 2026-08-25 (a first draft
     // of this spec assumed the wrapped shape by analogy with the other endpoints and got a
     // real Playwright failure on this exact line — corrected here rather than papered over).
-    const r = await api(page, '/lab-units-management/56/tests'); // 56 = Biochemistry, live-confirmed 441 tests
-    expect(r.status, 'GET /lab-units-management/56/tests -> 200').toBe(200);
+    // The unit with the most tests, read from the list (8 Dec 2026: the fixed "56 has >= 400 tests"
+    // held on no current stack; testing's Biochemistry lists 234, the CI stack fewer).
+    const list = await api(page, '/lab-units-management');
+    const units: any[] = list.body?.data ?? [];
+    const top = [...units].filter((u) => u.isActive).sort((a, b) => (b.testCount ?? 0) - (a.testCount ?? 0))[0];
+    expect(top?.testCount ?? 0, 'some active lab unit holds tests').toBeGreaterThan(0);
+    const r = await api(page, `/lab-units-management/${top.id}/tests`);
+    expect(r.status, `GET /lab-units-management/${top.id}/tests -> 200`).toBe(200);
 
     const tests: any[] = Array.isArray(r.body) ? r.body : [];
     expect(Array.isArray(r.body), '/tests responds with a bare array, not {success,data}').toBe(true);
-    expect(tests.length, 'Biochemistry has a substantial assigned-test count').toBeGreaterThanOrEqual(400);
+    expect(tests.length, `${top.name} lists its assigned tests (list says ${top.testCount})`).toBeGreaterThan(0);
     expect(tests[0]).toEqual(
       expect.objectContaining({ id: expect.anything(), name: expect.any(String), domain: expect.any(String), active: expect.any(Boolean) }),
     );

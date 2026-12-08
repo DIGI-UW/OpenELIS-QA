@@ -320,25 +320,19 @@ test.describe('Suite AA — Results By Patient & By Order', () => {
 
 
   test('TC-RBO-05: Search by accession number returns results', async ({ page }) => {
+    // Since the unified results route, /AccessionResults lands on /Results, which searches by lab
+    // number and lists the order's pending tests (8 Dec 2026). The old flow filled the first input on
+    // the page before the redirect had settled.
     const candidates = ['/AccessionResults', '/OrderResults', '/order/results'];
     await navigateWithDiscovery(page, candidates);
+    const box = page.locator('#unifiedResultsSearch').or(page.getByPlaceholder(/lab number|accession/i)).first();
+    await box.waitFor({ state: 'visible', timeout: 30_000 });
+    await box.fill(ACCESSION);
+    await box.press('Enter');
 
-    // Search by accession
-    const selectors = [
-      'input[placeholder*="accession" i]',
-      'input[id*="accession" i]',
-      'input',
-    ];
-    const success = await fillSearchField(page, ACCESSION, selectors);
-
-    // Was conditional (2026-11-17): the case asserted nothing when this did not hold.
-    expect(success, 'precondition: success').toBeTruthy();
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(2000);
-
-    // Verify accession appears in results
-    const accessionInResults = page.getByText(ACCESSION, { exact: false });
-    await expect(accessionInResults).toBeVisible({ timeout: 8000 });
+    // Verify accession appears in results (the worklist row names it)
+    const accessionInResults = page.locator('tbody tr').filter({ hasText: ACCESSION }).first();
+    await expect(accessionInResults).toBeVisible({ timeout: 20_000 });
   });
 
   test('TC-RBO-06: Results display includes test name, result value, status', async ({ page }) => {

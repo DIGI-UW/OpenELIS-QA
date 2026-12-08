@@ -34,12 +34,21 @@ import { BASE, apiCall, markStep } from '../chains/_common';
 
 const PERSONA = 'PF';
 const TEST_USER = {
-  loginName: `qa_auto_pf_receptionist_${Date.now()}`,
+  // Login names may not contain digits (testing, 17 Nov 2026): the stamp is spelled in letters.
+  loginName: `qa_auto_pf_recept_${Date.now().toString().slice(-6).replace(/\d/g, (d) => 'abcdefghij'[Number(d)])}`,
   password: 'QA_Auto_PW_2026!',
   firstName: 'QA',
   lastName: 'AUTO_PF',
   role: 'Receptionist',
 };
+
+/** Save one Sample Entry Configuration row the way its page does: read the row's form, change the value, POST it back. */
+async function setSampleEntryConfig(page: import('@playwright/test').Page, id: string, value: string) {
+  const form = await apiCall<Record<string, unknown>>(page, `/api/OpenELIS-Global/rest/SampleEntryConfig?ID=${id}`);
+  return apiCall<unknown>(page, `/api/OpenELIS-Global/rest/SampleEntryConfig?ID=${id}`, {
+    method: 'POST', body: { ...((form.body as Record<string, unknown>) ?? {}), value },
+  });
+}
 
 test.describe.serial('Persona PF — Lab Administrator (first-time setup)', () => {
   let originalPrimaryColor: string | null = null;
@@ -59,9 +68,7 @@ test.describe.serial('Persona PF — Lab Administrator (first-time setup)', () =
     }
     if (eqaEnabledEntryId && originalEqaEnabledValue !== null) {
       // Restore the eqaEnabled config to its original value
-      await apiCall(page, '/api/OpenELIS-Global/rest/SampleEntryConfigurationMenu', {
-        method: 'POST', body: { ID: eqaEnabledEntryId, value: originalEqaEnabledValue },
-      });
+      await setSampleEntryConfig(page, eqaEnabledEntryId, originalEqaEnabledValue);
     }
     await ctx.close();
   });
@@ -113,14 +120,18 @@ test.describe.serial('Persona PF — Lab Administrator (first-time setup)', () =
     // /rest/TestAdd is LEGACY and is not called by the current UI; it returns a
     // bare 500 and that is NOT evidence of a product blocker. This step used to
     // post to it and report "lab admin is BLOCKED", which was a false positive.
+    // The body the Test Catalog editor sends (8 Dec 2026): name, reporting name, code, domain, a
+    // lab unit and the sample types. The old testName / sampleTypeId / resultTypeId shape answers 400.
+    const stamp = `${Date.now()}`.slice(-7);
+    const units = await apiCall<Array<{ id: string; isActive?: boolean }>>(page, '/api/OpenELIS-Global/rest/test-catalog/lab-units');
+    const types = await apiCall<{ data?: Array<{ id: string; domain?: string; isActive?: boolean }> }>(page, '/api/OpenELIS-Global/rest/sample-types');
+    const lu = (Array.isArray(units.body) ? units.body : []).find((u) => u.isActive !== false);
+    const st = ((types.body as any)?.data ?? []).find((t: any) => t.domain === 'CLINICAL' && t.isActive !== false);
+    expect(lu && st, 'an active lab unit and a clinical sample type to create the test in').toBeTruthy();
+    const name = `QA_AUTO_PF_Test_${stamp}`;
     const r = await apiCall<unknown>(page, '/api/OpenELIS-Global/rest/test-catalog/tests', {
       method: 'POST',
-      body: {
-        testName: `QA_AUTO_PF_Test_${Date.now()}`,
-        sampleTypeId: '4',
-        resultTypeId: '1',
-        active: 'true',
-      },
+      body: { name, reportingName: name, code: `QAPF${stamp}`, domain: 'CLINICAL', labUnitId: String(lu!.id), sampleTypeIds: [String(st.id)], description: name },
     });
     // Was PARTIAL, a silent pass (2026-11-17): a refused create is now a failure to look at.
     expect(r.ok, `test-catalog/tests creates the test (HTTP ${r.status}); if this is the spec's body shape, capture the editor's POST`).toBe(true);
@@ -138,39 +149,35 @@ test.describe.serial('Persona PF — Lab Administrator (first-time setup)', () =
 
   test('Step 4 — Enable EQA (the hidden-requirement catch)', async ({ page }) => {
     await page.goto(BASE);
-    const config = await apiCall<Array<{ id?: string; name?: string; value?: string }>>(
-      page, '/api/OpenELIS-Global/rest/SampleEntryConfigurationMenu'
-    );
+    // The Sample Entry Configuration page reads GET /rest/SampleEntryConfigMenu (menuList) and saves
+    // one row with POST /rest/SampleEntryConfig?ID=<id> (the row's form, value changed). The old
+    // /rest/SampleEntryConfigurationMenu is a 404 (8 Dec 2026).
+    const menu = async () => {
+      const c = await apiCall<{ menuList?: Array<{ id?: string; name?: string; value?: string }> }>(page, '/api/OpenELIS-Global/rest/SampleEntryConfigMenu');
+      return { ok: c.ok, status: c.status, entries: (c.body as any)?.menuList ?? [] as Array<{ id?: string; name?: string; value?: string }> };
+    };
+    const config = await menu();
     if (!config.ok) {
-      markStep(PERSONA, 4, 'BLOCKED', `SampleEntryConfigurationMenu HTTP ${config.status}`);
-      test.info().annotations.push({ type: 'blocked', description: 'config menu unreachable' });
-      return;
+      markStep(PERSONA, 4, 'BLOCKED', `SampleEntryConfigMenu HTTP ${config.status}`);
+      expect(config.ok, 'the Sample Entry Configuration list loads').toBeTruthy(); return;
     }
-    const entries = Array.isArray(config.body) ? config.body : [];
-    const eqaEntry = entries.find(e => e.name === 'eqaEnabled' || e.name?.toLowerCase().includes('eqa'));
+    const eqaEntry = config.entries.find((e: any) => e.name === 'eqaEnabled');
     if (!eqaEntry?.id) {
       markStep(PERSONA, 4, 'FAIL',
-        `THE HIDDEN-REQUIREMENT CATCH: cannot find eqaEnabled in SiteEntryConfiguration`,
+        `THE HIDDEN-REQUIREMENT CATCH: cannot find eqaEnabled in Sample Entry Configuration`,
         `Admin sees EQA in the sidebar, can't find the toggle, files bug tickets. Phase 27 cancelled 7 of these (OGC-518–524).`);
       expect(eqaEntry).toBeTruthy(); return;
     }
     eqaEnabledEntryId = eqaEntry.id;
     originalEqaEnabledValue = eqaEntry.value ?? 'false';
 
-    const setTrue = await apiCall<unknown>(page, '/api/OpenELIS-Global/rest/SampleEntryConfigurationMenu', {
-      method: 'POST', body: { ID: eqaEntry.id, value: 'true' },
-    });
+    const setTrue = await setSampleEntryConfig(page, eqaEntry.id, 'true');
     if (!setTrue.ok) {
       markStep(PERSONA, 4, 'FAIL', `Setting eqaEnabled HTTP ${setTrue.status}`);
       expect(setTrue.ok).toBeTruthy(); return;
     }
     // Round-trip
-    const verify = await apiCall<Array<{ id?: string; value?: string }>>(
-      page, '/api/OpenELIS-Global/rest/SampleEntryConfigurationMenu'
-    );
-    const after = (verify.ok && Array.isArray(verify.body))
-      ? verify.body.find(e => e.id === eqaEntry.id)?.value
-      : undefined;
+    const after = (await menu()).entries.find((e: any) => e.id === eqaEntry.id)?.value;
     if (after !== 'true') {
       markStep(PERSONA, 4, 'FAIL',
         `eqaEnabled didn't round-trip: got ${after}, expected "true"`,
@@ -183,18 +190,33 @@ test.describe.serial('Persona PF — Lab Administrator (first-time setup)', () =
 
   test('Step 5 — Create restricted-role user (PERSIST, BUG-3 catch)', async ({ page }) => {
     await page.goto(BASE);
-    const r = await apiCall<{ id?: string }>(page, '/api/OpenELIS-Global/rest/UnifiedSystemUser', {
+    // The UnifiedSystemUserForm shape the admin screen posts (as roles.setup.ts, pinned 2026-07-30):
+    // userLoginName / userPassword / ..., a future expiry, and the role resolved from the preform. The
+    // old loginName / systemRoles body answers 400 (CI runs 354 and 355).
+    const pre = await apiCall<Record<string, unknown>>(page, '/api/OpenELIS-Global/rest/UnifiedSystemUser');
+    const preBody = (pre.body && typeof pre.body === 'object' ? pre.body : {}) as Record<string, any>;
+    const labUnitRoles: any[] = preBody.labUnitRoles ?? [];
+    const allRoles: any[] = [...labUnitRoles, ...(preBody.globalRoles ?? [])];
+    const match = ['Reception', TEST_USER.role, 'Receptionist'].map((c) => allRoles.find((x) => String(x.roleName ?? '').trim().toLowerCase() === c.toLowerCase())).find(Boolean);
+    expect(match, `a reception role in the preform: ${allRoles.map((x) => String(x.roleName ?? '').trim()).join(', ')}`).toBeTruthy();
+    const roleId = String(match.roleId);
+    const isLabUnitRole = labUnitRoles.includes(match);
+    const expiry = new Date(); expiry.setFullYear(expiry.getFullYear() + 1);
+    const r = await apiCall<{ forward?: string }>(page, '/api/OpenELIS-Global/rest/UnifiedSystemUser', {
       method: 'POST',
       body: {
-        loginName: TEST_USER.loginName,
-        password: TEST_USER.password,
-        confirmPassword: TEST_USER.password,
-        firstName: TEST_USER.firstName,
-        lastName: TEST_USER.lastName,
-        systemRoles: [TEST_USER.role],
-        active: 'true',
+        loginUserId: '', systemUserId: '',
+        userLoginName: TEST_USER.loginName, userPassword: TEST_USER.password, confirmPassword: TEST_USER.password,
+        userFirstName: TEST_USER.firstName, userLastName: TEST_USER.lastName.replace(/[^A-Za-z ]/g, ''),
+        expirationDate: `${String(expiry.getDate()).padStart(2, '0')}/${String(expiry.getMonth() + 1).padStart(2, '0')}/${expiry.getFullYear()}`,
+        accountLocked: 'N', accountDisabled: 'N', accountActive: 'Y', timeout: '480',
+        selectedRoles: isLabUnitRole ? [] : [roleId], testSectionId: '', selectedLabUnitRoles: [],
+        selectedTestSectionLabUnits: isLabUnitRole ? { AllLabUnits: [roleId] } : {},
+        systemUserIdToCopy: '', allowCopyUserRoles: 'N',
       },
     });
+    const forward = String((r.body as any)?.forward ?? '');
+    expect(r.ok && /redirect:\/UnifiedSystemUser/.test(forward), `user saved (HTTP ${r.status}, forward "${forward}")`).toBe(true);
     if (!r.ok) {
       markStep(PERSONA, 5, 'FAIL',
         `BUG-3 catch: UnifiedSystemUser HTTP ${r.status}`,

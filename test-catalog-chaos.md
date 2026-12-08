@@ -16,7 +16,7 @@ Every save-fault case asks four questions: was the user told, is the typing stil
 | CHAOS-BI-03 | Save meets a dropped connection | Same |
 | CHAOS-BI-04 | Save gets a login page instead of JSON | Same |
 | CHAOS-BI-05 | Two editors: B saves, then A saves an old copy | 409; the stale banner with Refresh; A's typing kept; Save disabled; B's value stands |
-| CHAOS-BI-06 | Markup and an `onerror` image in the description | Stored and shown as text; the handler never runs; no image injected; no dialog |
+| CHAOS-BI-06 | Markup and an `onerror` image in the description | Refused with 400 markupNotAllowed and the user is told (since Dec 2026), or stored and shown as text; the handler never runs; no image injected; no dialog |
 | CHAOS-BI-07 | TRIPWIRE: description longer than 255 characters | Should be a 400; today a 500 (`test.description` is varchar 255, no length check) |
 | CHAOS-BI-08 | Save without `lastupdated` | Recorded only: answers 200, so API clients that omit it skip the stale check. The UI always sends it |
 

@@ -96,7 +96,9 @@ async function placeSerumOrder(page: Page, panelName: string): Promise<string> {
 
 /** Capture the rendered "signature" of the result input cell for the given test name. */
 async function cellSignature(page: Page, testName: string) {
-  const row = page.locator('tr, [role=row], div').filter({ hasText: testName }).first();
+  // The worklist row (tbody tr) of the test, not the first matching div: the old 'tr, [role=row], div'
+  // matched the page wrapper, so the "input" was the header search box (17 Nov / 8 Dec 2026).
+  const row = page.locator('tbody tr').filter({ hasText: testName }).first();
   const input = row.locator('input[type=text], input:not([type=checkbox]):not([type=radio]):not([type=hidden])').first();
   return { row, input };
 }
@@ -104,7 +106,7 @@ async function cellSignature(page: Page, testName: string) {
 test.describe('OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD]', () => {
   test.beforeEach(async ({ page }) => login(page));
 
-  test('TCG-02: a CRITICAL value is styled identically to an ABNORMAL value at result entry (bug present → PASS; flips when a distinct critical marker ships)', async ({ page, request }) => {
+  test('TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)', async ({ page, request }) => {
     test.setTimeout(180_000);
     const name = `${STAMP} Critical`;
 
@@ -136,44 +138,34 @@ test.describe('OGC-1121 — critical vs abnormal result indicator (patient safet
     const { row, input } = await cellSignature(page, name);
     await expect(input, 'numeric result input renders for the test').toBeVisible({ timeout: 20_000 });
 
+    // The Flag column of the worklist row: OGC-1121 shipped (17 Nov 2026), so a value in the
+    // critical range reads "Critical" there and one in the abnormal range does not.
+    const flagCol = await page.locator('thead th').evaluateAll((ths) => ths.findIndex((th) => /^\s*flag\s*$/i.test(th.textContent || '')));
     const sigOf = async () => {
-      const bg = await input.evaluate((el) => getComputedStyle(el as HTMLElement).backgroundColor);
       const cls = await input.evaluate((el) => (el as HTMLElement).className);
-      const title = await input.evaluate((el) => (el as HTMLElement).getAttribute('title') || '');
       const aria = await input.evaluate((el) => (el as HTMLElement).getAttribute('aria-invalid'));
-      const rowText = (await row.innerText().catch(() => '')) || '';
-      const hasCritWord = /critical|panic|HH|LL/i.test(rowText);
+      const flag = flagCol >= 0 ? ((await row.locator('td').nth(flagCol).innerText().catch(() => '')) || '').trim() : '';
       const iconCount = await row.locator('svg, [class*=icon], [class*=warn], [class*=danger], [class*=critical]').count();
-      return { bg, cls, title, aria, hasCritWord, iconCount };
+      return { cls, aria, flag, iconCount };
     };
 
     await input.fill(ABNORMAL);
     await input.blur().catch(() => {});
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(800);
     const abn = await sigOf();
 
     await input.fill(CRITICAL);
     await input.blur().catch(() => {});
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(800);
     const crit = await sigOf();
 
-    // GUARD: while OGC-1121 is present the two signatures are identical (no distinct critical marker).
-    // When a critical marker ships (different color/class/title/icon/HH-LL text), these differ and the
-    // test FAILS — that is the signal to close OGC-1121. Attach both signatures for the report.
     await test.info().attach('abnormal-signature', { body: JSON.stringify(abn, null, 2), contentType: 'application/json' });
     await test.info().attach('critical-signature', { body: JSON.stringify(crit, null, 2), contentType: 'application/json' });
 
-    const identical =
-      abn.bg === crit.bg &&
-      abn.cls === crit.cls &&
-      abn.title === crit.title &&
-      abn.aria === crit.aria &&
-      abn.hasCritWord === crit.hasCritWord &&
-      abn.iconCount === crit.iconCount &&
-      !crit.hasCritWord;   // and no critical wording appeared for the critical value
-
-    expect(identical,
-      'OGC-1121 present: critical value renders identically to abnormal (no distinct critical indicator). ' +
-      'When a critical marker ships this flips to false → update/close the ticket.').toBe(true);
+    // GUARD (was a tripwire until OGC-1121 shipped): the critical value is marked as critical, and the
+    // abnormal value is not.
+    expect(flagCol, 'the worklist has a Flag column').toBeGreaterThanOrEqual(0);
+    expect(crit.flag, `a value in the critical range is flagged Critical (abnormal ${ABNORMAL}: "${abn.flag}", critical ${CRITICAL}: "${crit.flag}")`).toMatch(/critical/i);
+    expect(abn.flag, 'a value in the abnormal range is not flagged Critical').not.toMatch(/critical/i);
   });
 });

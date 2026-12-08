@@ -39,10 +39,7 @@ const ROUTES: Array<{ id: string; path: string; label: string }> = [
   { id: 'EnvironmentalDashboard', path: '/EnvironmentalDashboard', label: 'Compliance Dashboard' },
   { id: 'PatientManagement', path: '/PatientManagement', label: 'Add/Edit Patient' },
   { id: 'PatientHistory', path: '/PatientHistory', label: 'Patient History' },
-  { id: 'PatientEntry-initial', path: '/PatientEntryByProject?type=initial', label: 'Patient Initial Entry' },
-  { id: 'PatientEntry-verify', path: '/PatientEntryByProject?type=verify', label: 'Patient Double Entry' },
-  { id: 'PatientEdit-rw', path: '/PatientEditByProject?type=readwrite', label: 'Patient Edit' },
-  { id: 'PatientEdit-ro', path: '/PatientEditByProject?type=readonly', label: 'Patient View' },
+  // Legacy study pages /PatientEntryByProject and /PatientEditByProject retired from the census on Casey's call (7 Dec 2026).
   { id: 'PatientMerge', path: '/PatientMerge', label: 'Merge Patient' },
   { id: 'Storage-sample-items', path: '/Storage/sample-items', label: 'Storage - Sample Items' },
   { id: 'Storage-rooms', path: '/Storage/rooms', label: 'Storage - Rooms' },
@@ -52,7 +49,7 @@ const ROUTES: Array<{ id: string; path: string; label: string }> = [
   { id: 'Storage-boxes', path: '/Storage/boxes', label: 'Storage - Boxes' },
   { id: 'SampleShipment', path: '/SampleShipment', label: 'Sample Shipment' },
   { id: 'analyzers', path: '/analyzers', label: 'Analyzers List' },
-  { id: 'analyzers-errors', path: '/analyzers/errors', label: 'Analyzer Error Dashboard' },
+  // analyzers-errors (/analyzers/errors) retired 8 Dec 2026: no menu item leads there and the route redirects away.
   { id: 'analyzers-types', path: '/analyzers/types', label: 'Analyzer Types' },
   { id: 'analyzers-qc-db', path: '/analyzers/qc/db', label: 'QC Dashboard' },
   { id: 'analyzers-qc-rule', path: '/analyzers/qc/rule-config', label: 'QC Rule Configuration' },

@@ -382,9 +382,13 @@ test.describe('Suite S-DEEP — Export Deep Validation (TC-EXP-09–16)', () => 
 
     const bodyText = await page.locator('body').innerText();
     // Count distinct report-related terms
+    // The Reports side nav now shows its groups collapsed (8 Dec 2026), so the individual report
+    // names (Statistics, Rejection, ...) are not on screen until a group opens. Count report groups
+    // and report names together; several must be listed either way.
     const terms = [
       /patient/i, /statistic/i, /rejection/i, /referred/i, /summary/i,
       /monthly/i, /weekly/i, /daily/i, /audit/i, /whonet/i,
+      /aggregate reports/i, /management reports/i, /turn around time/i, /environmental reports/i, /routine csv report/i,
     ];
     const foundTerms = terms.filter(t => t.test(bodyText));
     console.log(`TC-EXP-13: ${foundTerms.length} distinct report category terms found`);

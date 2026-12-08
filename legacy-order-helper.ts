@@ -201,21 +201,19 @@ export const placeLegacySerumOrder = (page: Page, name: string): Promise<string>
  * /result redirects to the unified /Results worklist (a different search UI), so branch on the flag
  * (see app-map unified-results). Leaves the page showing the loaded result rows for the accession.
  */
-export async function openResultEntryByAccession(page: Page, accession: string, labUnitLabel = 'Biochemistry'): Promise<void> {
-  const unified = await page.evaluate(async () => {
-    const r = await fetch('/api/OpenELIS-Global/rest/configuration-properties', { headers: { Accept: 'application/json' }, credentials: 'include' });
-    return (await r.json()).RESULTS_ENTRY_UNIFIED_ROUTE === 'true';
-  });
-  if (unified) {
+export async function openResultEntryByAccession(page: Page, accession: string, _labUnitLabel = 'Biochemistry'): Promise<void> {
+  // The RESULTS_ENTRY_UNIFIED_ROUTE property is gone from configuration-properties (Nov 2026), and
+  // /result now lands on the unified /Results worklist on every stack. Search that worklist by lab
+  // number with no Lab Unit (the unit picker narrows to nothing when the test sits elsewhere), and
+  // retry: a fresh order can take a few seconds to reach the worklist.
+  for (let attempt = 0; attempt < 4; attempt++) {
     await page.goto(`${BASE}/Results`, { waitUntil: 'domcontentloaded' });
-    await page.getByLabel(/lab unit/i).first().selectOption({ label: labUnitLabel }).catch(() => {});
-    await page.getByPlaceholder(/search by lab number/i).first().fill(accession).catch(() => {});
-    await page.getByRole('button', { name: /load results/i }).click().catch(() => {});
-    await page.waitForTimeout(2500);
-  } else {
-    await page.goto(`${BASE}/result?type=order&doRange=false`, { waitUntil: 'domcontentloaded' });
-    await page.getByPlaceholder(/accession|lab number/i).first().fill(accession).catch(() => {});
-    await page.getByRole('button', { name: /^Search$/ }).first().click().catch(() => {});
-    await page.waitForTimeout(2000);
+    const box = page.locator('#unifiedResultsSearch').or(page.getByPlaceholder(/search by lab number/i)).first();
+    await box.waitFor({ state: 'visible', timeout: 30_000 });
+    await box.fill(accession);
+    await box.press('Enter');
+    const row = page.locator('tbody tr').filter({ hasText: accession }).first();
+    if (await row.waitFor({ state: 'visible', timeout: 15_000 }).then(() => true, () => false)) return;
+    await page.waitForTimeout(3_000);
   }
 }

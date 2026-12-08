@@ -75,8 +75,14 @@ test.describe('Test Catalog chaos: Sample Types (TC-CX-STY)', () => {
     // GUARD since 2026-10-14 (OGC-1465; passes on local develop, images 2026-10-14 17:22 UTC). Was a tripwire: F17: the Sample Type side links a VECTOR test to a CLINICAL sample type (200); the domain rule is only checked on test create
     const st = await newSampleType(page);
     const vname = `QA CX STY3 vector ${RUN}`;
+    // The VECTOR test needs a VECTOR sample type and a live lab unit. Both are made or looked up here:
+    // the fixed ids 169 / 106 existed on no stack (422 on testing and on the CI stack, 8 Dec 2026).
+    const vst = await newSampleType(page, { domain: 'VECTOR' });
+    const units: any[] = (await apiGet<any>(page, `${TC}/lab-units`)).json ?? [];
+    const lu = units.find((u) => u.isActive);
+    expect(lu, 'an active lab unit to put the VECTOR test in').toBeTruthy();
     const vc = await apiWrite<any>(page, 'POST', `${TC}/tests`, { name: vname, reportingName: vname, code: `QV3${RUN}`, domain: 'VECTOR',
-      labUnitId: '169', sampleTypeIds: ['106'], description: vname });
+      labUnitId: String(lu.id), sampleTypeIds: [String(vst.id)], description: vname });
     expect(vc.status, `seed a VECTOR test: ${vc.text.slice(0, 160)}`).toBe(201);
     const vec = { testId: String(vc.json?.testId ?? vc.json?.id) };
     const w = await apiWrite(page, 'PUT', `/rest/sample-types/${st.id}/tests/${vec.testId}`, {});
@@ -86,6 +92,7 @@ test.describe('Test Catalog chaos: Sample Types (TC-CX-STY)', () => {
     observe('set domain XYZ', bad);
     const dom = (await stOf(page, st.id)).domain;
     await retireSt(page, st.id);
+    await retireSt(page, vst.id);
     expect.soft(w.status, 'cross-domain link refused').toBe(422);
     expect.soft(bad.status >= 400 || dom === 'CLINICAL', `an unknown domain is refused (domain now ${dom})`).toBe(true);
   });

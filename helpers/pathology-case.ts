@@ -45,7 +45,7 @@ export async function setStage(page: Page, value: string): Promise<void> {
   const reached = await page.evaluate(async ({ id, target, order }) => {
     const B = '/api/OpenELIS-Global/rest/pathology';
     const H = { 'Content-Type': 'application/json', 'X-CSRF-Token': localStorage.getItem('CSRF') || '' };
-    type Row = { id?: number; active?: boolean; cassetteState?: string; barcode?: string; blockId?: number; labelVerifiedAt?: unknown };
+    type Row = { id?: number; active?: boolean; cassetteState?: string; barcode?: string; blockId?: number; labelVerifiedAt?: unknown; stainId?: string | null };
     type Case = { status?: string; nextStage?: string | null; blocks?: Row[]; slides?: Row[]; decalcificationRequired?: boolean };
     const read = async () => (await (await fetch(`${B}/caseView/${id}`, { credentials: 'include' })).json()) as Case;
     const post = async (url: string, body: unknown) => {
@@ -75,6 +75,23 @@ export async function setStage(page: Page, value: string): Promise<void> {
           const bl = (cc.blocks ?? []).find((b) => b.id === sl.blockId);
           err ||= await post(`${B}/slide/${sl.id}/verify-label`, { block: bl?.barcode, slide: sl.barcode });
         }
+      }
+      // Since early Dec 2026 (FR-8.1 to 8.4) Staining needs every slide in use marked STAINED and
+      // Coverslipping every slide's coverslip check passed, each through its own request.
+      if (c.status === 'STAINING' || c.status === 'COVERSLIPPING') {
+        // A slide is marked stained only once its stain is recorded (pathology.error.stainMissing):
+        // record the first stain of the "Pathology Stains" dictionary on any slide without one.
+        if (c.status === 'STAINING' && live(c.slides).some((x) => !x.stainId)) {
+          const stains = await (await fetch('/api/OpenELIS-Global/rest/dictionary/category/' + encodeURIComponent('Pathology Stains'), { credentials: 'include' })).json().catch(() => []);
+          const stainId = String((stains as Array<{ id: string }>)[0]?.id ?? '');
+          err = stainId ? await post(`${B}/caseView/${id}`, form(c, { slides: (c.slides ?? []).map((x) => (x.active !== false && !x.stainId ? { ...x, stainId } : x)) }))
+            : 'no stain in the "Pathology Stains" dictionary';
+          c = await read();
+        }
+        const ids = live(c.slides).map((x) => x.id).filter(Boolean);
+        if (!err && ids.length) err = c.status === 'STAINING'
+          ? await post(`${B}/caseView/${id}/slides/stain-status`, { slideIds: ids, status: 'STAINED' })
+          : await post(`${B}/caseView/${id}/slides/coverslip-qc`, { slideIds: ids, result: 'PASS' });
       }
       if (err) return `${c.status} (${err})`;
       const moved = await post(`${B}/caseView/${id}/advance`, { from: c.status });

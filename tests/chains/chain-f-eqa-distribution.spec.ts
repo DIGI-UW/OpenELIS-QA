@@ -130,6 +130,7 @@ test.describe.serial('Chain F — EQA Distribution', () => {
   // Step 3 — Create a distribution (shipment)
   // ---------------------------------------------------------------------------
   test('Step 3 — Create EQA distribution / shipment (PERSIST)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 8 Dec 2026: /rest/eqa/distributions and /rest/eqa/samples/dashboard are gone (404 on testing and CI runs 354/355); distributions became provider cycles, covered by eqa-provider-deep.spec.ts.');
     requireStep('F', 3, !(!program?.id), '!program?.id');
     await page.goto(BASE);
     const r = await apiCall<EqaDistribution>(page, '/api/OpenELIS-Global/rest/eqa/distributions', {
@@ -151,6 +152,7 @@ test.describe.serial('Chain F — EQA Distribution', () => {
   // Step 4 — Round-trip read the distribution
   // ---------------------------------------------------------------------------
   test('Step 4 — Distribution round-trip read (ROUND-TRIP)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 8 Dec 2026: /rest/eqa/distributions and /rest/eqa/samples/dashboard are gone (404 on testing and CI runs 354/355); distributions became provider cycles, covered by eqa-provider-deep.spec.ts.');
     requireStep('F', 4, !!distributionId, '!distributionId');
     await page.goto(BASE);
     const r = await apiCall<EqaDistribution[] | { distributions?: EqaDistribution[] }>(
@@ -173,6 +175,7 @@ test.describe.serial('Chain F — EQA Distribution', () => {
   // BUG-39: /rest/eqa/samples/dashboard returns 404 on most installs
   // ---------------------------------------------------------------------------
   test('Step 5 — EQA Management dashboard surfaces program (CROSS-LINK, BUG-39 catch)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 8 Dec 2026: /rest/eqa/distributions and /rest/eqa/samples/dashboard are gone (404 on testing and CI runs 354/355); distributions became provider cycles, covered by eqa-provider-deep.spec.ts.');
     requireStep('F', 5, !(!program?.id), '!program?.id');
     await page.goto(BASE);
     const r = await apiCall<unknown>(page, '/api/OpenELIS-Global/rest/eqa/samples/dashboard');
@@ -190,6 +193,7 @@ test.describe.serial('Chain F — EQA Distribution', () => {
   // SKILL §11.5 — uses API path since UI is blocked by BUG-31 family
   // ---------------------------------------------------------------------------
   test('Step 6 — Participant submits EQA result via API (PERSIST, §11.5)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 8 Dec 2026: /rest/eqa/distributions and /rest/eqa/samples/dashboard are gone (404 on testing and CI runs 354/355); distributions became provider cycles, covered by eqa-provider-deep.spec.ts.');
     requireStep('F', 6, !!distributionId, '!distributionId');
     await page.goto(BASE);
     // The EQA Sample order flow is /SamplePatientEntry?isEQA=true with

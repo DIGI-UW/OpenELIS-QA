@@ -19,9 +19,11 @@ async function pageSizeOptions(page: Page, path: string): Promise<string[]> {
 }
 
 test.describe('Tables', () => {
-  test('TC-TBL-00: CANARY the Inventory table offers several page sizes', async ({ page }) => {
-    const opts = await pageSizeOptions(page, '/inventory');
-    expect(opts.length, `Inventory page sizes: ${opts.join('/')}`).toBeGreaterThanOrEqual(3);
+  test('TC-TBL-00: CANARY the Test Catalog list offers several page sizes', async ({ page }) => {
+    // Moved off /inventory 8 Dec 2026: the fresh CI stack holds no inventory, so that table drew no
+    // pager and the canary went red for want of rows. The test catalog always has rows.
+    const opts = await pageSizeOptions(page, '/MasterListsPage/TestCatalogList');
+    expect(opts.length, `Test Catalog page sizes: ${opts.join('/')}`).toBeGreaterThanOrEqual(3);
   });
 
   test('TC-TBL-01: case dashboards offer several page sizes', async ({ page }) => {

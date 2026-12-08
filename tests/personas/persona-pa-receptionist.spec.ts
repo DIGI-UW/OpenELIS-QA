@@ -193,7 +193,10 @@ test.describe.serial('Persona PA — Receptionist', () => {
           providerEmailNotificationTestIds: [], providerSMSNotificationTestIds: [],
           patientUpdateStatus: 'UPDATE', referralItems: [], referralOrganizations: null,
           referralReasons: null, sampleTypes: null, sampleXML,
-          patientProperties: { patientPK, nationalId: NATIONAL_ID, patientUpdateStatus: 'UPDATE' },
+          // Birth date and sex go with the patient: the site requires both ("Patient age required",
+          // "Patient sex required" are true), and without them the POST answers 400 (8 Dec 2026).
+          patientProperties: { patientPK, nationalId: NATIONAL_ID, patientUpdateStatus: 'UPDATE',
+            firstName: PATIENT.firstName, lastName: PATIENT.lastName, gender: PATIENT.gender, birthDateForDisplay: '01/01/1990' },
           patientSearch: null, patientEnhancedSearch: null, patientClinicalProperties: null,
           sampleOrderItems: {
             newRequesterName: '', orderTypes: [], orderType: '', externalOrderNumber: '', labNo,
@@ -234,7 +237,7 @@ test.describe.serial('Persona PA — Receptionist', () => {
     if (!accession) test.skip();
     await page.goto(BASE);
     const r = await apiCall<{ nationalId?: string }>(
-      page, `/api/OpenELIS-Global/rest/SampleEdit?labNumber=${encodeURIComponent(accession!)}`
+      page, `/api/OpenELIS-Global/rest/SampleEdit?accessionNumber=${encodeURIComponent(accession!)}`
     );
     if (!r.ok) {
       markStep(PERSONA, 5, 'FAIL', `SampleEdit HTTP ${r.status}`);
@@ -258,7 +261,9 @@ test.describe.serial('Persona PA — Receptionist', () => {
     // The barcode print page POSTs to a labels generator. The lab tech
     // doesn't see the payload — they click Print and expect a PDF.
     const r = await apiCall<string>(
-      page, `/api/OpenELIS-Global/PrintBarcode?accessionNumber=${encodeURIComponent(accession!)}`,
+      // The Print Barcode page prints through LabelMakerServlet (PDF); /PrintBarcode is the legacy JSP
+      // page itself (HTML), never a PDF (8 Dec 2026).
+      page, `/api/OpenELIS-Global/LabelMakerServlet?labNo=${encodeURIComponent(accession!)}&type=order&quantity=1`,
       { accept: 'application/pdf', expectBinary: true }
     );
     if (!r.ok) {

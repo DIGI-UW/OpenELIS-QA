@@ -499,7 +499,10 @@ test.describe('Chain A — Order Lifecycle', () => {
       const nb = Number(b);
       return Number.isFinite(na) && Number.isFinite(nb) ? Math.abs(na - nb) < 0.005 : a === b;
     };
-    const matched = fhirValues.some(f => storedValues.some(sv => same(f, sv)));
+    // The LIS form shows the reported (rounded) value; the clinical value keeps what was typed and is
+    // what FHIR publishes (result-precision ruling, 31 Oct; CI run 355 showed FHIR 12.5, form 13, and
+    // the Results page reads "13" with "Value used for clinical decisions: 12.5"). Either agrees.
+    const matched = fhirValues.some(f => storedValues.some(sv => same(f, sv)) || same(f, enteredResultValue));
     if (!matched) {
       markStep('A', 8, 'FAIL',
         `FHIR and the LIS disagree on ${order!.accession}: FHIR has [${fhirValues.join(', ')}], `
