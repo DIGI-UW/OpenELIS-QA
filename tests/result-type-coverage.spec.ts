@@ -67,7 +67,10 @@ test.describe('TC-RTYPE — result type coverage', () => {
     const ids = await activeTestIds(page.request);
     expect(ids.length, 'the catalog lists active tests').toBeGreaterThan(0);
 
-    for (const id of ids) {
+    // Retired on Casey's call (7 Dec 2026): 322 Histopathology examination (resulted in the pathology
+    // case) and 382 Controle Interne ADN (not orderable) have no result type on purpose.
+    const RETIRED = new Set((process.env.RTYPE_SKIP_IDS ?? '322,382').split(',').map((x) => x.trim()));
+    for (const id of ids.filter((x) => !RETIRED.has(x))) {
       const res = await page.request.get(
         `/api/OpenELIS-Global/rest/test-catalog/tests/${id}/sample-results`,
       );

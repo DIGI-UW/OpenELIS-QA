@@ -49,73 +49,73 @@
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-add-order: Add Order (legacy wizard) has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-admin: Admin landing has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-alerts: Alerts has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-enter-order: Enter Order (v4) has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-eqa-my-cycles: EQA My Cycles has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-home: Home dashboard has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-inventory: Inventory Management has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-locations: Locations & Organizations has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-case: Pathology case view has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-dashboard: Pathology dashboard has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-patient: Patient Management has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-results: Results Entry has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-storage: Storage Management has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-validation: Validation has no new serious or critical WCAG violations": {
-   "ticket": "lead",
-   "note": "One cause on every page: axe label-content-name-mismatch on the header bell (#notification-Icon): the visible badge count is not in its accessible name \"Notifications\". Passes on testing today (no badge text inside the button there), red on the CI stack. Casey to call: baseline it, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1782",
+   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-02: dictionary/relational calc built in the UI persists testId + dictionary value": {
@@ -334,8 +334,8 @@
    "since": "2026-10-15"
   },
   "rtype|rtype|tests/result-type-coverage.spec.ts|TC-RTYPE — result type coverage > TC-RTYPE-1: no configured test declares a result type the results UI cannot render": {
-   "ticket": "lead",
-   "note": "Now reads every active test (was five ids from another stack). On testing, 322 Histopathology examination and 382 Controle Interne ADN have a PRIMARY component with no result type. Casey to call: configure them, or skip components with no type. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "harness",
+   "note": "Read five ids from another stack; now reads every active test and skips 322 and 382, retired on Casey's call (7 Dec). Green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "rtype|rtype|tests/result-type-coverage.spec.ts|TC-RTYPE — result type coverage > TC-RTYPE-2: the editor does not offer a type the results UI cannot render": {
@@ -378,26 +378,6 @@
    "note": "Fresh stack only (develop-stack 43961492669, a2e66aed): the calculated result is stored as \"40.0\" where testing (0937523e6) stores \"40\"; no calculation code changed between the two builds. Check on a fresh Mac stack before calling it (#4852 contract). 17 Nov 2026.",
    "since": "2026-11-16"
   },
-  "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEntry-verify: Patient Double Entry renders": {
-   "ticket": "question",
-   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-16"
-  },
-  "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEdit-rw: Patient Edit renders": {
-   "ticket": "question",
-   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-16"
-  },
-  "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEdit-ro: Patient View renders": {
-   "ticket": "question",
-   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-16"
-  },
-  "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-PatientEntry-initial: Patient Initial Entry renders": {
-   "ticket": "question",
-   "note": "Legacy study pages (/PatientEntryByProject, /PatientEditByProject) are still in the menu and render nothing on testing (uncaught page errors on CI). Casey to call: retire them from the census, or a filing card. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-17"
-  },
   "modules|modules|tests/order-entry-v4-handoff.spec.ts|R-TIME one clock > TC-OEV4-TIME-04 order entry and its dashboard use one date format (R-TIME-4)": {
    "ticket": "harness",
    "note": "Read the dashboard From placeholder at first paint; now waits for it to take the site format. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -418,11 +398,6 @@
    "note": "develop-stack run 44049333844 (develop 82f5bebe, 17 Nov 2026): home-dashboard/metrics averageTurnAroudTime = -1 (hours from started to released, averaged over analyses finalized today). Depends on the data other suites seeded that day. Lead until the dashboard tile is checked in the UI.",
    "since": "2026-11-17"
   },
-  "regression-chains|chain-a|tests/chains/chain-a-order-lifecycle.spec.ts|Chain A — Order Lifecycle > Step 8 — FHIR Observation matches the stored result (ROUND-TRIP)": {
-   "ticket": "lead",
-   "note": "New in run 355: FHIR Observation carries the typed 12.5, the LIS stores 13 (rounded to the test's precision). Ruling 31 Oct keeps the full clinical value for flags; Casey to call whether FHIR should carry the clinical or the reported value. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-12-08"
-  },
   "modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: coded calculated values (Ebola and Marburg PCR) > TC-EBOV-02: a calculated-values file loads coded rules that read each call and write an answer to RESULT": {
    "ticket": "ci-env",
    "note": "New in run 355: on the CI stack the imported QA EBOV tests run on 0 specimens (no Plasma there), so every rule row is skipped \"runs on 0 specimens, name one\". Green on testing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -434,8 +409,8 @@
    "since": "2026-12-08"
   },
   "personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 4 — Pull weekly Statistics Report (REPORTABLE)": {
-   "ticket": "lead",
-   "note": "Reached once step 3 passes: the Statistics Report answers 500 when the Vector Pathogen Detection lab unit (or All) is ticked, 200 for every other unit (testing 8 Dec). Filing card for Casey. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "OGC-1780",
+   "note": "Reached once step 3 passes. The Statistics Report answers 500 when the Vector Pathogen Detection unit (or All) is ticked, 200 for every other unit (UI and API, testing 8 Dec). Same raw 500 family as OGC-1780; evidence in comment 39452. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-12-08"
   }
  }

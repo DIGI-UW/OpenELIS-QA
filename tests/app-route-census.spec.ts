@@ -39,10 +39,7 @@ const ROUTES: Array<{ id: string; path: string; label: string }> = [
   { id: 'EnvironmentalDashboard', path: '/EnvironmentalDashboard', label: 'Compliance Dashboard' },
   { id: 'PatientManagement', path: '/PatientManagement', label: 'Add/Edit Patient' },
   { id: 'PatientHistory', path: '/PatientHistory', label: 'Patient History' },
-  { id: 'PatientEntry-initial', path: '/PatientEntryByProject?type=initial', label: 'Patient Initial Entry' },
-  { id: 'PatientEntry-verify', path: '/PatientEntryByProject?type=verify', label: 'Patient Double Entry' },
-  { id: 'PatientEdit-rw', path: '/PatientEditByProject?type=readwrite', label: 'Patient Edit' },
-  { id: 'PatientEdit-ro', path: '/PatientEditByProject?type=readonly', label: 'Patient View' },
+  // Legacy study pages /PatientEntryByProject and /PatientEditByProject retired from the census on Casey's call (7 Dec 2026).
   { id: 'PatientMerge', path: '/PatientMerge', label: 'Merge Patient' },
   { id: 'Storage-sample-items', path: '/Storage/sample-items', label: 'Storage - Sample Items' },
   { id: 'Storage-rooms', path: '/Storage/rooms', label: 'Storage - Rooms' },
