@@ -1,36 +1,36 @@
-# develop-stack: develop `7888856a`
+# develop-stack: develop `bd6c7194`
 
-fix(analyzer): a decision on a test takes its re-exported copy out of review (OGC-1667) (#5430)
+feat(orders): retire Add Order; electronic orders, EQA panel receipts and old links open in the order flow (OGC-1239) (#5457)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48161398857 · TZ UTC · 2026-12-09T00:12:27.132Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48269947212 · TZ UTC · 2026-12-09T11:47:26.125Z
 
-**3 NEW FAILURE(S)**: 61 failing = 58 known + 3 new; 20 known reds now pass.
+**56 NEW FAILURE(S)**: 114 failing = 58 known + 56 new; 19 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 358 | 4 | 1 | 2 | 36 | 0 |
-| census | 124 | 0 | 0 | 0 | 5 | 0 |
+| all-tc | 358 | 4 | 1 | 2 | 39 | 0 |
+| census | 124 | 0 | 0 | 0 | 2 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 6 | 0 | 0 | 2 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
-| e2e | 18 | 0 | 0 | 0 | 4 | 0 |
+| e2e | 16 | 2 | 2 | 0 | 15 | 0 |
 | envseed | 3 | 0 | 0 | 0 | 0 | 0 |
 | eqa | 3 | 0 | 0 | 0 | 0 | 0 |
-| guards | 19 | 0 | 0 | 0 | 4 | 0 |
+| guards | 18 | 1 | 1 | 0 | 6 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1367 | 46 | 1 | 5 | 121 | 8 |
+| modules | 1280 | 93 | 49 | 5 | 128 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
 | personas-admin | 16 | 0 | 0 | 3 | 0 | 0 |
 | personas-roles | 16 | 0 | 0 | 1 | 1 | 0 |
-| pr3987 | 13 | 0 | 0 | 2 | 1 | 0 |
+| pr3987 | 10 | 3 | 2 | 1 | 4 | 0 |
 | preflight | 4 | 0 | 0 | 0 | 0 | 0 |
 | probe-combo | 3 | 0 | 0 | 0 | 0 | 0 |
 | qa | 0 | 1 | 0 | 0 | 0 | 0 |
 | rbac | 57 | 0 | 0 | 0 | 4 | 0 |
-| regression-chains | 98 | 9 | 1 | 4 | 3 | 0 |
+| regression-chains | 98 | 9 | 1 | 4 | 4 | 0 |
 | regression-seed | 16 | 0 | 0 | 0 | 0 | 0 |
 | reval2 | 4 | 0 | 0 | 0 | 0 | 0 |
 | revalidate | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -42,22 +42,75 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48161398857 · TZ UTC �
 
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 487 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 260 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 241 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
-- 145 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 96 s `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-12: Fill order details (dates, requester, site)`
-- 90 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
-- 64 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
-- 57 s `modules|modules|tests/order-entry-state.spec.ts|Order entry — state reset and lab number lifecycle (TC-OE) > TC-OE-05: nothing must be posted while the form sits untouched`
+- 449 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 360 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
+- 360 s `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control`
+- 232 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 217 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 180 s `guards|guards|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
+- 132 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 66 s `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|item 10 — photo dialogs escape the disabled fieldset and keep their controls live`
 
-## New failures (3)
+## New failures (56)
 
-- `modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-IHCW-06: an empty IHC case cannot be saved as Completed`
+- `modules|modules|tests/accessibility.spec.ts|Accessibility WCAG Smoke (TC-A11Y) > TC-A11Y-05: Error messages use aria-describedby`
+- `modules|modules|tests/app-shell.spec.ts|Page titles (OGC-1448) > TC-SHELL-10: each screen #4681 walked has exactly one h1, its title`
+- `modules|modules|tests/cytology-workflow.spec.ts|Cytology workflow (TC-CYTW) > TC-CYTW-01: a Cytology order creates a case on the Cytology dashboard`
+- `modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through Add Order and linked to the cycle`
+- `modules|modules|tests/eqa-participant-happy-path.spec.ts|EQA participant happy path (TC-EQAHP) > TC-EQAHP-02: Receive panel opens Add Order for this cycle and the EQA sample is ordered`
+- `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-01: Reject Sample checkbox appears on Add Sample step`
+- `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-02: Checking Reject Sample reveals rejection reason UI`
+- `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-03: Order with rejected sample submits and shows NC icon in Results view`
+- `modules|modules|tests/ogc-1362-optional-age.spec.ts|OGC-1362 optional patient age > TC-1362-AGE-01: no birth date means no age range, with the reason shown`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-01: Navigate from Step 1 (Patient Info) to Step 2 (Program Selection)`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-02: Navigate from Step 2 (Program Selection) to Step 3 (Add Sample)`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-03: Navigate from Step 3 (Add Sample) to Step 4 (Add Order)`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-04: Verify progress indicator shows all 4 steps on load`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-05: Fill patient info fields (National ID, Last Name, Gender, Age, DOB)`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-06: First Name input documents React controlled input behavior`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-07: New Patient tab is visible and shows patient form fields`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-08: Select Serum sample type and verify selection`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-10: Test checkboxes persist after page scroll`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-11: Generate lab number produces a non-empty accession number`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Phase 32 — Order Creation E2E via UI > TC-ORD-12: Fill order details (dates, requester, site)`
+- `modules|modules|tests/order-creation-e2e.spec.ts|Suite ORD-E2E-EXT — Order Creation E2E Extended > TC-ORD-EXT-01: Order wizard Step 1 validation — empty patient ID blocks progress`
+- `modules|modules|tests/order-creation.spec.ts|Order Creation Wizard (Phase 30) > TC-ORDER-01: Order wizard Step 1 (Patient Info) loads`
+- `modules|modules|tests/order-creation.spec.ts|Order Creation Wizard (Phase 30) > TC-ORDER-05: Step 2 (Program Selection) loads on Next`
+- `modules|modules|tests/order-entry-defaults.spec.ts|Add Order defaults (UTC+10) > TC-OED-00: CANARY the order saved with the received date and time entered`
+- `modules|modules|tests/order-entry-off-happy-path.spec.ts|Order entry off the happy path > TC-OEX-00: [guard] legacy Add Order: a ticked test reaches Result Reporting`
+- `modules|modules|tests/order-entry-off-happy-path.spec.ts|Order entry off the happy path > TC-OEX-01: legacy Add Order: an unticked test is not ordered (OGC-1388) [FIXED OGC-1388]`
+- `modules|modules|tests/order-entry-off-happy-path.spec.ts|Order entry off the happy path > TC-OEX-02: legacy Add Order: Next then Back keeps an unticked test unticked (OGC-1388) [FIXED OGC-1388]`
+- `modules|modules|tests/order-entry-off-happy-path.spec.ts|Order entry off the happy path > TC-OEX-03: legacy Add Order: changing the sample type drops the old test from the order (OGC-1388) [FIXED OGC-1388]`
+- `modules|modules|tests/order-entry-off-happy-path.spec.ts|Order entry off the happy path > TC-OEX-04: legacy Add Order: test search follows a sample type change (OGC-1387) [FIXED OGC-1387]`
+- `modules|modules|tests/order-entry-off-happy-path.spec.ts|Order entry off the happy path > TC-OEX-30: legacy Add Order: the missing-test warning names the sample and its type (#4757)`
+- `modules|modules|tests/order-entry-off-happy-path.spec.ts|Order entry off the happy path > TC-OEX-31: legacy Add Order: the labels table names each sample "Sample N: <type>" (#4757)`
+- `modules|modules|tests/order-entry.spec.ts|Add Order workflow > TC-AO-01: Add Order page loads`
+- `modules|modules|tests/order-entry.spec.ts|Add Order workflow > TC-AO-02: Patient search finds existing patient`
+- `modules|modules|tests/order-entry.spec.ts|Add Order workflow > TC-AO-03: Full Add Order flow with HGB test`
+- `modules|modules|tests/order-entry.spec.ts|Referral section (Add Order) > TC-REF-01: Referral checkbox enables table header`
+- `modules|modules|tests/order-entry.spec.ts|Referral section (Add Order) > TC-REF-02: Referral row requires test selection first`
+- `modules|modules|tests/order-entry.spec.ts|Referral section (Add Order) > TC-REF-03: the Institute chosen on a referral row stays selected (was BUG-2 KNOWN)`
+- `modules|modules|tests/order-entry.spec.ts|Referral section (Add Order) > TC-REF-04: the referral row names the ticked test (was BUG-2 KNOWN)`
+- `modules|modules|tests/order-entry.spec.ts|Multi-Patient Batch Workflow (TC-BATCH) > TC-BATCH-01: Place 3 orders — unique accessions generated`
+- `modules|modules|tests/order-entry.spec.ts|Multi-Patient Batch Workflow (TC-BATCH) > TC-BATCH-02: All batch orders searchable in Results By Order`
+- `modules|modules|tests/pathology-ihc-happy-path.spec.ts|Pathology and IHC happy path (TC-PATHHP, TC-IHCHP) > TC-PATHHP-00 [setup]: the login can act as pathologist`
+- `modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-PATHW-01: a Histopathology order creates a case on the Pathology dashboard`
+- `modules|modules|tests/patient-management.spec.ts|Suite AC — Merge Patient > TC-MP-06: Order entry accepts a merged-away patient, and discloses the merge`
+- `modules|modules|tests/patient-management.spec.ts|Phase 4 — H-DEEP: Patient Interaction Tests > TC-H-DEEP-01: Search by national ID finds known patient`
+- `modules|modules|tests/performance.spec.ts|Performance Smoke (TC-PERF) > TC-PERF-02: Add Order wizard step transition time`
+- `modules|modules|tests/reflex-testing.spec.ts|Reflex Testing — Order Integration (Phase 28) > TC-REFLEX-05: Order creation wizard accessible for reflex test orders`
+- `modules|modules|tests/system-misc.spec.ts|FHIR Integration (TC-EO) > TC-EO-01: FHIR metadata endpoint responds`
+- `modules|modules|tests/system-misc.spec.ts|Phase 4 — S-DEEP: Order Extended Fields > TC-S-DEEP-02: New Patient extended fields`
+- `modules|modules|tests/validation-modify-critical-alert.spec.ts|TC-VMCA-00: seed a test with critical bounds and two orders`
 - `regression-chains|chain-e|tests/chains/chain-e-sample-validation-lifecycle.spec.ts|Chain E — Sample Validation Lifecycle > Step 6 — Patient report contains corrected value, not initial value (CROSS-LINK, ROUND-TRIP)`
 - `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
+- `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
+- `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control`
+- `guards|guards|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
+- `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|item 9 — Add Order loads an existing patient's photo on first paint`
+- `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|follow-up: Add Order photo opens read-only on a read-only patient panel`
 
-## Known reds now passing (remove from ci-known-reds.json, check the ticket) (20)
+## Known reds now passing (remove from ci-known-reds.json, check the ticket) (19)
 
 - `modules|modules|tests/admin-config.spec.ts|Admin Configuration (TC-ADMIN) > TC-ADMIN-02: Reference labs list accessible`
 - `modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)`
@@ -77,7 +130,6 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48161398857 · TZ UTC �
 - `personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 4 — Pull weekly Statistics Report (REPORTABLE)`
 - `personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 4 — Enable EQA (the hidden-requirement catch)`
 - `personas-roles|persona-pa-role|tests/personas/persona-pa-receptionist.spec.ts|Persona PA — Receptionist > Step 4 — Place order on Routine Testing program (PERSIST)`
-- `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|item 10 — photo dialogs escape the disabled fieldset and keep their controls live`
 - `pr3987|pr3987-fhir|fhir-specimen-terminology-pr3987.spec.ts|PR #3987 — FHIR terminology reaches, and respects, the specimen > items 3 + 6 + 4 — specimen codings emitted, filtered per specimen, names distinct`
 
 ## Known reds by ticket
