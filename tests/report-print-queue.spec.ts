@@ -295,13 +295,14 @@ test.describe('Report Print Queue: lookups', () => {
 });
 
 test.describe('Report Print Queue: around the page', () => {
-  test('TC-RPQ-30 the home Unprinted Results tile counts what the queue lists as Unprinted for today (AC-23)', async ({ page }) => {
+  test('TC-RPQ-30 the home Unprinted Results tile counts every unprinted order the queue lists, whatever the date (AC-23)', async ({ page }) => {
+    // Casey, 9 Dec 2026: "Unprinted is unprinted, and we need to track those." The tile is all
+    // time, not today; it must equal the queue's To print count and its unprinted total.
     await partialOrder(page);
     const metrics = (await j(page, `${API}/home-dashboard/metrics`)).body;
-    const today = String((await j(page, `${API}/server-time`)).body?.date);
-    const q = await list(page, 'printStatus=UNPRINTED&window=all&pageSize=100');
-    const queueToday = q.rows.filter((r: any) => String(r.released).startsWith(today)).length;
-    expect(Number(metrics.unPritendResults)).toBe(queueToday);
+    const q = await list(page, 'printStatus=UNPRINTED&window=all&pageSize=1');
+    expect(Number(q.toPrint), 'To print equals the unprinted total').toBe(Number(q.total));
+    expect(Number(metrics.unPritendResults), 'home tile equals the queue To print').toBe(Number(q.toPrint));
   });
 
   test('TC-RPQ-31 at 1280 px with the side nav pinned, a queue row\'s Print button is on screen (heuristic)', async ({ page }) => {
