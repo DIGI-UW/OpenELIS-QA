@@ -113,8 +113,14 @@ test.describe('TC-APP-CENSUS — every working route renders', () => {
       });
 
       await page.goto(route.path, { waitUntil: 'domcontentloaded' });
-      // These surfaces fetch working data on mount, so they settle slower than the admin ones.
-      await page.waitForTimeout(2500);
+      // Wait for the SPA to leave its loading spinner and paint real chrome. A fixed sleep
+      // (1.5 to 2.5 s) passed on a fast local stack and failed every route on testing,
+      // where first paint can take 10 s or more. The count below still decides the case.
+      await page
+        .locator('h1, h2, h3, .cds--data-table, table, form, .cds--side-nav, .cds--tile')
+        .first()
+        .waitFor({ state: 'visible', timeout: 30_000 })
+        .catch(() => {});
 
       const url = page.url();
       expect(url, `${route.label} bounced to a login page — read the session-guard summary`)

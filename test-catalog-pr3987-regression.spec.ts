@@ -392,7 +392,11 @@ test('item 15 — basic-info cannot activate an inactive test (409), already-act
     expect(after.body.active).toBe(true);
     expect(after.body.description, 'the round-trip must persist the edit').toBe(marker);
   } finally {
-    await put(active.testId, { ...active, active: true, description: active.description });
+    // Restore from a FRESH read: the edit above bumped the record's version, so a PUT built
+    // from the pre-edit read is refused as stale and the marker would stay on a real test.
+    const current = await api<any>(page, `/test-catalog/tests/${active.testId}/basic-info`);
+    const back = await put(active.testId, { ...current.body, active: true, description: active.description });
+    expect(back.status, `restore PUT answered ${back.status}`).toBe(200);
     const restored = await api<any>(page, `/test-catalog/tests/${active.testId}/basic-info`);
     expect(restored.body.description).toBe(active.description);
   }

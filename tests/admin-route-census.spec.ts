@@ -103,8 +103,14 @@ test.describe('TC-ADMIN-CENSUS — every admin route renders', () => {
       });
 
       await page.goto(route.path, { waitUntil: 'domcontentloaded' });
-      // Carbon mounts asynchronously; settle rather than race the first paint.
-      await page.waitForTimeout(1500);
+      // Wait for the SPA to leave its loading spinner and paint real chrome. A fixed sleep
+      // (1.5 to 2.5 s) passed on a fast local stack and failed every route on testing,
+      // where first paint can take 10 s or more. The count below still decides the case.
+      await page
+        .locator('h1, h2, h3, .cds--data-table, table, form, .cds--side-nav, .cds--tile')
+        .first()
+        .waitFor({ state: 'visible', timeout: 30_000 })
+        .catch(() => {});
 
       // 1. did not bounce to login
       const url = page.url();

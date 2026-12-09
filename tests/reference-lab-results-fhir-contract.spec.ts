@@ -111,7 +111,7 @@ async function openPage(page: Page): Promise<void> {
 async function fetchRaw(page: Page, path: string): Promise<{ status: number; ct: string; body: string }> {
   return page.evaluate(async (p) => {
     const r = await fetch(p, { headers: { Accept: 'application/json, application/fhir+json' } });
-    return { status: r.status, ct: r.headers.get('content-type') || '', body: (await r.text()).slice(0, 4000) };
+    return { status: r.status, ct: r.headers.get('content-type') || '', body: await r.text() };
   }, path);
 }
 
