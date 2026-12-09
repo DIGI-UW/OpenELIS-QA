@@ -13,34 +13,14 @@
  ],
  "bootstrap": false,
  "reds": {
-  "all-tc|test-catalog|test-catalog-chaos-admin.spec.ts|Test Catalog chaos: Sample Types (TC-CX-STY) > TC-CX-STY-03: the domain rule holds from the sample type side: a vector test cannot be linked to a clinical sample type": {
-   "ticket": "harness",
-   "note": "The VECTOR test was seeded with ids 169/106 that exist on no stack (422); now made or looked up at run time. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
   "all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description": {
    "ticket": "harness",
    "note": "Clicked the first \"Active\"/\"Inactive\" text, which is the new tracked-media switch on develop; now #lu-active. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
-  "all-tc|test-catalog|test-catalog-lab-unit-management.spec.ts|Lab Unit Management — first-increment CRUD contract (OGC-189, PR #4121) > LU-5: assigned-tests contract returns the expected per-test shape for a populated lab unit (ROUND-TRIP)": {
-   "ticket": "harness",
-   "note": "Asserted Biochemistry (id 56) holds >= 400 tests; now reads the unit with the most tests from the list. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
   "all-tc|test-catalog|tests/reference-lab-results-fhir-contract.spec.ts|Reference Lab Results — FHIR contract (OGC-802 / 805 / 809) > RLR-FHIR-04 [OGC-802/805]: a returned referral carries the peer result card, or says why none exists": {
    "ticket": "harness",
    "note": "harness call() truncates responses at 4000 characters",
-   "since": "2026-10-15"
-  },
-  "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-DOMAIN: domain change is guarded by sample-type consistency (422) [CONTRACT]": {
-   "ticket": "harness",
-   "note": "login() read the URL before the SPA bounced beforeAll's bare page to /login; now waits for the password field or the signed-in header. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-METHOD-LINK: link a method reads back via REST [ROUND-TRIP]": {
-   "ticket": "harness",
-   "note": "Skipped behind the beforeAll login failure (see TC-DEEP-DOMAIN). Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-PANEL-ASSIGN: assign test to a panel reads back via REST [ROUND-TRIP]": {
@@ -136,11 +116,6 @@
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-07g: the default sort (Name) lists records in name order across pages (FR-B1, FR-B2) [FIXED OGC-1363]": {
    "ticket": "ci-env",
    "note": "Passes on testing (8 Dec); red on the CI stack where seeded QA_ and QA- names interleave in the sort (\"QA Loc Renamed\" before \"QA-EQA-DEEP\"). Collation of \"_\"/\"-\" on a fresh database; recheck with a CI run. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-18: edits keep the FHIR UUID; Shipment Settings still points at its organization; FHIR and legacy reads still answer (FR-A5)": {
-   "ticket": "harness",
-   "note": "Assumed the code search lists 2 rows (1 on testing), and soft-checked Shipment Settings where none is set (CI answers orgId \"\"). Now counts the rows and checks only a set site organization. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-28t: exporting the referral labs and re-importing that file in Replace mode changes nothing (AC12)": {
@@ -243,26 +218,6 @@
    "note": "shipment",
    "since": "2026-10-15"
   },
-  "personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 3 — Pull Rejection Report PDF (REPORTABLE, BUG-29 catch)": {
-   "ticket": "harness",
-   "note": "Asked for report=sampleRejection (404); now sends what the Rejection Report page sends (type=indicator&report=sampleRejectionReport), which answers the rejection CSV. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 4 — Enable EQA (the hidden-requirement catch)": {
-   "ticket": "harness",
-   "note": "Read /rest/SampleEntryConfigurationMenu (404); now GET SampleEntryConfigMenu and POST SampleEntryConfig?ID= as the page does. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "personas-roles|persona-pa-role|tests/personas/persona-pa-receptionist.spec.ts|Persona PA — Receptionist > Step 4 — Place order on Routine Testing program (PERSIST)": {
-   "ticket": "harness",
-   "note": "Order POST 400: the patient needs birth date and sex on this site; step 5 now reads SampleEdit by accessionNumber, step 6 prints through LabelMakerServlet. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "pr3987|pr3987-fhir|fhir-specimen-terminology-pr3987.spec.ts|PR #3987 — FHIR terminology reaches, and respects, the specimen > items 3 + 6 + 4 — specimen codings emitted, filtered per specimen, names distinct": {
-   "ticket": "harness",
-   "note": "Read the 100 newest Specimens/ServiceRequests; on a busy FHIR store the order is not among them. Now asks by accession and specimen and waits for the write. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
   "pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|item 10 — photo dialogs escape the disabled fieldset and keep their controls live": {
    "ticket": "harness",
    "note": "The read-only viewer's Close is an icon button with no text; found by its accessible name now. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -283,24 +238,9 @@
    "note": "spec drift: since the V1 patient report (#4747, 16 Oct) the chain's simple PDF text extractor does not find the lab number; pdfjs reads \"Lab Number <accession>\" on every order section (checked 20 Oct). Switch the step to helpers/report-pdf readPdf.",
    "since": "2026-10-20"
   },
-  "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 3 — Reject the sample via API substitute (PERSIST)": {
-   "ticket": "harness",
-   "note": "Guessed a SampleEdit POST (400 unreadable); now rejects through Sample Check (POST /rest/sample-acceptance-checklist/sample-item/{id}/reject) and reads the specimen leaving the order. Steps 1-4 green on testing; step 5 then meets OGC-515. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
   "regression-chains|chain-c|tests/chains/chain-c-reflex-trigger.spec.ts|Chain C — Reflex Trigger > Step 2 — Find matching reflex rule (FUNCTION)": {
    "ticket": "OGC-730",
    "note": "reflex save 500 and calculation save 400, both on OGC-730",
-   "since": "2026-10-15"
-  },
-  "regression-chains|chain-d|tests/chains/chain-d-calculated-value.spec.ts|Chain D — Calculated Value > Step 4 — Verify all operand results persisted (ROUND-TRIP)": {
-   "ticket": "harness",
-   "note": "Compared strings: the LIS stores 12 as \"12.0\"; now compares numbers. Green on testing. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "regression-chains|chain-e|tests/chains/chain-e-sample-validation-lifecycle.spec.ts|Chain E — Sample Validation Lifecycle > Step 2 — Enter initial (wrong) result via API (PERSIST, §11.5)": {
-   "ticket": "harness",
-   "note": "Invented LogbookResults / ResultValidation bodies (400); rewritten on the read-modify-write helpers and the Validation panel retest call. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
   "regression-chains|chain-g|tests/chains/chain-g-cold-chain-excursion.spec.ts|Chain G — Cold-Chain Excursion > Step 1 — Cold Storage device exists (FUNCTION)": {
@@ -318,11 +258,6 @@
    "note": "The vector identification worklist is empty on the fresh CI stack (no vector lots seeded). Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
-  "regression-chains|chain-n|tests/chains/chain-n-environmental-sampling.spec.ts|Chain N — Environmental Sampling (deep round-trip) > Step 4 — Env order create -> read-back (ROUND-TRIP)": {
-   "ticket": "harness",
-   "note": "The payload carried another stack's sample type 51, tests 767/769 and site 4 (500); now resolved at run time. Green on testing. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
   "regression-chains|chain-o|tests/chains/chain-o-referral-roundtrip.spec.ts|Chain O — Referral round-trip > Step 2 — Search returns referral rows with contract fields (CROSS-LINK)": {
    "ticket": "ci-env",
    "note": "No referrals on the fresh CI stack, so the referral search returns no rows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -337,16 +272,6 @@
    "ticket": "harness",
    "note": "Read five ids from another stack; now reads every active test and skips 322 and 382, retired on Casey's call (7 Dec). Green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
-  },
-  "rtype|rtype|tests/result-type-coverage.spec.ts|TC-RTYPE — result type coverage > TC-RTYPE-2: the editor does not offer a type the results UI cannot render": {
-   "ticket": "harness",
-   "note": "T (Titer) is renderable since OGC-1185 shipped (TCC-T results a Titer test). Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/admin-config.spec.ts|Admin Configuration (TC-ADMIN) > TC-ADMIN-02: Reference labs list accessible": {
-   "ticket": "harness",
-   "note": "Read the page text before /organizationManagement had redirected and rendered, then fell through to an empty fallback route; now waits for the Organizations heading. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-16"
   },
   "modules|modules|tests/calculation-rule-integrity.spec.ts|Calculated value rules cannot loop or overwrite entered results > TC-CALCI-04 a value entered for the rule's test before its input is kept (OGC-1587)": {
    "ticket": "lead",
@@ -378,24 +303,9 @@
    "note": "Fresh stack only (develop-stack 43961492669, a2e66aed): the calculated result is stored as \"40.0\" where testing (0937523e6) stores \"40\"; no calculation code changed between the two builds. Check on a fresh Mac stack before calling it (#4852 contract). 17 Nov 2026.",
    "since": "2026-11-16"
   },
-  "modules|modules|tests/order-entry-v4-handoff.spec.ts|R-TIME one clock > TC-OEV4-TIME-04 order entry and its dashboard use one date format (R-TIME-4)": {
-   "ticket": "harness",
-   "note": "Read the dashboard From placeholder at first paint; now waits for it to take the site format. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-17"
-  },
   "modules|modules|tests/programs-admin.spec.ts|Programs admin (TC-PRGW) > TC-PRGW-03: Order Programs lists each order once": {
    "ticket": "R49",
    "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026. Rechecked on testing 8 Dec 2026: still lists DEV01260000000000314 twice, so R49 holds there; it passed on the CI stack in run 355 (fewer orders).",
-   "since": "2026-11-17"
-  },
-  "modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)": {
-   "ticket": "harness",
-   "note": "Intermittent on the CI stack since run 216; passed in run 355 and on testing (8 Dec). Kept until it is green for a week. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-17"
-  },
-  "modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)": {
-   "ticket": "lead",
-   "note": "develop-stack run 44049333844 (develop 82f5bebe, 17 Nov 2026): home-dashboard/metrics averageTurnAroudTime = -1 (hours from started to released, averaged over analyses finalized today). Depends on the data other suites seeded that day. Lead until the dashboard tile is checked in the UI.",
    "since": "2026-11-17"
   },
   "modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: coded calculated values (Ebola and Marburg PCR) > TC-EBOV-02: a calculated-values file loads coded rules that read each call and write an answer to RESULT": {
@@ -406,11 +316,6 @@
   "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 5 — NCE list contains accession (CROSS-LINK, BUG-29 Symptom A)": {
    "ticket": "OGC-515",
    "note": "Reached once step 3 rejects for real: the rejection creates no NCE record (BUG-29 Symptom A), seen on testing 8 Dec. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-12-08"
-  },
-  "personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 4 — Pull weekly Statistics Report (REPORTABLE)": {
-   "ticket": "OGC-1780",
-   "note": "Reached once step 3 passes. The Statistics Report answers 500 when the Vector Pathogen Detection unit (or All) is ticked, 200 for every other unit (UI and API, testing 8 Dec). Same raw 500 family as OGC-1780; evidence in comment 39452. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-12-08"
   }
  },
