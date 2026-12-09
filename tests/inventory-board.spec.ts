@@ -66,6 +66,17 @@ async function openBoard(page: Page): Promise<Locator> {
   await ready(page);
   const panel = itemsPanel(page);
   await expect(panel.locator('.board-item-name').first(), 'the items board renders rows').toBeVisible({ timeout: 45_000 });
+  // The board pages at 25 rows. Long-lived servers (testing: 57 items on 9 Dec) push fixtures
+  // off page 1, so show the largest page before any case reads rows.
+  const size = panel.locator('.cds--pagination select').first();
+  if (await size.count()) {
+    const opts = await size.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+    const max = opts.map(Number).filter((n) => !Number.isNaN(n)).sort((a, b) => b - a)[0];
+    if (max && (await size.inputValue()) !== String(max)) {
+      await size.selectOption(String(max));
+      await expect(panel.locator('.cds--pagination').first()).toContainText(`1–`, { timeout: 15_000 }).catch(() => {});
+    }
+  }
   return panel;
 }
 
