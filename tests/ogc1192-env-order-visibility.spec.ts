@@ -111,7 +111,8 @@ test.describe('OGC-1192: environmental order routing and patientless samples', (
   test('OGC1192-9: the environmental order create path works', async ({ page }) => {
     // Guardrail: without a real order every case below is meaningless.
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    expect(accession).toMatch(/^[A-Z]+\d+$/);
+    // Lab numbers are site-formatted: DEV01260000123, 2600057T and 260001V3 are all valid.
+    expect(accession).toMatch(/^(?=.*\d)[A-Z0-9-]{4,}$/);
   });
 
   // §1 routing ----------------------------------------------------------------
