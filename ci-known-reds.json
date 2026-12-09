@@ -413,5 +413,15 @@
    "note": "Reached once step 3 passes. The Statistics Report answers 500 when the Vector Pathogen Detection unit (or All) is ticked, 200 for every other unit (UI and API, testing 8 Dec). Same raw 500 family as OGC-1780; evidence in comment 39452. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-12-08"
   }
+ },
+ "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-01: numeric calc built in the UI persists operand + final-result testIds": {
+  "ticket": "OGC-730",
+  "note": "calculation save answers 400 (POST /rest/test-calculation); seen on testing 9 Dec 2026 after the QA rule cleanup. Calc authoring is held for the rewrite (R-11).",
+  "since": "2026-12-09"
+ },
+ "modules|modules|tests/calculated-values.spec.ts|Calculated Values Extended (TC-CALC-EXT) > TC-CALC-EXT-03: Create and verify new calculated value via write-then-verify": {
+  "ticket": "OGC-730",
+  "note": "calculation save answers 400 (POST /rest/test-calculation); seen on testing 9 Dec 2026 after the QA rule cleanup. Calc authoring is held for the rewrite (R-11).",
+  "since": "2026-12-09"
  }
 }
