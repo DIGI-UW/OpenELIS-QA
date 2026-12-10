@@ -1,15 +1,15 @@
 {
- "when": "2026-12-09T17:39:17.981Z",
- "sha": "71692c5aae7e6483c97d01f070148547b4551b94",
- "subject": "fix(config): units of measure load from configuration, and a tests row naming an unknown unit warns (OGC-1752) (#5463)",
- "runUrl": "https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48332545784",
- "tz": "Pacific/Port_Moresby",
+ "when": "2026-12-10T04:38:23.276Z",
+ "sha": "b1f63c6aa47964e56a42a82c78bc6df415955660",
+ "subject": "feat(reports): one environmental test results report for every site, as a Table or a List (OGC-1757) (#5466)",
+ "runUrl": "https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48455300635",
+ "tz": "UTC",
  "bootstrap": false,
  "noResults": false,
  "totals": {
-  "failing": 122,
-  "known": 59,
-  "new": 63,
+  "failing": 113,
+  "known": 58,
+  "new": 55,
   "fixed": 18
  },
  "knownByTicket": {
@@ -17,7 +17,7 @@
   "OGC-730": 12,
   "lead": 3,
   "ci-env": 11,
-  "harness": 14,
+  "harness": 13,
   "R49": 1,
   "OGC-1446": 1,
   "OGC-1367": 1,
@@ -27,8 +27,8 @@
  "suites": {
   "modules": {
    "counts": {
-    "expected": 1272,
-    "unexpected": 101,
+    "expected": 1280,
+    "unexpected": 93,
     "flaky": 0,
     "skipped": 187
    },
@@ -38,14 +38,6 @@
     "modules|modules|tests/cytology-workflow.spec.ts|Cytology workflow (TC-CYTW) > TC-CYTW-01: a Cytology order creates a case on the Cytology dashboard",
     "modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through Add Order and linked to the cycle",
     "modules|modules|tests/eqa-participant-happy-path.spec.ts|EQA participant happy path (TC-EQAHP) > TC-EQAHP-02: Receive panel opens Add Order for this cycle and the EQA sample is ordered",
-    "modules|modules|tests/inventory-board.spec.ts|Run-out projection (OGC-438 #4356) > TC-INVB-10: steady use well ahead of the lead time projects run-out and order-by dates and reads Adequate",
-    "modules|modules|tests/inventory-board.spec.ts|Run-out projection (OGC-438 #4356) > TC-INVB-11: stock that reaches its threshold within the lead time reads Reorder soon, with the order-by date still ahead",
-    "modules|modules|tests/inventory-board.spec.ts|Run-out projection (OGC-438 #4356) > TC-INVB-12: an order-by date already passed reads Reorder now although stock is above the threshold",
-    "modules|modules|tests/inventory-board.spec.ts|Defining items, tags, count mode and Reports (#4361 to #4365) > TC-INVB-35: Count mode: a counted quantity that differs corrects the lot as a physical count and stamps the last count (#4364)",
-    "modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-52: Mark as ordered with a note and expected date stamps the item, keeps its row and status, tags it On order and takes it out of the banner",
-    "modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-54: marking a selection is one request for every selected item, and every one is stamped",
-    "modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-60: a receipt closes the On order mark, so an item restocked and short again is critical again",
-    "modules|modules|tests/management-overview.spec.ts|Management Overview: API > TC-MGMT-03 the subtitle count and the Total samples tile agree, and match the database (guard)",
     "modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-01: Reject Sample checkbox appears on Add Sample step",
     "modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-02: Checking Reject Sample reveals rejection reason UI",
     "modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-03: Order with rejected sample submits and shows NC icon in Results view",
@@ -97,46 +89,46 @@
     "modules|modules|tests/order-entry-v4-handoff.spec.ts|R-TIME one clock > TC-OEV4-TIME-04 order entry and its dashboard use one date format (R-TIME-4)"
    ],
    "known": 45,
-   "minutes": 140,
+   "minutes": 133,
    "slowest": [
     {
      "id": "modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page",
-     "seconds": 490
+     "seconds": 459
     },
     {
      "id": "modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading",
-     "seconds": 260
+     "seconds": 238
     },
     {
      "id": "modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name",
-     "seconds": 242
+     "seconds": 223
     },
     {
      "id": "modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading",
-     "seconds": 145
+     "seconds": 136
     },
     {
-     "id": "modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)",
+     "id": "modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order",
      "seconds": 64
     },
     {
-     "id": "modules|modules|tests/order-entry.spec.ts|Referral section (Add Order) > TC-REF-04: the referral row names the ticked test (was BUG-2 KNOWN)",
+     "id": "modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)",
      "seconds": 63
     },
     {
      "id": "modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-03: Order with rejected sample submits and shows NC icon in Results view",
-     "seconds": 63
-    },
-    {
-     "id": "modules|modules|tests/order-entry.spec.ts|Multi-Patient Batch Workflow (TC-BATCH) > TC-BATCH-01: Place 3 orders — unique accessions generated",
-     "seconds": 63
-    },
-    {
-     "id": "modules|modules|tests/order-entry.spec.ts|Multi-Patient Batch Workflow (TC-BATCH) > TC-BATCH-02: All batch orders searchable in Results By Order",
      "seconds": 62
     },
     {
      "id": "modules|modules|tests/order-entry.spec.ts|Referral section (Add Order) > TC-REF-03: the Institute chosen on a referral row stays selected (was BUG-2 KNOWN)",
+     "seconds": 62
+    },
+    {
+     "id": "modules|modules|tests/order-entry.spec.ts|Multi-Patient Batch Workflow (TC-BATCH) > TC-BATCH-01: Place 3 orders — unique accessions generated",
+     "seconds": 62
+    },
+    {
+     "id": "modules|modules|tests/order-entry.spec.ts|Add Order workflow > TC-AO-03: Full Add Order flow with HGB test",
      "seconds": 62
     }
    ],
@@ -234,7 +226,7 @@
     },
     {
      "id": "regression-chains|chain-d|tests/chains/chain-d-calculated-value.spec.ts|Chain D — Calculated Value > Step 2 — Seed an accession carrying all operand tests (PERSIST)",
-     "seconds": 6
+     "seconds": 7
     },
     {
      "id": "regression-chains|chain-k|tests/chains/chain-k-fhir-round-trip.spec.ts|Chain K — FHIR Round-trip > Step 3 — Acquire an order so we have a Patient + Observation to round-trip (RENDER)",
@@ -261,10 +253,10 @@
   },
   "all-tc": {
    "counts": {
-    "expected": 294,
-    "unexpected": 4,
+    "expected": 287,
+    "unexpected": 3,
     "flaky": 0,
-    "skipped": 109
+    "skipped": 117
    },
    "new": [
     "all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)"
@@ -273,7 +265,7 @@
     "all-tc|test-catalog|test-catalog-chaos-admin.spec.ts|Test Catalog chaos: Sample Types (TC-CX-STY) > TC-CX-STY-03: the domain rule holds from the sample type side: a vector test cannot be linked to a clinical sample type",
     "all-tc|test-catalog|test-catalog-lab-unit-management.spec.ts|Lab Unit Management — first-increment CRUD contract (OGC-189, PR #4121) > LU-5: assigned-tests contract returns the expected per-test shape for a populated lab unit (ROUND-TRIP)"
    ],
-   "known": 3,
+   "known": 2,
    "minutes": 40,
    "slowest": [
     {
@@ -289,12 +281,12 @@
      "seconds": 64
     },
     {
-     "id": "all-tc|test-catalog|test-catalog-chaos-links.spec.ts|Test Catalog chaos: activation (TC-CX-AV) > TC-CX-AV-03: lifecycle: activate, deactivate, reactivate; order entry follows each step",
+     "id": "all-tc|test-catalog|test-catalog-chaos-links.spec.ts|Test Catalog chaos: Panels (TC-CX-PN) > TC-CX-PN-02: if the member list fails to load, saving one added test does not replace every existing member",
      "seconds": 28
     },
     {
-     "id": "all-tc|test-catalog|test-catalog-chaos-links.spec.ts|Test Catalog chaos: Panels (TC-CX-PN) > TC-CX-PN-02: if the member list fails to load, saving one added test does not replace every existing member",
-     "seconds": 27
+     "id": "all-tc|test-catalog|test-catalog-chaos-links.spec.ts|Test Catalog chaos: activation (TC-CX-AV) > TC-CX-AV-03: lifecycle: activate, deactivate, reactivate; order entry follows each step",
+     "seconds": 28
     },
     {
      "id": "all-tc|test-catalog|test-catalog-chaos-links.spec.ts|Test Catalog chaos: Panels (TC-CX-PN) > TC-CX-PN-07: two editors: a stale member list does not drop the test another admin just added",
@@ -309,12 +301,12 @@
      "seconds": 16
     },
     {
-     "id": "all-tc|test-catalog|test-catalog-chaos-links.spec.ts|Test Catalog chaos: Panels (TC-CX-PN) > TC-CX-PN-08: lifecycle: build a panel, reorder, remove a member, deactivate; order entry and the test side follow",
-     "seconds": 15
+     "id": "all-tc|test-catalog|test-catalog-mn-sampletypes.spec.ts|Test Catalog — sample-type many-to-many (Phase 1, OGC-1145) > MN-2: an activated multi-specimen test is orderable under EACH specimen",
+     "seconds": 16
     },
     {
-     "id": "all-tc|test-catalog|test-catalog-mn-sampletypes.spec.ts|Test Catalog — sample-type many-to-many (Phase 1, OGC-1145) > MN-2: an activated multi-specimen test is orderable under EACH specimen",
-     "seconds": 15
+     "id": "all-tc|test-catalog|test-catalog-chaos.spec.ts|Test Catalog chaos: Basic Info save faults (TC-CHAOS-BI) > CHAOS-BI-08: a Save sent without lastupdated is not checked for staleness (recorded, not judged)",
+     "seconds": 16
     }
    ],
    "slowWaits": 0
@@ -336,7 +328,7 @@
    "slowest": [
     {
      "id": "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-FILTER: Domain filter (Filters flyout) narrows results [FUNCTION]",
-     "seconds": 30
+     "seconds": 31
     },
     {
      "id": "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-TERMINOLOGY: add a terminology mapping reads back via REST [ROUND-TRIP]",
@@ -348,14 +340,14 @@
     },
     {
      "id": "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-METHOD-LINK: link a method reads back via REST [ROUND-TRIP]",
-     "seconds": 22
-    },
-    {
-     "id": "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-DUP: \"Save as new test…\" header CTA is gone (OGC-1142 redesign)",
-     "seconds": 18
+     "seconds": 23
     },
     {
      "id": "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-DOMAIN: domain change is guarded by sample-type consistency (422) [CONTRACT]",
+     "seconds": 18
+    },
+    {
+     "id": "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-DUP: \"Save as new test…\" header CTA is gone (OGC-1142 redesign)",
      "seconds": 18
     },
     {
@@ -381,11 +373,11 @@
    "minutes": 15,
    "slowest": [
     {
-     "id": "e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)",
+     "id": "e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control",
      "seconds": 360
     },
     {
-     "id": "e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control",
+     "id": "e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)",
      "seconds": 360
     },
     {
@@ -406,7 +398,7 @@
     },
     {
      "id": "e2e|e2e|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-D: dictionary result type with select-list options round-trips (value/sort/normal)",
-     "seconds": 16
+     "seconds": 15
     },
     {
      "id": "e2e|e2e|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-M: multi-select type and its select-list options persist [FIXED OGC-1123]",
@@ -443,14 +435,14 @@
     },
     {
      "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > OGC-1116: created + activated test becomes orderable in /rest/test-list",
-     "seconds": 23
-    },
-    {
-     "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-10: two components render as accordion, persist, and reorder round-trips",
-     "seconds": 19
+     "seconds": 24
     },
     {
      "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCD: Normal/Critical/Valid range round-trips with component association (FR-19)",
+     "seconds": 19
+    },
+    {
+     "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-10: two components render as accordion, persist, and reorder round-trips",
      "seconds": 19
     },
     {
@@ -458,12 +450,12 @@
      "seconds": 17
     },
     {
-     "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-D: dictionary result type with select-list options round-trips (value/sort/normal)",
-     "seconds": 15
+     "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-M: multi-select type and its select-list options persist [FIXED OGC-1123]",
+     "seconds": 16
     },
     {
-     "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-M: multi-select type and its select-list options persist [FIXED OGC-1123]",
-     "seconds": 15
+     "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > TCC-D: dictionary result type with select-list options round-trips (value/sort/normal)",
+     "seconds": 16
     },
     {
      "id": "guards|guards|test-catalog-sections-roundtrip.spec.ts|Test Catalog editor — section round-trips (A–G) > OGC-1114: top-toolbar Save persists Basic Info edits [FIXED OGC-1114]",
@@ -524,12 +516,12 @@
    "minutes": 0,
    "slowest": [
     {
-     "id": "panel-leak|setup|auth.setup.ts|authenticate",
+     "id": "panel-leak|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
      "seconds": 3
     },
     {
-     "id": "panel-leak|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
-     "seconds": 2
+     "id": "panel-leak|setup|auth.setup.ts|authenticate",
+     "seconds": 3
     },
     {
      "id": "panel-leak|panel-leak|tests/panel-sample-type-leak.spec.ts|TC-PANEL-LEAK-1: the foreign member is genuinely foreign",
@@ -566,7 +558,7 @@
    "slowest": [
     {
      "id": "rtype|rtype|tests/result-type-coverage.spec.ts|TC-RTYPE — result type coverage > TC-RTYPE-1: no configured test declares a result type the results UI cannot render",
-     "seconds": 13
+     "seconds": 16
     },
     {
      "id": "rtype|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
@@ -600,12 +592,12 @@
      "seconds": 4
     },
     {
-     "id": "workplan|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
+     "id": "workplan|setup|auth.setup.ts|authenticate",
      "seconds": 3
     },
     {
-     "id": "workplan|setup|auth.setup.ts|authenticate",
-     "seconds": 3
+     "id": "workplan|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
+     "seconds": 2
     },
     {
      "id": "workplan|workplan|tests/workplan-by-unit-crash.spec.ts|TC-WP-UNIT — Workplan By Unit > TC-WP-UNIT-1: every unit in the picker answers without a 5xx",
@@ -624,12 +616,8 @@
    "new": [],
    "fixed": [],
    "known": 0,
-   "minutes": 2,
+   "minutes": 3,
    "slowest": [
-    {
-     "id": "census|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
-     "seconds": 2
-    },
     {
      "id": "census|setup|auth.setup.ts|authenticate",
      "seconds": 2
@@ -639,31 +627,35 @@
      "seconds": 2
     },
     {
-     "id": "census|census|tests/admin-route-census.spec.ts|TC-ADMIN-CENSUS — every admin route renders > TC-CENSUS-externalConnections: External Connections renders",
+     "id": "census|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
      "seconds": 2
     },
     {
      "id": "census|census|tests/admin-route-census.spec.ts|TC-ADMIN-CENSUS — every admin route renders > TC-CENSUS-loggingManagement: Logging Configuration renders",
-     "seconds": 1
+     "seconds": 2
+    },
+    {
+     "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-order-clinical-enter: Clinical - Enter Order renders",
+     "seconds": 2
+    },
+    {
+     "id": "census|census|tests/admin-route-census.spec.ts|TC-ADMIN-CENSUS — every admin route renders > TC-CENSUS-externalConnections: External Connections renders",
+     "seconds": 2
     },
     {
      "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-LaporanHasil: Compliance Report renders",
      "seconds": 1
     },
     {
-     "id": "census|census|tests/admin-route-census.spec.ts|TC-ADMIN-CENSUS — every admin route renders > TC-CENSUS-reflex: Reflex Tests Management renders",
+     "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-order-env-label: Environmental - Label and Store renders",
      "seconds": 1
     },
     {
-     "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-order-clinical-enter: Clinical - Enter Order renders",
+     "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-VectorSurveillanceReport: Vector Surveillance Report renders",
      "seconds": 1
     },
     {
-     "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-order-vector-enter: Vector - Enter Order renders",
-     "seconds": 1
-    },
-    {
-     "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-RV-Biochemistry: Validation - Biochemistry renders",
+     "id": "census|census|tests/app-route-census.spec.ts|TC-APP-CENSUS — every working route renders > TC-APPCENSUS-SamplePatientEntry: Add Order renders",
      "seconds": 1
     }
    ],
@@ -686,11 +678,11 @@
      "seconds": 17
     },
     {
-     "id": "cfg||config-pages.spec.ts|TC-CFG-02: each reporting integration exposes enable + URL + queue (RENDER)",
+     "id": "cfg||config-pages.spec.ts|TC-CFG-03: Order Entry Configuration page loads and lists its items (FUNCTION)",
      "seconds": 17
     },
     {
-     "id": "cfg||config-pages.spec.ts|TC-CFG-03: Order Entry Configuration page loads and lists its items (FUNCTION)",
+     "id": "cfg||config-pages.spec.ts|TC-CFG-02: each reporting integration exposes enable + URL + queue (RENDER)",
      "seconds": 17
     }
    ],
@@ -710,7 +702,7 @@
    "slowest": [
     {
      "id": "disc||_discover.spec.ts|radio label click + mouse-click save",
-     "seconds": 36
+     "seconds": 37
     }
    ],
    "slowWaits": 0
@@ -729,7 +721,7 @@
    "slowest": [
     {
      "id": "envseed|probe|tests/envseed.spec.ts|create deployment-named env tests on sample type 51",
-     "seconds": 7
+     "seconds": 9
     },
     {
      "id": "envseed|setup|auth.setup.ts|authenticate",
@@ -787,7 +779,7 @@
     },
     {
      "id": "lp||label-presets.spec.ts|TC-LP-05: editing a preset dimension in the UI saves and reads back [ROUND-TRIP]",
-     "seconds": 18
+     "seconds": 19
     },
     {
      "id": "lp||label-presets.spec.ts|TC-LP-04: \"Add Preset\" opens the create modal with its fields (FUNCTION)",
@@ -795,10 +787,18 @@
     },
     {
      "id": "lp||label-presets.spec.ts|TC-LP-03: filter narrows the list (FUNCTION)",
-     "seconds": 17
+     "seconds": 18
     },
     {
      "id": "lp||label-presets.spec.ts|TC-LP-01: Label Presets list renders with the 5 system presets (RENDER)",
+     "seconds": 17
+    },
+    {
+     "id": "lp||label-presets.spec.ts|TC-LP-02: list columns + Add Preset present (RENDER)",
+     "seconds": 17
+    },
+    {
+     "id": "lp||label-presets.spec.ts|TC-LP-07: a second save carrying the same fields is idempotent, not a 500 [PERSIST]",
      "seconds": 16
     },
     {
@@ -811,14 +811,6 @@
     },
     {
      "id": "lp||label-presets.spec.ts|TC-LP-10: saving a preset does not alter its name [ROUND-TRIP]",
-     "seconds": 16
-    },
-    {
-     "id": "lp||label-presets.spec.ts|TC-LP-02: list columns + Add Preset present (RENDER)",
-     "seconds": 16
-    },
-    {
-     "id": "lp||label-presets.spec.ts|TC-LP-07: a second save carrying the same fields is idempotent, not a 500 [PERSIST]",
      "seconds": 16
     }
    ],
@@ -838,7 +830,7 @@
    "slowest": [
     {
      "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-1: the Lab Number is read-only text on the ORDER step — no input bound to newAccessionNumber",
-     "seconds": 17
+     "seconds": 21
     },
     {
      "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-6: a plain save preserves every field — opening and submitting an order changes nothing",
@@ -846,6 +838,10 @@
     },
     {
      "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-2: Date of next visit is rendered from the order that was loaded",
+     "seconds": 4
+    },
+    {
+     "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-7: the ORDER step offers no Generate control that could mint a new accession number",
      "seconds": 3
     },
     {
@@ -853,12 +849,12 @@
      "seconds": 3
     },
     {
-     "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-7: the ORDER step offers no Generate control that could mint a new accession number",
-     "seconds": 3
-    },
-    {
      "id": "modify-order|setup|auth.setup.ts|authenticate",
      "seconds": 2
+    },
+    {
+     "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-7-DESTRUCTIVE: [DEFECT] submitting after Generate silently reassigns the accession number and then offers the OLD one to print",
+     "seconds": 0
     },
     {
      "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-3: [CONTRACT FACT] the Edit Order payload omits receivedDate, which is not the same as the order lacking one",
@@ -866,10 +862,6 @@
     },
     {
      "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-5: [DEFECT] the field that hard-blocks Submit is not marked required, and its error is never wired to the input",
-     "seconds": 0
-    },
-    {
-     "id": "modify-order|modify-order|tests/modify-order-field-binding.spec.ts|Modify Order — field binding and save gate (FLIP-WHEN-FIXED) > MO-7-DESTRUCTIVE: [DEFECT] submitting after Generate silently reassigns the accession number and then offers the OLD one to print",
      "seconds": 0
     }
    ],
@@ -888,20 +880,20 @@
    "minutes": 0,
    "slowest": [
     {
+     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-3: CANARY the Clinical dashboard lists the newest orders",
+     "seconds": 3
+    },
+    {
+     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-2: the saved env order is NOT listed on the Clinical dashboard",
+     "seconds": 3
+    },
+    {
      "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-4: Modify Order on the env order does not open the clinical patient wizard",
      "seconds": 3
     },
     {
-     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-3: CANARY the Clinical dashboard lists the newest orders",
-     "seconds": 2
-    },
-    {
-     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-2: the saved env order is NOT listed on the Clinical dashboard",
-     "seconds": 2
-    },
-    {
      "id": "ogc1192|setup|auth.setup.ts|authenticate",
-     "seconds": 2
+     "seconds": 3
     },
     {
      "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > TC-ENVC-01: the Environmental Compliance Dashboard counts the env order",
@@ -916,11 +908,11 @@
      "seconds": 1
     },
     {
-     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-9: the environmental order create path works",
+     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-6: CONTROL SampleEdit handles a nonexistent accession gracefully",
      "seconds": 0
     },
     {
-     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-6: CONTROL SampleEdit handles a nonexistent accession gracefully",
+     "id": "ogc1192|ogc1192|tests/ogc1192-env-order-visibility.spec.ts|OGC-1192: environmental order routing and patientless samples > OGC1192-9: the environmental order create path works",
      "seconds": 0
     }
    ],
@@ -944,7 +936,7 @@
    "slowest": [
     {
      "id": "personas-admin|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
-     "seconds": 2
+     "seconds": 3
     },
     {
      "id": "personas-admin|setup|auth.setup.ts|authenticate",
@@ -952,6 +944,14 @@
     },
     {
      "id": "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 4 — Enable EQA (the hidden-requirement catch)",
+     "seconds": 2
+    },
+    {
+     "id": "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 6 — Verify User Manual PDF link works (FUNCTION)",
+     "seconds": 2
+    },
+    {
+     "id": "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 1 — Update site branding (PERSIST + ROUND-TRIP)",
      "seconds": 2
     },
     {
@@ -963,23 +963,15 @@
      "seconds": 2
     },
     {
-     "id": "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 1 — Update site branding (PERSIST + ROUND-TRIP)",
-     "seconds": 2
-    },
-    {
-     "id": "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 6 — Verify User Manual PDF link works (FUNCTION)",
-     "seconds": 2
-    },
-    {
      "id": "personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 4 — Pull weekly Statistics Report (REPORTABLE)",
-     "seconds": 1
-    },
-    {
-     "id": "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 3 — Create a new test (PERSIST, BUG-1/BUG-12 catch)",
-     "seconds": 1
+     "seconds": 2
     },
     {
      "id": "personas-admin|persona-pf|tests/personas/persona-pf-lab-administrator.spec.ts|Persona PF — Lab Administrator (first-time setup) > Step 5 — Create restricted-role user (PERSIST, BUG-3 catch)",
+     "seconds": 1
+    },
+    {
+     "id": "personas-admin|persona-pd|tests/personas/persona-pd-lab-manager.spec.ts|Persona PD — Lab Manager > Step 3 — Pull Rejection Report PDF (REPORTABLE, BUG-29 catch)",
      "seconds": 1
     }
    ],
@@ -1000,12 +992,12 @@
    "minutes": 1,
    "slowest": [
     {
-     "id": "personas-roles|setup-roles|roles.setup.ts|unit-scoped user ready — recept-heme (qa_recept_heme)",
+     "id": "personas-roles|setup-roles|roles.setup.ts|role user ready — receptionist (qa_recept)",
      "seconds": 5
     },
     {
-     "id": "personas-roles|setup-roles|roles.setup.ts|role user ready — receptionist (qa_recept)",
-     "seconds": 4
+     "id": "personas-roles|setup-roles|roles.setup.ts|role user ready — validator (qa_validator)",
+     "seconds": 5
     },
     {
      "id": "personas-roles|setup-roles|roles.setup.ts|unit-scoped user ready — heme (qa_heme)",
@@ -1016,27 +1008,27 @@
      "seconds": 4
     },
     {
-     "id": "personas-roles|setup-roles|roles.setup.ts|role user ready — validator (qa_validator)",
+     "id": "personas-roles|setup-roles|roles.setup.ts|unit-scoped user ready — recept-heme (qa_recept_heme)",
      "seconds": 4
     },
     {
      "id": "personas-roles|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
-     "seconds": 2
+     "seconds": 3
     },
     {
      "id": "personas-roles|setup|auth.setup.ts|authenticate",
      "seconds": 2
     },
     {
-     "id": "personas-roles|guard-labtech|tests/rbac/role-identity.guard.ts|identity guard — labtech (qa_labtech)",
-     "seconds": 2
-    },
-    {
-     "id": "personas-roles|guard-receptionist|tests/rbac/role-identity.guard.ts|identity guard — receptionist (qa_recept)",
+     "id": "personas-roles|persona-pa-role|tests/personas/persona-pa-receptionist.spec.ts|Persona PA — Receptionist > Step 3 — Discover orderable tests from the order-entry catalogue (RENDER)",
      "seconds": 2
     },
     {
      "id": "personas-roles|guard-validator|tests/rbac/role-identity.guard.ts|identity guard — validator (qa_validator)",
+     "seconds": 2
+    },
+    {
+     "id": "personas-roles|guard-labtech|tests/rbac/role-identity.guard.ts|identity guard — labtech (qa_labtech)",
      "seconds": 2
     }
    ],
@@ -1061,23 +1053,23 @@
    "slowest": [
     {
      "id": "pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|follow-up: Add Order photo opens read-only on a read-only patient panel",
-     "seconds": 66
+     "seconds": 67
     },
     {
      "id": "pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|item 10 — photo dialogs escape the disabled fieldset and keep their controls live",
-     "seconds": 66
+     "seconds": 67
     },
     {
      "id": "pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|item 9 — Add Order loads an existing patient's photo on first paint",
-     "seconds": 65
+     "seconds": 66
     },
     {
      "id": "pr3987|pr3987-catalog|test-catalog-pr3987-regression.spec.ts|item 2 — \"No LOINC\" clears for an active LOINC mapping in ANY scope",
-     "seconds": 5
+     "seconds": 7
     },
     {
      "id": "pr3987|pr3987-fhir|fhir-specimen-terminology-pr3987.spec.ts|PR #3987 — FHIR terminology reaches, and respects, the specimen > items 3 + 6 + 4 — specimen codings emitted, filtered per specimen, names distinct",
-     "seconds": 4
+     "seconds": 5
     },
     {
      "id": "pr3987|pr3987-fhir|fhir-specimen-terminology-pr3987.spec.ts|PR #3987 — FHIR terminology reaches, and respects, the specimen > items 12 + 13 — patient report specimen suffix + per-component unit/range",
@@ -1085,7 +1077,7 @@
     },
     {
      "id": "pr3987|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
-     "seconds": 2
+     "seconds": 3
     },
     {
      "id": "pr3987|setup|auth.setup.ts|authenticate",
@@ -1097,7 +1089,7 @@
     },
     {
      "id": "pr3987|pr3987-catalog|test-catalog-pr3987-regression.spec.ts|item 1 — coverage gaps judged against group + shared ranges",
-     "seconds": 1
+     "seconds": 2
     }
    ],
    "slowWaits": 0
@@ -1119,11 +1111,11 @@
      "seconds": 0
     },
     {
-     "id": "preflight||preflight.spec.ts|PF-4: report specs no config will ever run",
+     "id": "preflight||preflight.spec.ts|PF-1: every config that sets storageState also depends on a setup project",
      "seconds": 0
     },
     {
-     "id": "preflight||preflight.spec.ts|PF-1: every config that sets storageState also depends on a setup project",
+     "id": "preflight||preflight.spec.ts|PF-4: report specs no config will ever run",
      "seconds": 0
     },
     {
@@ -1151,7 +1143,7 @@
     },
     {
      "id": "probe-combo|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
-     "seconds": 2
+     "seconds": 3
     },
     {
      "id": "probe-combo|setup|auth.setup.ts|authenticate",
@@ -1177,18 +1169,6 @@
      "seconds": 35
     },
     {
-     "id": "rbac|rbac-matrix|tests/rbac/rbac-matrix.spec.ts|RBAC matrix — Validator / Biologist (qa_validator) > BASE-04 [baseline] jsp:/api/OpenELIS-Global/ReportPrint → expect baseline",
-     "seconds": 34
-    },
-    {
-     "id": "rbac|rbac-matrix|tests/rbac/rbac-matrix.spec.ts|RBAC matrix — Lab Technician (qa_labtech) > BASE-04 [baseline] jsp:/api/OpenELIS-Global/ReportPrint → expect baseline",
-     "seconds": 34
-    },
-    {
-     "id": "rbac|rbac-matrix|tests/rbac/rbac-matrix.spec.ts|RBAC matrix — Lab Technician (qa_labtech) > INV-03 [invariant] jsp:/api/OpenELIS-Global/TestAdd → expect deny",
-     "seconds": 34
-    },
-    {
      "id": "rbac|rbac-matrix|tests/rbac/rbac-matrix.spec.ts|RBAC matrix — Receptionist (qa_recept) > BASE-04 [baseline] jsp:/api/OpenELIS-Global/ReportPrint → expect baseline",
      "seconds": 34
     },
@@ -1197,20 +1177,32 @@
      "seconds": 34
     },
     {
+     "id": "rbac|rbac-matrix|tests/rbac/rbac-matrix.spec.ts|RBAC matrix — Lab Technician (qa_labtech) > INV-03 [invariant] jsp:/api/OpenELIS-Global/TestAdd → expect deny",
+     "seconds": 34
+    },
+    {
+     "id": "rbac|rbac-matrix|tests/rbac/rbac-matrix.spec.ts|RBAC matrix — Validator / Biologist (qa_validator) > BASE-04 [baseline] jsp:/api/OpenELIS-Global/ReportPrint → expect baseline",
+     "seconds": 34
+    },
+    {
+     "id": "rbac|rbac-matrix|tests/rbac/rbac-matrix.spec.ts|RBAC matrix — Lab Technician (qa_labtech) > BASE-04 [baseline] jsp:/api/OpenELIS-Global/ReportPrint → expect baseline",
+     "seconds": 34
+    },
+    {
      "id": "rbac|unit-scope|tests/rbac/unit-scope.spec.ts|Unit scope — Validator, Hematology only (qa_heme) > U-05 — out-of-scope sections are filtered out (differential) (CROSS-LINK)",
      "seconds": 5
     },
     {
      "id": "rbac|setup-roles|roles.setup.ts|role user ready — receptionist (qa_recept)",
-     "seconds": 4
+     "seconds": 5
+    },
+    {
+     "id": "rbac|setup-roles|roles.setup.ts|role user ready — validator (qa_validator)",
+     "seconds": 5
     },
     {
      "id": "rbac|setup-roles|roles.setup.ts|unit-scoped user ready — recept-heme (qa_recept_heme)",
-     "seconds": 4
-    },
-    {
-     "id": "rbac|setup-roles|roles.setup.ts|unit-scoped user ready — heme (qa_heme)",
-     "seconds": 4
+     "seconds": 5
     }
    ],
    "slowWaits": 0
@@ -1228,11 +1220,11 @@
    "minutes": 0,
    "slowest": [
     {
-     "id": "regression-seed|setup|auth.setup.ts|authenticate",
+     "id": "regression-seed|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
      "seconds": 2
     },
     {
-     "id": "regression-seed|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
+     "id": "regression-seed|setup|auth.setup.ts|authenticate",
      "seconds": 2
     },
     {
@@ -1240,11 +1232,11 @@
      "seconds": 2
     },
     {
-     "id": "regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: dictionary tests (TC-SA-01, EQA scheme test)",
+     "id": "regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: inactive lab unit holding a test (G-2, G-4)",
      "seconds": 1
     },
     {
-     "id": "regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: inactive lab unit holding a test (G-2, G-4)",
+     "id": "regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: dictionary tests (TC-SA-01, EQA scheme test)",
      "seconds": 1
     },
     {
@@ -1264,7 +1256,7 @@
      "seconds": 0
     },
     {
-     "id": "regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: ward under the referring clinic (TC-OE-06)",
+     "id": "regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: Creatinine with a linked active method (TC-CPHL-31)",
      "seconds": 0
     }
    ],
@@ -1284,18 +1276,18 @@
    "slowest": [
     {
      "id": "reval2|probe|tests/reval2.spec.ts|LEG 1 - 3x in one session",
-     "seconds": 8
+     "seconds": 9
     },
     {
      "id": "reval2|probe|tests/reval2.spec.ts|LEG 2 - fresh browser context",
-     "seconds": 3
-    },
-    {
-     "id": "reval2|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
-     "seconds": 2
+     "seconds": 4
     },
     {
      "id": "reval2|setup|auth.setup.ts|authenticate",
+     "seconds": 2
+    },
+    {
+     "id": "reval2|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
      "seconds": 2
     }
    ],
@@ -1314,11 +1306,11 @@
    "minutes": 0,
    "slowest": [
     {
-     "id": "revalidate-unauth|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
+     "id": "revalidate-unauth|setup|auth.setup.ts|authenticate",
      "seconds": 2
     },
     {
-     "id": "revalidate-unauth|setup|auth.setup.ts|authenticate",
+     "id": "revalidate-unauth|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
      "seconds": 2
     },
     {
@@ -1345,11 +1337,11 @@
      "seconds": 3
     },
     {
-     "id": "revalidate|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
+     "id": "revalidate|setup|auth.setup.ts|authenticate",
      "seconds": 2
     },
     {
-     "id": "revalidate|setup|auth.setup.ts|authenticate",
+     "id": "revalidate|setup|analyzer-auth.setup.ts|authenticate against the analyzers instance",
      "seconds": 2
     }
    ],

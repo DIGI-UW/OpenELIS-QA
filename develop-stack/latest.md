@@ -1,15 +1,15 @@
-# develop-stack: develop `71692c5a`
+# develop-stack: develop `b1f63c6a`
 
-fix(config): units of measure load from configuration, and a tests row naming an unknown unit warns (OGC-1752) (#5463)
+feat(reports): one environmental test results report for every site, as a Table or a List (OGC-1757) (#5466)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48332545784 · TZ Pacific/Port_Moresby · 2026-12-09T17:39:17.981Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48455300635 · TZ UTC · 2026-12-10T04:38:23.276Z
 
-**63 NEW FAILURE(S)**: 122 failing = 59 known + 63 new; 18 known reds now pass.
+**55 NEW FAILURE(S)**: 113 failing = 58 known + 55 new; 18 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 294 | 4 | 1 | 2 | 40 | 0 |
-| census | 124 | 0 | 0 | 0 | 2 | 0 |
+| all-tc | 287 | 3 | 1 | 2 | 40 | 0 |
+| census | 124 | 0 | 0 | 0 | 3 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 6 | 0 | 0 | 2 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
@@ -19,7 +19,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48332545784 · TZ Pacif
 | guards | 18 | 1 | 1 | 0 | 6 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1272 | 101 | 56 | 4 | 140 | 8 |
+| modules | 1280 | 93 | 48 | 4 | 133 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -42,30 +42,22 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48332545784 · TZ Pacif
 
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 490 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 360 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
+- 459 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
 - 360 s `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control`
-- 260 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 242 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 360 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
+- 238 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 223 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
 - 180 s `guards|guards|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
-- 145 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 66 s `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|follow-up: Add Order photo opens read-only on a read-only patient panel`
+- 136 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 67 s `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|follow-up: Add Order photo opens read-only on a read-only patient panel`
 
-## New failures (63)
+## New failures (55)
 
 - `modules|modules|tests/accessibility.spec.ts|Accessibility WCAG Smoke (TC-A11Y) > TC-A11Y-05: Error messages use aria-describedby`
 - `modules|modules|tests/app-shell.spec.ts|Page titles (OGC-1448) > TC-SHELL-10: each screen #4681 walked has exactly one h1, its title`
 - `modules|modules|tests/cytology-workflow.spec.ts|Cytology workflow (TC-CYTW) > TC-CYTW-01: a Cytology order creates a case on the Cytology dashboard`
 - `modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through Add Order and linked to the cycle`
 - `modules|modules|tests/eqa-participant-happy-path.spec.ts|EQA participant happy path (TC-EQAHP) > TC-EQAHP-02: Receive panel opens Add Order for this cycle and the EQA sample is ordered`
-- `modules|modules|tests/inventory-board.spec.ts|Run-out projection (OGC-438 #4356) > TC-INVB-10: steady use well ahead of the lead time projects run-out and order-by dates and reads Adequate`
-- `modules|modules|tests/inventory-board.spec.ts|Run-out projection (OGC-438 #4356) > TC-INVB-11: stock that reaches its threshold within the lead time reads Reorder soon, with the order-by date still ahead`
-- `modules|modules|tests/inventory-board.spec.ts|Run-out projection (OGC-438 #4356) > TC-INVB-12: an order-by date already passed reads Reorder now although stock is above the threshold`
-- `modules|modules|tests/inventory-board.spec.ts|Defining items, tags, count mode and Reports (#4361 to #4365) > TC-INVB-35: Count mode: a counted quantity that differs corrects the lot as a physical count and stamps the last count (#4364)`
-- `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-52: Mark as ordered with a note and expected date stamps the item, keeps its row and status, tags it On order and takes it out of the banner`
-- `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-54: marking a selection is one request for every selected item, and every one is stamped`
-- `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-60: a receipt closes the On order mark, so an item restocked and short again is critical again`
-- `modules|modules|tests/management-overview.spec.ts|Management Overview: API > TC-MGMT-03 the subtitle count and the Total samples tile agree, and match the database (guard)`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-01: Reject Sample checkbox appears on Add Sample step`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-02: Checking Reject Sample reveals rejection reason UI`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-03: Order with rejected sample submits and shows NC icon in Results view`
@@ -141,7 +133,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48332545784 · TZ Pacif
 ## Known reds by ticket
 
 - OGC-1782: 14
-- harness: 14
+- harness: 13
 - OGC-730: 12
 - ci-env: 11
 - lead: 3
