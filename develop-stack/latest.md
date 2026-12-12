@@ -2,14 +2,14 @@
 
 test: two tests that depended on the machine they ran on (#5373)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC · 2026-12-12T04:44:25.428Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49005213184 · TZ UTC · 2026-12-12T20:02:12.741Z
 
-**71 NEW FAILURE(S)**: 130 failing = 59 known + 71 new; 17 known reds now pass.
+**70 NEW FAILURE(S)**: 127 failing = 57 known + 70 new; 19 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | all-tc | 358 | 4 | 1 | 2 | 38 | 0 |
-| census | 124 | 0 | 0 | 0 | 2 | 0 |
+| census | 124 | 0 | 0 | 0 | 3 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 6 | 0 | 0 | 2 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
@@ -19,7 +19,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC �
 | guards | 17 | 2 | 2 | 0 | 6 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1269 | 104 | 59 | 4 | 147 | 8 |
+| modules | 1269 | 102 | 59 | 6 | 132 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -30,7 +30,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC �
 | probe-combo | 3 | 0 | 0 | 0 | 0 | 0 |
 | qa | 0 | 1 | 0 | 0 | 0 | 0 |
 | rbac | 57 | 0 | 0 | 0 | 4 | 0 |
-| regression-chains | 95 | 10 | 2 | 3 | 4 | 0 |
+| regression-chains | 96 | 9 | 1 | 3 | 4 | 0 |
 | regression-seed | 15 | 1 | 1 | 0 | 1 | 0 |
 | reval2 | 4 | 0 | 0 | 0 | 0 | 0 |
 | revalidate | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -42,16 +42,16 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC �
 
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 485 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 465 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
 - 360 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
 - 360 s `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control`
-- 245 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 228 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 225 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 215 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
 - 180 s `guards|guards|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
-- 139 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 130 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
 - 120 s `eqa|probe|tests/eqaflip.spec.ts|set eqaEnabled to true`
 
-## New failures (71)
+## New failures (70)
 
 - `modules|modules|tests/accessibility.spec.ts|Accessibility WCAG Smoke (TC-A11Y) > TC-A11Y-05: Error messages use aria-describedby`
 - `modules|modules|tests/app-shell.spec.ts|Page titles (OGC-1448) > TC-SHELL-10: each screen #4681 walked has exactly one h1, its title`
@@ -60,11 +60,11 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC �
 - `modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through Add Order and linked to the cycle`
 - `modules|modules|tests/eqa-participant-happy-path.spec.ts|EQA participant happy path (TC-EQAHP) > TC-EQAHP-02: Receive panel opens Add Order for this cycle and the EQA sample is ordered`
 - `modules|modules|tests/eqa-prereq.spec.ts|set eqaEnabled to true`
+- `modules|modules|tests/eqa-provider-deep.spec.ts|EQA provider lane, deep (TC-EQAP) > TC-EQAP-12: what a participant receives does not name the other laboratories`
 - `modules|modules|tests/generic-sample.spec.ts|Generic Sample — Create Order (US-GEN-1) > TC-GEN-04: Label quantities section shows running total`
 - `modules|modules|tests/generic-sample.spec.ts|Generic Sample — Enter Results (US-GEN-4) > TC-GEN-10: Enter Results page has accession search and no server errors`
 - `modules|modules|tests/generic-sample.spec.ts|Generic Sample — Sample Management (US-GEN-5) > TC-GEN-12: Sample Management loads with accession search`
 - `modules|modules|tests/generic-sample.spec.ts|Generic Sample — Sample Management (US-GEN-5) > TC-GEN-13: Accession search does not crash on partial input`
-- `modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-29: malformed files are refused with a reason, never a 500 (FR-F7)`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-01: Reject Sample checkbox appears on Add Sample step`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-02: Checking Reject Sample reveals rejection reason UI`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-03: Order with rejected sample submits and shows NC icon in Results view`
@@ -112,7 +112,6 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC �
 - `modules|modules|tests/system-misc.spec.ts|Suite AO — Aliquot > TC-ALQ-02: Aliquot entry form visible with fields`
 - `modules|modules|tests/system-misc.spec.ts|Phase 4 — M-DEEP: Analyzer Interactions > TC-M-DEEP-02: Add Analyzer opens the setup flow`
 - `modules|modules|tests/validation-modify-critical-alert.spec.ts|TC-VMCA-00: seed a test with critical bounds and two orders`
-- `regression-chains|chain-e|tests/chains/chain-e-sample-validation-lifecycle.spec.ts|Chain E — Sample Validation Lifecycle > Step 6 — Patient report contains corrected value, not initial value (CROSS-LINK, ROUND-TRIP)`
 - `regression-chains|chain-f|tests/chains/chain-f-eqa-distribution.spec.ts|Chain F — EQA Distribution > Step 1 — eqaEnabled config check (FUNCTION)`
 - `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
 - `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
@@ -125,10 +124,12 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC �
 - `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|follow-up: Add Order photo opens read-only on a read-only patient panel`
 - `regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: eqaEnabled (chain F, EQA menus)`
 
-## Known reds now passing (remove from ci-known-reds.json, check the ticket) (17)
+## Known reds now passing (remove from ci-known-reds.json, check the ticket) (19)
 
 - `modules|modules|tests/admin-config.spec.ts|Admin Configuration (TC-ADMIN) > TC-ADMIN-02: Reference labs list accessible`
+- `modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)`
 - `modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-18: edits keep the FHIR UUID; Shipment Settings still points at its organization; FHIR and legacy reads still answer (FR-A5)`
+- `modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)`
 - `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-TIME one clock > TC-OEV4-TIME-04 order entry and its dashboard use one date format (R-TIME-4)`
 - `modules|modules|tests/sample-shipment.spec.ts|Shipment API Extended (TC-SHIP-EXT) > TC-SHIP-EXT-02: Facilities API returns destination labs list`
 - `regression-chains|chain-d|tests/chains/chain-d-calculated-value.spec.ts|Chain D — Calculated Value > Step 4 — Verify all operand results persisted (ROUND-TRIP)`
@@ -147,11 +148,11 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/48917075917 · TZ UTC �
 
 ## Known reds by ticket
 
-- harness: 15
 - OGC-1782: 14
+- harness: 14
 - OGC-730: 12
 - ci-env: 11
-- lead: 3
+- lead: 2
 - R49: 1
 - OGC-1446: 1
 - question: 1
