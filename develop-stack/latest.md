@@ -1,10 +1,10 @@
-# develop-stack: develop `4667e79c`
+# develop-stack: develop `a10bff1d`
 
-Verify the Analyzer Bridge before sending its pairing code (#5198)
+test(e2e): move the user management and Non-Conformity menu specs to Playwright (#4970)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49188995774 · TZ UTC · 2026-12-14T05:41:46.269Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49360013655 · TZ UTC · 2026-12-14T21:12:32.524Z
 
-**71 NEW FAILURE(S)**: 129 failing = 58 known + 71 new; 18 known reds now pass.
+**71 NEW FAILURE(S)**: 128 failing = 57 known + 71 new; 19 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -19,7 +19,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49188995774 · TZ UTC �
 | guards | 17 | 2 | 2 | 0 | 6 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1270 | 103 | 59 | 5 | 153 | 8 |
+| modules | 1271 | 102 | 59 | 6 | 130 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -42,13 +42,13 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49188995774 · TZ UTC �
 
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 497 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 360 s `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control`
+- 442 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
 - 360 s `e2e|e2e|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
-- 256 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 236 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 360 s `e2e|e2e|test-catalog-titer-runtime.spec.ts|Test Catalog editor — Titer result type at runtime > TCC-T: Titer test → order → renders an interactive result-entry control`
+- 220 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 208 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
 - 180 s `guards|guards|test-catalog-critical-indicator.spec.ts|OGC-1121 — critical vs abnormal result indicator (patient safety) [GUARD] > TCG-02: a CRITICAL value is flagged Critical at result entry, distinct from an ABNORMAL value (OGC-1121)`
-- 144 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 127 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
 - 120 s `eqa|probe|tests/eqaflip.spec.ts|set eqaEnabled to true`
 
 ## New failures (71)
@@ -64,7 +64,6 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49188995774 · TZ UTC �
 - `modules|modules|tests/generic-sample.spec.ts|Generic Sample — Enter Results (US-GEN-4) > TC-GEN-10: Enter Results page has accession search and no server errors`
 - `modules|modules|tests/generic-sample.spec.ts|Generic Sample — Sample Management (US-GEN-5) > TC-GEN-12: Sample Management loads with accession search`
 - `modules|modules|tests/generic-sample.spec.ts|Generic Sample — Sample Management (US-GEN-5) > TC-GEN-13: Accession search does not crash on partial input`
-- `modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-29: malformed files are refused with a reason, never a 500 (FR-F7)`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-01: Reject Sample checkbox appears on Add Sample step`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-02: Checking Reject Sample reveals rejection reason UI`
 - `modules|modules|tests/non-conforming.spec.ts|Non-conforming samples (TC-NC) > TC-NC-03: Order with rejected sample submits and shows NC icon in Results view`
@@ -109,6 +108,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49188995774 · TZ UTC �
 - `modules|modules|tests/patient-management.spec.ts|Phase 4 — H-DEEP: Patient Interaction Tests > TC-H-DEEP-01: Search by national ID finds known patient`
 - `modules|modules|tests/performance.spec.ts|Performance Smoke (TC-PERF) > TC-PERF-02: Add Order wizard step transition time`
 - `modules|modules|tests/reflex-testing.spec.ts|Reflex Testing — Order Integration (Phase 28) > TC-REFLEX-05: Order creation wizard accessible for reflex test orders`
+- `modules|modules|tests/system-misc.spec.ts|FHIR Integration (TC-EO) > TC-EO-01: FHIR metadata endpoint responds`
 - `modules|modules|tests/system-misc.spec.ts|Suite AO — Aliquot > TC-ALQ-02: Aliquot entry form visible with fields`
 - `modules|modules|tests/system-misc.spec.ts|Phase 4 — M-DEEP: Analyzer Interactions > TC-M-DEEP-02: Add Analyzer opens the setup flow`
 - `modules|modules|tests/validation-modify-critical-alert.spec.ts|TC-VMCA-00: seed a test with critical bounds and two orders`
@@ -125,9 +125,10 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49188995774 · TZ UTC �
 - `pr3987|pr3987-patient|patient-photo-pr3987.spec.ts|follow-up: Add Order photo opens read-only on a read-only patient panel`
 - `regression-seed|ci-fixtures|ci-fixtures.setup.ts|ci-fixture: eqaEnabled (chain F, EQA menus)`
 
-## Known reds now passing (remove from ci-known-reds.json, check the ticket) (18)
+## Known reds now passing (remove from ci-known-reds.json, check the ticket) (19)
 
 - `modules|modules|tests/admin-config.spec.ts|Admin Configuration (TC-ADMIN) > TC-ADMIN-02: Reference labs list accessible`
+- `modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)`
 - `modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-18: edits keep the FHIR UUID; Shipment Settings still points at its organization; FHIR and legacy reads still answer (FR-A5)`
 - `modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)`
 - `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-TIME one clock > TC-OEV4-TIME-04 order entry and its dashboard use one date format (R-TIME-4)`
@@ -152,7 +153,7 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/49188995774 · TZ UTC �
 - harness: 14
 - OGC-730: 12
 - ci-env: 11
-- lead: 3
+- lead: 2
 - R49: 1
 - OGC-1446: 1
 - question: 1
