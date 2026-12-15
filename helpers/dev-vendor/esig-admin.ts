@@ -1,12 +1,13 @@
-// Vendored from DIGI-UW/OpenELIS-Global-2 frontend/playwright/fixtures/esig-admin.ts at 4fc36f9 (OGC-1362 settings).
+// Vendored from DIGI-UW/OpenELIS-Global-2 frontend/playwright/fixtures/esig-admin.ts at 7a6d5b11 (15 Dec 2026).
 /**
  * Page Object for Admin > Site Information configuration toggle.
  *
  * Used by e-sig E2E tests to enable/disable the electronic signature
- * feature via the admin UI: the same way an admin would.
+ * feature via the admin UI : the same way an admin would.
  */
 import { Locator, Page, expect } from "@playwright/test";
 import { UI_TIMEOUT, NAV_TIMEOUT } from "./timeouts";
+import { settingLabel } from "./app-messages";
 
 /**
  * The admin settings menus that share the same table + Modify + Save screen.
@@ -16,13 +17,15 @@ import { UI_TIMEOUT, NAV_TIMEOUT } from "./timeouts";
 export type SettingsMenu =
   | "SiteInformationMenu"
   | "ResultConfigurationMenu"
-  | "SampleEntryConfigurationMenu";
+  | "SampleEntryConfigurationMenu"
+  | "PrintedReportsConfigurationMenu";
 
 const SETTINGS_MENU_HEADING: Record<SettingsMenu, RegExp> = {
   SiteInformationMenu: /site information/i,
   ResultConfigurationMenu:
     /result entry configuration|result & validation configuration/i,
   SampleEntryConfigurationMenu: /order entry configuration/i,
+  PrintedReportsConfigurationMenu: /printed reports? configuration/i,
 };
 
 export class SiteInformationPage {
@@ -41,6 +44,19 @@ export class SiteInformationPage {
         name: SETTINGS_MENU_HEADING[this.menu],
       }),
     ).toBeVisible({ timeout: NAV_TIMEOUT });
+  }
+
+  /**
+   * A setting's row on a table menu, found by the name cell alone: the
+   * descriptions of other settings can mention the same words.
+   */
+  settingRow(settingName: string) {
+    return this.page.locator("tr").filter({
+      has: this.page.getByRole("cell", {
+        name: settingLabel(settingName),
+        exact: true,
+      }),
+    });
   }
 
   /**
@@ -69,7 +85,9 @@ export class SiteInformationPage {
       return null;
     }
     const block = grouped
-      .locator('[data-testid^="setting-"]', { hasText: settingName })
+      .locator('[data-testid^="setting-"]', {
+        hasText: settingLabel(settingName),
+      })
       .first();
     await expect(block).toBeVisible({ timeout: UI_TIMEOUT });
     return block;
@@ -98,9 +116,9 @@ export class SiteInformationPage {
       return;
     }
     // Find the row containing the setting name and click its radio label
-    const row = this.page.locator("tr", { hasText: settingName });
+    const row = this.settingRow(settingName);
     await expect(row).toBeVisible({ timeout: UI_TIMEOUT });
-    // Carbon TableSelectRow renders radio inside a label: click the label
+    // Carbon TableSelectRow renders radio inside a label : click the label
     await row.locator("label").first().click();
 
     // Click Modify
@@ -119,13 +137,13 @@ export class SiteInformationPage {
       .filter({ hasText: targetLabel })
       .click();
 
-    // Save: the admin page reloads after a successful save
+    // Save : the admin page reloads after a successful save
     // (GenericConfigEdit calls window.location.reload() on 200),
     // so wait for the reload to complete and the list view to reappear.
     await this.page.getByRole("button", { name: "Save", exact: true }).click();
     await this.page.waitForLoadState("domcontentloaded");
 
-    // The list view shows the "Modify" button: its presence confirms
+    // The list view shows the "Modify" button : its presence confirms
     // we've left the edit form and the save + reload succeeded.
     await expect(
       this.page
@@ -145,7 +163,7 @@ export class SiteInformationPage {
       await this.saveGroupOf(block);
       return;
     }
-    const row = this.page.locator("tr", { hasText: settingName });
+    const row = this.settingRow(settingName);
     await expect(row).toBeVisible({ timeout: UI_TIMEOUT });
     await row.locator("label").first().click();
     await this.page
@@ -163,6 +181,28 @@ export class SiteInformationPage {
     ).toBeVisible({ timeout: NAV_TIMEOUT });
   }
 
+  /**
+   * Set a setting whose value is picked from a list (a dictionary-valued
+   * site_information row): select its row, Modify, pick the value, Save.
+   */
+  async setDictionarySetting(settingName: string, value: string) {
+    const row = this.settingRow(settingName);
+    await expect(row).toBeVisible({ timeout: UI_TIMEOUT });
+    await row.locator("label").first().click();
+    await this.page
+      .getByRole("button", { name: "Modify", exact: true })
+      .click();
+    const values = this.page.locator("#dictionaryDropdown");
+    await expect(values).toBeVisible({ timeout: UI_TIMEOUT });
+    await values.click();
+    await this.page.getByRole("option", { name: value, exact: true }).click();
+    await this.page.getByRole("button", { name: "Save", exact: true }).click();
+    await this.page.waitForLoadState("domcontentloaded");
+    await expect(
+      this.page.getByRole("button", { name: "Modify", exact: true }),
+    ).toBeVisible({ timeout: NAV_TIMEOUT });
+  }
+
   /** Read the current value of a setting from the table. */
   async getSettingValue(settingName: string): Promise<string> {
     const block = await this.groupedSetting(settingName);
@@ -172,7 +212,7 @@ export class SiteInformationPage {
         ? (await toggle.getAttribute("aria-checked")) || ""
         : await block.getByRole("textbox").inputValue();
     }
-    const row = this.page.locator("tr", { hasText: settingName });
+    const row = this.settingRow(settingName);
     await expect(row).toBeVisible({ timeout: UI_TIMEOUT });
     // Value is in the third cell (after select radio and name)
     const cells = row.locator("td");
@@ -183,12 +223,14 @@ export class SiteInformationPage {
 
 /**
  * Which admin menu each boolean setting is edited on: the e-signature flag
- * lives in site identity, the patient sex and age rules in sample entry.
+ * lives in site identity, the patient sex and age rules and whether
+ * electronic orders are accepted in sample entry.
  */
 const SETTING_MENU: Record<string, SettingsMenu> = {
   electronicSignatureEnabled: "SiteInformationMenu",
   "Patient sex required": "SampleEntryConfigurationMenu",
   "Patient age required": "SampleEntryConfigurationMenu",
+  "external orders": "SampleEntryConfigurationMenu",
 };
 
 /** Read a boolean site_information setting off its admin menu. */

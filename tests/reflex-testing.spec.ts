@@ -196,6 +196,7 @@ test.describe('Reflex Testing — Order Integration (Phase 28)', () => {
   });
 
   test('TC-REFLEX-05: Order creation wizard accessible for reflex test orders', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Enter Order loads for any order; reflex firing is covered by the reflex chain cases.');
     await page.goto(`${BASE}${ORDER_URL}`);
     await page.waitForLoadState('networkidle');
     await waitForRouteContent(page);

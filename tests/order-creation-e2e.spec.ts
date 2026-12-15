@@ -66,6 +66,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   // ═══════════════════════════════════════════
 
   test('TC-ORD-01: Navigate from Step 1 (Patient Info) to Step 2 (Program Selection)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
     await page.waitForSelector('text=Patient Info');
@@ -100,6 +101,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-02: Navigate from Step 2 (Program Selection) to Step 3 (Add Sample)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
     await setReactInput(page, '#nationalId', `${QA_ID_PREFIX}-E2E-002`);
@@ -117,6 +119,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-03: Navigate from Step 3 (Add Sample) to Step 4 (Add Order)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
 
@@ -148,6 +151,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-04: Verify progress indicator shows all 4 steps on load', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
     await page.waitForSelector('text=Patient Info');
@@ -165,6 +169,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   // ═══════════════════════════════════════════
 
   test('TC-ORD-05: Fill patient info fields (National ID, Last Name, Gender, Age, DOB)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
     await page.waitForSelector('text=Patient Info');
@@ -182,6 +187,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-06: First Name input documents React controlled input behavior', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
     await page.waitForSelector('text=Patient Info');
@@ -205,6 +211,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-07: New Patient tab is visible and shows patient form fields', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
     await page.waitForSelector('text=Patient Info');
@@ -226,6 +233,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   // ═══════════════════════════════════════════
 
   test('TC-ORD-08: Select Serum sample type and verify selection', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
 
@@ -295,6 +303,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-10: Test checkboxes persist after page scroll', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
 
@@ -337,6 +346,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   // ═══════════════════════════════════════════
 
   test('TC-ORD-11: Generate lab number produces a non-empty accession number', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
 
@@ -376,6 +386,7 @@ test.describe('Phase 32 — Order Creation E2E via UI', () => {
   });
 
   test('TC-ORD-12: Fill order details (dates, requester, site)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(ORDER_URL);
 
@@ -557,6 +568,7 @@ test.describe('Suite ORD-E2E-EXT — Order Creation E2E Extended', () => {
   });
 
   test('TC-ORD-EXT-01: Order wizard Step 1 validation — empty patient ID blocks progress', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This walked the four-step Add Order wizard. The order flow is covered by tests/order-entry-v4-acceptance.spec.ts and order-entry-v4-handoff.spec.ts (TC-OEV4-UX-02 checklist, DATA-01 to 05, SAVE-01 to 04).');
     /**
      * The wizard must not allow progression past Step 1 without entering
      * a patient identifier. Soft validation check.

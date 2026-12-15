@@ -550,10 +550,11 @@ test.describe('Site Information: a translated setting saves (OGC-1609)', () => {
     const english = `${before.english.replace(/ QA \d+$/, '')} QA ${Date.now() % 100000}`;
     try {
       await page.goto('/MasterListsPage/SiteInformationMenu', { waitUntil: 'domcontentloaded' });
-      const row = page.locator('tr', { hasText: 'bannerHeading' });
+      const row = page.locator('tr', { hasText: /bannerHeading|Banner heading/ });
       await expect(row, 'bannerHeading row').toBeVisible({ timeout: 30_000 });
       await row.locator('label').first().click();
-      await page.getByRole('button', { name: 'Modify', exact: true }).click();
+      // Dec 2026: Site Information also has a Modify for the facility location, above the table.
+      await page.getByRole('button', { name: 'Modify', exact: true }).last().click();
       const input = page.getByRole('textbox', { name: 'English' });
       await expect(input, 'English field holds the stored banner').toHaveValue(before.english, { timeout: 15_000 });
       await input.fill(english);

@@ -26,6 +26,12 @@ let orderStepText = '';      // the Order step's text, for the label checks
 async function next(page: Page) { await page.getByRole('button', { name: /^Next$/ }).click(); }
 
 test.describe('Add Order defaults (UTC+10)', () => {
+  // RETIRED 15 Dec 2026: the beforeAll drove legacy Add Order (/SamplePatientEntry), removed by #5457
+  // (OGC-1239, develop bd6c7194). On the order flow the defaults come from one clock in
+  // TC-OEV4-TIME-01 and TIME-02 (tests/order-entry-v4-handoff.spec.ts). Not ported yet: the empty
+  // Date of next visit (R57) and the payment status labels (R53d); queued in the 15 Dec session doc.
+  test.fixme(true, 'RETIRED 15 Dec 2026: drove legacy Add Order, removed by #5457 (OGC-1239); see the comment above');
+
   test.beforeAll(async ({ browser }) => {
     const page = await browser.newPage({ timezoneId: 'Pacific/Port_Moresby' } as never);
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });

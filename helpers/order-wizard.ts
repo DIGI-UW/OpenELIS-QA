@@ -1,14 +1,24 @@
 /**
  * helpers/order-wizard.ts
  *
- * Place a clinical order through the Add Order wizard the way a user does:
- * patient -> program (+ questionnaire answers) -> sample + test -> order details -> Submit.
- * Extracted 2026-09-27 from cytology-workflow.spec.ts so the case-workflow specs
- * (Cytology, Pathology) share one path. Every wait below exists because a run failed
- * without it; see the comments.
+ * Place a clinical order the way a user does, with a program and its questionnaire:
+ * Enter Order (patient, program + answers, sample + test, site, requester) -> Prepare Samples
+ * -> Sample check (released for testing). Shared by the case-workflow specs (Cytology,
+ * Pathology, IHC) and the STAT overdue tripwire.
+ *
+ * HISTORY. Extracted 2026-09-27 from cytology-workflow.spec.ts; it drove the legacy Add Order
+ * wizard (/SamplePatientEntry: Patient, Program, Add Sample, Add Order, Submit). Add Order was
+ * retired by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026) and the address now opens Enter
+ * Order, so every caller stopped at #patientId (CI run 358 onwards). It now drives the order
+ * flow (/order/clinical/enter), as the dev team's own program spec does
+ * (order-entry-program-remembered-requester.spec.ts). Case workflows still come from the
+ * PROGRAM, not the test's lab unit (release-qa-3.2.3 R56).
  */
 import { expect, Page } from '@playwright/test';
 import { apiGet } from './silentSave';
+import { chooseCarbonOption } from './dev-vendor/carbon-select';
+import { acceptanceMode, prepareAndRelease } from './dev-vendor/prepare-and-release';
+import { openEnter, pickSampleAndTest, saveStep } from './order-entry-v4';
 
 const BASE = process.env.BASE_URL || process.env.BASE || 'https://testing.openelis-global.org';
 
@@ -16,94 +26,75 @@ export interface WizardOrder {
   subjectNumber: string;
   patientId: string;
   siteName: string;
-  /** Program label on the Program step, e.g. 'Cytology', 'Histopathology'. */
+  /** Program on Enter Order, e.g. 'Cytology', 'Histopathology'. */
   program: string;
   /** Text that proves the program's questionnaire rendered, e.g. /Nature of Specimen/. */
   questionnaireMarker?: RegExp;
   /** Option labels to pick in the questionnaire's dropdowns (one per dropdown). */
   answers?: string[];
   sampleType: string;
-  /** Test label prefix on the Sample step. */
+  /** Test label prefix on the sample card. */
   testName: string;
   requesterLastName?: string;
-  /** Priority option label on the Order step, e.g. 'STAT'. Default: leave as is (ROUTINE). */
+  /** Priority option label, e.g. 'STAT'. Default: leave as is (ROUTINE). */
   priority?: string;
-  /** Set request and received dates this many days in the past (received at 06:00). */
+  /** Set the order date and the collection date this many days in the past (collected 06:00). */
   receivedDaysAgo?: number;
 }
 
-export async function orderThroughWizard(page: Page, o: WizardOrder): Promise<string> {
-  await page.goto(`${BASE}/SamplePatientEntry`, { waitUntil: 'domcontentloaded' });
-  // 1. Patient
-  await page.locator('#patientId').fill(o.subjectNumber);
-  await page.locator('main').getByRole('button', { name: /^Search$/ }).first().click();
-  await expect(page.locator(`input[type="radio"][id="${o.patientId}"]`)).toBeAttached({ timeout: 15_000 });
-  await page.locator(`label[for="${o.patientId}"]`).click();
-  await page.getByRole('button', { name: /^Next$/ }).click();
+const ddmmyyyy = (d: Date) => `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`;
 
-  // 2. Program + questionnaire. Case workflows (Cytology, Pathology) are opened from the
-  // PROGRAM, not the test's lab unit (release-qa-3.2.3 R56). Selecting before the step
-  // settles let it reset to blank in two runs, so settle, then select until it sticks.
-  const program = page.locator('#additionalQuestionsSelect');
-  const opt = program.locator('option', { hasText: new RegExp(`^${o.program}$`) });
-  await expect(opt).toBeAttached({ timeout: 15_000 });
-  const value = (await opt.getAttribute('value')) ?? '';
-  await page.waitForLoadState('networkidle');
-  await expect(async () => {
-    await program.selectOption({ label: o.program });
-    if (o.questionnaireMarker) await expect(page.getByText(o.questionnaireMarker).first()).toBeVisible({ timeout: 10_000 });
-    await page.waitForTimeout(1000);
-    await expect(program).toHaveValue(value, { timeout: 1000 });
-  }, `the ${o.program} program is selected`).toPass({ timeout: 45_000 });
+export async function orderThroughWizard(page: Page, o: WizardOrder): Promise<string> {
+  if (!page.url().startsWith(new URL(BASE).origin)) await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  const mode = await acceptanceMode(page);
+  expect(mode, 'a mandatory acceptance checklist needs answers this helper does not give').not.toBe('MANDATORY');
+  // 1. Enter Order: patient, program and its questionnaire, sample and test, site, requester.
+  const labNo = await openEnter(page);
+  // Find the patient by subject number ("Patient Id" searches the identifiers) and take the row
+  // whose key is the patient's PK.
+  await page.locator('#order-patient-search-patientId').fill(o.subjectNumber);
+  await page.locator('#order-patient-search-local_search').click();
+  const row = page.locator(`[data-cy="patient-result-row-${o.patientId}"]`);
+  await expect(row, `patient ${o.patientId} (subject ${o.subjectNumber}) is listed`).toBeAttached({ timeout: 30_000 });
+  await row.locator('label').first().click();
+  await expect(page.getByRole('link', { name: 'Select or create the patient' }), 'the patient is on the order').toHaveCount(0, { timeout: 15_000 });
+  const program = page.locator('#program');
+  await program.scrollIntoViewIfNeeded();
+  await chooseCarbonOption(program, o.program);
+  if (o.questionnaireMarker) await expect(page.getByText(o.questionnaireMarker).first(), `the ${o.program} questionnaire shows`).toBeVisible({ timeout: 30_000 });
   for (const answer of o.answers ?? []) {
     const sel = page.locator('main select').filter({ has: page.locator('option', { hasText: new RegExp(`^${answer}$`) }) }).first();
     await sel.selectOption({ label: answer });
   }
-  await page.getByRole('button', { name: /^Next$/ }).click();
-
-  // 3. Sample + test
-  await page.locator('#sampleId_0').selectOption({ label: o.sampleType });
-  await page.locator('main label').filter({ hasText: new RegExp(`^${o.testName}`) }).first().click();
-  await page.evaluate(() => {
-    const el = document.getElementById('collectionDate_0') as any;
-    el?._flatpickr?.set('maxDate', null); // R26: a full load can clamp maxDate to 9 January
-    el?._flatpickr?.setDate(new Date(), true);
-  });
-  await page.getByRole('button', { name: /^Next$/ }).click();
-
-  // 4. Order details. The site suggestions are built from data that arrives after the step
-  // mounts; typing earlier gave "No suggestions available". One input event (fill) per try.
-  await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(1500);
-  await page.locator('main').getByText(/^Generate$/).click();
-  await expect(page.locator('#labNo')).not.toHaveValue('', { timeout: 10_000 });
-  const labNo = await page.locator('#labNo').inputValue();
-  if (o.priority) await page.locator('#priorityId').selectOption({ label: o.priority });
-  if (o.receivedDaysAgo) {
-    await page.evaluate((days) => {
-      for (const id of ['order_requestDate', 'order_receivedDate']) {
-        const el = document.getElementById(id) as any;
-        el?._flatpickr?.set('maxDate', null);
-        el?._flatpickr?.setDate(new Date(Date.now() - days * 86400000), true);
-      }
-    }, o.receivedDaysAgo);
-    await page.locator('#order_receivedTime_hour').selectOption('06');
-    await page.locator('#order_receivedTime_minute').selectOption('00');
+  await pickSampleAndTest(page, 0, o.sampleType, o.testName);
+  if (o.priority) await page.locator('#priority').selectOption({ label: o.priority });
+  const past = o.receivedDaysAgo ? new Date(Date.now() - o.receivedDaysAgo * 86_400_000) : null;
+  if (past) {
+    await page.locator('#order_requestDate').fill(ddmmyyyy(past));
+    await page.keyboard.press('Escape');
   }
+  // The display list can name a clinic "<code> - <name>"; the site search matches the name.
+  const site = o.siteName.includes(' - ') ? o.siteName.slice(o.siteName.indexOf(' - ') + 3).trim() : o.siteName;
   await expect(async () => {
     await page.locator('#siteName').fill('');
-    await page.locator('#siteName').fill(o.siteName.split(' ')[0]);
-    await expect(page.getByText(o.siteName, { exact: true }).locator('visible=true').first()).toBeVisible({ timeout: 3000 });
-  }, 'the site search suggests the referring clinic').toPass({ timeout: 30_000 });
-  // The suggestions are plain list items, not role=option.
-  await page.getByText(o.siteName, { exact: true }).locator('visible=true').first().click();
-  await expect(page.locator('#siteName'), 'the referring site is chosen').toHaveValue(o.siteName);
-  await page.locator('#requesterFirstName').fill('Qadoc');
-  await page.locator('#requesterLastName').fill(o.requesterLastName ?? 'Wizard');
-  const post = page.waitForResponse(r => /\/rest\/SamplePatientEntry$/.test(new URL(r.url()).pathname) && r.request().method() === 'POST');
-  await page.getByRole('button', { name: /^Submit$/ }).click();
-  expect((await post).status(), 'order save answers 200').toBe(200);
-  await expect(page.getByText(/Successfully saved/i)).toBeVisible({ timeout: 15_000 });
+    await page.locator('#siteName').fill(site.slice(0, Math.min(5, site.length)));
+    await page.getByRole('row').filter({ hasText: site }).first().getByRole('button', { name: /^Select$/ }).click({ timeout: 5_000 });
+  }, `the site search offers ${site}`).toPass({ timeout: 45_000 });
+  await page.locator('#providerFirstName').fill('Qadoc');
+  await page.locator('#providerLastName').fill(o.requesterLastName ?? 'Wizard');
+  const entered = await saveStep(page, 'next');
+  expect(entered.status(), 'Enter Order saves').toBe(200);
+
+  // 2. Prepare Samples, then Sample check: the samples and their tests exist from here on.
+  await expect(page, 'Save and next opens Prepare Samples').toHaveURL(/\/order\/clinical\/collect/, { timeout: 60_000 });
+  await expect(page.getByTestId('sample-collection-card-0')).toBeVisible({ timeout: 60_000 });
+  const when = past ?? new Date();
+  await page.locator('#collectionDate-0').fill(ddmmyyyy(when));
+  await page.keyboard.press('Escape');
+  await page.locator('#collectionTime-0').fill('06:00');
+  await page.keyboard.press('Tab');
+  await prepareAndRelease(page, mode);
+
   const saved = await apiGet<{ sampleOrderItems?: { program?: string } }>(page, `/rest/SampleEdit?accessionNumber=${labNo}`);
   expect(saved.json?.sampleOrderItems?.program, `${labNo} was saved under the ${o.program} program`).toBe(o.program);
   return labNo;

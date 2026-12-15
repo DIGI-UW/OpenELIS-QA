@@ -713,38 +713,26 @@ test.describe('Suite AC — Merge Patient', () => {
     // settled.
     const pair = await seedMergedPair(page, 'ORD');
 
-    await page.goto(`${BASE}/SamplePatientEntry`, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#lastName')).toBeVisible({ timeout: 15_000 });
+    // Ported 15 Dec 2026 from the retired Add Order (/SamplePatientEntry, #5457 OGC-1239) to the
+    // patient search on Enter Order. Search by the pair's shared subject number ("Patient Id"),
+    // which finds exactly this pair, not by last name (every run's seeds share it).
+    await page.goto(`${BASE}/order/clinical/enter`, { waitUntil: 'domcontentloaded' });
+    const box = page.locator('#order-patient-search-patientId');
+    await expect(box).toBeVisible({ timeout: 60_000 });
+    await box.fill(pair.subjectNumber);
+    await page.locator('#order-patient-search-local_search').click();
 
-    await page.locator('#lastName').fill(pair.lastName);
-    const searched = await clickFormSearch(page, '#lastName');
-    expect(searched, 'order entry must have a patient Search button').toBe(true);
-
-    // The merged-away record must still be offered — that is the point. The results are paged
-    // and every run's seeds share this last name, so the record may be on a later page (13 Oct
-    // 2026: three pages). Step through the pages until it shows.
+    // The merged-away record must still be offered: that is the point.
     const mergedRow = page.locator(`[data-cy="patient-result-row-${pair.ids[1]}"]`);
-    // The pager reads "n / m"; step until the row shows or the last page is reached, waiting
-    // for the counter to move after each click (a bare isEnabled check raced the re-render).
-    const nextPage = page.locator('main').getByRole('button', { name: 'next', exact: true });
-    const counter = page.locator('main').getByText(/^\s*\d+ \/ \d+\s*$/).first();
-    await expect(page.locator('main table tbody tr').first()).toBeVisible({ timeout: 15_000 });
-    for (let i = 0; i < 20 && (await mergedRow.count()) === 0; i++) {
-      const m = ((await counter.textContent().catch(() => '')) ?? '').match(/(\d+) \/ (\d+)/);
-      if (!m || Number(m[1]) >= Number(m[2])) break;
-      await nextPage.click();
-      await expect(counter).toHaveText(new RegExp(`^\\s*${Number(m[1]) + 1} / ${m[2]}\\s*$`), { timeout: 15_000 });
-    }
     await expect(
       mergedRow,
       `order entry must still offer merged-away record ${pair.ids[1]} (url=${page.url()})`
-    ).toBeAttached({ timeout: 15_000 });
-
-    await checkCarbonRadio(page, mergedRow.locator('input[type="radio"]'));
+    ).toBeAttached({ timeout: 30_000 });
+    await mergedRow.locator('label').first().click();
 
     // Disclosure is the requirement. It must say the record was merged AND
     // point at where the active records now live, which is the surviving
-    // record's identifier — a bare "this was merged" would leave the user
+    // record's identifier: a bare "this was merged" would leave the user
     // nowhere to go.
     const shell = page.locator('body');
     await expect(
@@ -756,14 +744,11 @@ test.describe('Suite AC — Merge Patient', () => {
       `the disclosure must name where the active records are kept (${pair.nationalId})`
     ).toContainText(pair.nationalId);
 
-    // And it must not block. Advancing past Patient Info is the assertion.
-    const next = page.getByRole('button', { name: /^\s*Next\s*$/ });
-    await expect(next, 'order entry must not disable Next for a merged patient').toBeEnabled({ timeout: 10_000 });
-    await next.click();
+    // And it must not block: the patient is on the order.
     await expect(
-      shell,
-      'the wizard must advance past Patient Info with a merged patient selected'
-    ).toContainText(/Routine Testing/i, { timeout: 15_000 });
+      page.getByRole('link', { name: 'Select or create the patient' }),
+      'order entry must take a merged patient onto the order',
+    ).toHaveCount(0, { timeout: 15_000 });
 
     console.log(`TC-MP-06: order entry accepted merged record ${pair.ids[1]} and disclosed the merge to ${pair.nationalId}`);
   });
@@ -818,30 +803,19 @@ test.describe('Phase 4 — H-DEEP: Patient Interaction Tests', () => {
   });
 
   test('TC-H-DEEP-01: Search by national ID finds known patient', async ({ page }) => {
-    // Navigate directly — SPA menu clicks require BASE navigation first
-    await page.goto(`${BASE}/SamplePatientEntry`);
-    await page.waitForLoadState('networkidle');
-    await waitForRouteContent(page);
-
-    // Fill national ID using native setter (Carbon controlled input)
-    await page.evaluate(() => {
-      const input = document.querySelector('input[placeholder*="National" i], input[placeholder*="Patient" i], input[id*="national" i]') as HTMLInputElement;
-      if (!input) return;
-      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
-      setter.call(input, '0123456');
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-
-    // `/search/i` + .first() resolves to the Carbon HEADER search action, which
-    // fires no request — see clickFormSearch in helpers/test-helpers.ts.
-    await clickFormSearch(page, 'input[id*="national" i], input[placeholder*="National" i], #patientId');
-    await page.waitForTimeout(3000);
+    // Ported 15 Dec 2026 from the retired Add Order (/SamplePatientEntry, #5457 OGC-1239) to the
+    // patient search on Enter Order. Its "Patient Id" box searches the patient's identifiers.
+    await page.goto(`${BASE}/order/clinical/enter`, { waitUntil: 'domcontentloaded' });
+    const box = page.locator('#order-patient-search-patientId');
+    await expect(box).toBeVisible({ timeout: 60_000 });
+    await box.fill('0123456');
+    await page.locator('#order-patient-search-local_search').click();
 
     // Patient Abby Sebby (ID 0123456) must appear in results
-    const patientVisible = await page.getByText(/Sebby|0123456/i).first()
-      .waitFor({ timeout: 5000 }).then(() => true, () => false);
-    expect(patientVisible, 'Known patient (national ID 0123456) must be found in search results').toBe(true);
+    await expect(
+      page.getByTestId('order-patient-search').locator('[data-cy^="patient-result-row-"]').filter({ hasText: /Sebby|0123456/i }).first(),
+      'Known patient (national ID 0123456) must be found in search results',
+    ).toBeVisible({ timeout: 30_000 });
   });
 
   test('TC-H-DEEP-02: Patient History page has search fields', async ({ page }) => {

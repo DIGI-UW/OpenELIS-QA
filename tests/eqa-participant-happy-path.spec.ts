@@ -23,7 +23,7 @@ import { apiGet } from '../helpers/silentSave';
 import { ensureReferringClinic } from '../helpers/data-factory';
 import { pick, expectPreselected } from '../helpers/searchable';
 import { siteDate } from '../helpers/site-date';
-import { labNoPattern } from './helpers/eqa-deep';
+import { labNoPattern, receiveEqaOnEnterOrder } from './helpers/eqa-deep';
 
 const BASE = process.env.BASE_URL || process.env.BASE || 'https://testing.openelis-global.org';
 const STAMP = `${Date.now()}`.slice(-6);
@@ -105,56 +105,14 @@ test.describe('EQA participant happy path (TC-EQAHP)', () => {
     expect(c.status).toBe('PLANNED');
   });
 
-  test('TC-EQAHP-02: Receive panel opens Add Order for this cycle and the EQA sample is ordered', async ({ page }) => {
+  test('TC-EQAHP-02: Receive panel opens a new order for this cycle and the EQA sample is ordered', async ({ page }) => {
+    // Since #5457 (OGC-1239, 9 Dec 2026) Receive panel opens Enter Order, not legacy Add Order.
     await openMyCycles(page, 'active');
     await page.getByTestId(`cycle-row-${s.cycleId}`).click();
     await page.getByRole('button', { name: /Receive panel/i }).first().click();
-    await page.waitForURL(/SamplePatientEntry\?isEQA=true&cycleId=/, { timeout: 20_000 });
-    // Step 1: the EQA box is ticked and the patient is locked.
-    await expect(page.locator('#eqa-sample-checkbox'), 'the EQA box is ticked').toBeChecked({ timeout: 30_000 });
-    await expect(page.getByText(/Patient Info Locked/i).first()).toBeVisible();
-    await page.getByRole('button', { name: /^Next$/ }).click();
-    // Step 2: programme and cycle come pre-selected from the link.
-    await expect(page.locator('#eqa-cycle'), 'the cycle is pre-selected').toHaveValue(s.cycleId!, { timeout: 15_000 });
-    await expectPreselected(page.locator('#eqa-program'), s.enrolment!.id, s.enrolment!.programName); // the enrolment is pre-selected
-    await page.locator('#eqa-provider-sample-id').fill(PROVIDER_SAMPLE);
-    await page.locator('#eqa-received-temp').fill('4');
-    await page.getByRole('button', { name: /^Next$/ }).click();
-    // Step 3: the enrolled test on its sample type.
-    await page.locator('#sampleId_0').selectOption(s.test!.sampleTypeId);
-    await page.locator('main label').filter({ hasText: new RegExp(`^${s.test!.name}`, 'i') }).first().click();
-    await page.evaluate(() => {
-      const el = document.getElementById('collectionDate_0') as any;
-      el?._flatpickr?.set('maxDate', null);
-      el?._flatpickr?.setDate(new Date(), true);
-    });
-    await page.getByRole('button', { name: /^Next$/ }).click();
-    // Step 4: lab number, referring site, requester.
-    await page.waitForLoadState('networkidle');
-    await page.locator('main').getByText(/^Generate$/).click();
-    await expect(page.locator('#labNo')).not.toHaveValue('', { timeout: 10_000 });
-    s.labNo = await page.locator('#labNo').inputValue();
-    const errors: string[] = [];
-    const siteId = await ensureReferringClinic(page, errors);
-    const sites = await apiGet<Array<{ id: string; value: string }>>(page, '/rest/displayList/SAMPLE_PATIENT_REFERRING_CLINIC');
-    const siteName = (sites.json ?? []).find((x) => String(x.id) === String(siteId))?.value ?? '';
-    if (await page.locator('#siteName').isVisible().catch(() => false)) {
-      await expect(async () => {
-        await page.locator('#siteName').fill('');
-        await page.locator('#siteName').fill(siteName.split(' ')[0]);
-        await expect(page.getByText(siteName, { exact: true }).locator('visible=true').first()).toBeVisible({ timeout: 3000 });
-      }).toPass({ timeout: 30_000 });
-      await page.getByText(siteName, { exact: true }).locator('visible=true').first().click();
-    }
-    if (await page.locator('#requesterLastName').isVisible().catch(() => false)) {
-      await page.locator('#requesterFirstName').fill('Qadoc');
-      await page.locator('#requesterLastName').fill('Eqahp');
-    }
-    const post = page.waitForResponse((r) => /\/rest\/SamplePatientEntry$/.test(new URL(r.url()).pathname) && r.request().method() === 'POST');
-    await page.getByRole('button', { name: /^Submit$/ }).click();
-    const res = await post;
-    expect(res.status(), `EQA order save: ${(await res.text()).slice(0, 300)}`).toBe(200);
-    await expect(page.getByText(/Successfully saved/i)).toBeVisible({ timeout: 15_000 });
+    await page.waitForURL(new RegExp(`/order/clinical/enter\\?eqa=true&cycleId=${s.cycleId}$`), { timeout: 20_000 });
+    s.labNo = await receiveEqaOnEnterOrder(page, { cycleId: s.cycleId!, providerSampleId: PROVIDER_SAMPLE, testName: s.test!.name, sampleTypeId: s.test!.sampleTypeId });
+    expect(s.labNo, 'the EQA order got a lab number').toMatch(/\w{6,}/);
   });
 
   test('TC-EQAHP-03: the cycle lists the EQA sample and has moved on from Planned', async ({ page }) => {

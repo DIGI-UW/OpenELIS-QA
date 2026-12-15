@@ -1109,8 +1109,10 @@ test.describe('Suite AO — Aliquot', () => {
   test('TC-ALQ-02: Aliquot entry form visible with fields', async ({ page }) => {
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(`${BASE}/Aliquot`);
-    await expect(page.locator('#accessionNumber')).toBeVisible();
-    await expect(page.locator('label', { hasText: 'Enter Accession Number' })).toBeVisible();
+    // Dec 2026: the field reads "Enter Lab Number"; #accessionNumber is now the hidden value and
+    // #display_accessionNumber the visible box.
+    await expect(page.locator('#display_accessionNumber, input#accessionNumber:not([type=hidden])').first()).toBeVisible();
+    await expect(page.locator('label', { hasText: /Enter (Accession|Lab) Number/ })).toBeVisible();
     await expect(page.locator('#searchSample')).toBeVisible();
   });
   test('TC-ALQ-03: Aliquot creation workflow executes', async ({ page }) => {
@@ -1259,9 +1261,13 @@ test.describe('Phase 4 — M-DEEP: Analyzer Interactions', () => {
     await page.getByTestId('add-analyzer-button').click();
     await expect(page).toHaveURL(/setup=instrument/);
     await expect(page.getByRole('heading', { name: /^Set up a new analy[sz]er$/i })).toBeVisible();
-    for (const stepName of ['Instrument', 'Verify', 'Connect']) {
-      await expect(page.getByRole('heading', { name: stepName, exact: true })).toBeVisible();
+    // #4703 (develop f99e287a, 12 Dec 2026) made setup its own page with a progress indicator:
+    // the steps are buttons (Analyzer, Connect, Assays, Verify) and the current step is
+    // headed "Step 1 of 4".
+    for (const stepName of ['Analyzer', 'Connect', 'Assays', 'Verify']) {
+      await expect(page.getByRole('button', { name: new RegExp(`^${stepName}\\b`) }).first()).toBeVisible();
     }
+    await expect(page.getByRole('heading', { name: /Step 1 of 4/ })).toBeVisible();
     await expect(page.getByText(/^Analy[sz]er type$/).first()).toBeVisible();
     await expect(page.getByText(/^Analy[sz]er name$/).first()).toBeVisible();
   });

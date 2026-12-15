@@ -69,7 +69,9 @@ test.describe('Page titles (OGC-1448)', () => {
     ['/inventory', 'Items'], // #4368 split Inventory into Items, Receive and Reports
     ['/Storage', 'Storage Management'],
     ['/qa/qms/audit-trail?type=system', 'System Audit Trail'],
-    ['/SamplePatientEntry', 'Test Request'],
+    // Add Order (/SamplePatientEntry, "Test Request") was retired by #5457 (OGC-1239, 9 Dec 2026);
+    // that address now opens Enter Order.
+    ['/order/clinical/enter', 'Enter Order'],
     ['/order/clinical/enter', 'Enter Order'],
   ];
   test('TC-SHELL-10: each screen #4681 walked has exactly one h1, its title', async ({ page }) => {

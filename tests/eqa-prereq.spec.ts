@@ -30,7 +30,7 @@ test('set eqaEnabled to ' + (process.env.EQA_WANT || 'true'), async ({ page }) =
     return;
   }
 
-  const row = page.locator('tr').filter({ hasText: 'eqaEnabled' }).first();
+  const row = page.locator('tr').filter({ hasText: /eqaEnabled|EQA samples/ }).first();
   await row.locator('input[type=radio]').first().check({ force: true }).catch(() => undefined);
   await page.waitForTimeout(1800);
   await page.getByRole('button', { name: /Modify/i }).first().click().catch(() => undefined);

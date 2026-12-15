@@ -50,6 +50,7 @@ test.describe('Order Creation Wizard (Phase 30)', () => {
   });
 
   test('TC-ORDER-01: Order wizard Step 1 (Patient Info) loads', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This loaded the Add Order wizard steps. Enter Order is covered by tests/order-entry-v4-*.spec.ts.');
     await page.goto(`${BASE}${ORDER_URL}`);
     await page.waitForLoadState('networkidle');
 
@@ -167,6 +168,7 @@ test.describe('Order Creation Wizard (Phase 30)', () => {
   });
 
   test('TC-ORDER-05: Step 2 (Program Selection) loads on Next', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. This loaded the Add Order wizard steps. Enter Order is covered by tests/order-entry-v4-*.spec.ts.');
     await page.goto(`${BASE}${ORDER_URL}`);
     await page.waitForLoadState('networkidle');
 

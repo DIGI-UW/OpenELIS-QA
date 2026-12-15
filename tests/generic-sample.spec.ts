@@ -122,7 +122,7 @@ test.describe('Generic Sample — Create Order (US-GEN-1)', () => {
     ).toBeVisible({ timeout: TIMEOUT });
 
     await expect(
-      page.locator('label').filter({ hasText: /specimen labels/i }).first(),
+      page.locator('label').filter({ hasText: /specimen labels|sample labels/i }).first(), // "Sample labels sample 1" since Dec 2026
       'Specimen labels field must be present',
     ).toBeVisible({ timeout: TIMEOUT });
 
@@ -282,7 +282,7 @@ test.describe('Generic Sample — Enter Results (US-GEN-4)', () => {
     expect(bodyText, 'Page must not have a 500 error').not.toMatch(/500|Internal Server Error/);
 
     await expect(
-      page.locator('input[placeholder*="accession" i]').first(),
+      page.locator('input[placeholder*="accession" i], input[placeholder*="lab number" i]').first(),
       'Accession number search input must be present for result entry',
     ).toBeVisible({ timeout: TIMEOUT });
 
@@ -332,7 +332,7 @@ test.describe('Generic Sample — Sample Management (US-GEN-5)', () => {
     ).toBeVisible({ timeout: TIMEOUT });
 
     await expect(
-      page.locator('input[placeholder*="accession" i]').first(),
+      page.locator('input[placeholder*="accession" i], input[placeholder*="lab number" i]').first(),
       'Accession search field must be present in Sample Management',
     ).toBeVisible({ timeout: TIMEOUT });
   });
@@ -340,7 +340,7 @@ test.describe('Generic Sample — Sample Management (US-GEN-5)', () => {
   test('TC-GEN-13: Accession search does not crash on partial input', async ({ page }) => {
     // US-GEN-5: supervisor may type a partial accession number —
     // the system must handle partial input gracefully (no 500, no blank page)
-    const searchInput = page.locator('input[placeholder*="accession" i]').first();
+    const searchInput = page.locator('input[placeholder*="accession" i], input[placeholder*="lab number" i]').first();
     await searchInput.fill('26CPHL');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(1500);
