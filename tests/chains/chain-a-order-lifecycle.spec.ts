@@ -33,6 +33,7 @@
  *   npx playwright test --project=chain-a
  */
 
+import { readPdf } from '../../helpers/report-pdf';
 import { test, expect, Page } from '@playwright/test';
 import {
   BASE,
@@ -386,8 +387,13 @@ test.describe('Chain A — Order Lifecycle', () => {
         + `${withPdf.pdf.length} bytes`);
     }
 
-    const text = extractPdfText(withPdf.pdf);
-    const found = text.includes(order!.accession);
+    // The V1 patient report (#4747, OGC-932) prints the lab number grouped with dashes
+    // ("26-000-206" for 26000206), and the minimal extractor cannot read its fonts.
+    // Read it with pdfjs, as the report suite does, and compare without separators.
+    const doc = await readPdf(withPdf.pdf);
+    const text = doc.text + '\n' + extractPdfText(withPdf.pdf);
+    const bare = (s: string) => s.replace(/[\s-]/g, '');
+    const found = bare(text).includes(bare(order!.accession));
     if (!found) {
       markStep('A', 6, 'FAIL',
         `Accession ${order!.accession} not found in PDF text`,

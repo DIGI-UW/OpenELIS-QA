@@ -818,8 +818,14 @@ test.describe('Locations & Organizations (OGC-1363)', () => {
     await page.goto(LOCATIONS);
     const a = await listOrgs(page, { view: 'organizations', status: 'active', sort: 'name', page: '1', pageSize: '100' });
     const names = a.items.map((r: any) => r.name as string);
-    const sorted = [...names].sort((x, y) => x.localeCompare(y, 'en', { sensitivity: 'base' }));
-    const firstOut = names.findIndex((n, i) => n !== sorted[i]);
+    // Either collation is a correct name sort. testing's database sorts like en_US (punctuation
+    // weighs little: "QA-EQA-DEEP" before "QA Loc"); the fresh CI stack's database sorts by code
+    // point ("QA Loc" before "QA-EQA"). The defect this guards, two sorted runs back to back,
+    // fails both. Pick the collation that explains the first two differing names, then check all.
+    const locale = [...names].sort((x, y) => x.localeCompare(y, 'en', { sensitivity: 'base' }));
+    const codepoint = [...names].sort((x, y) => (x.toLowerCase() < y.toLowerCase() ? -1 : x.toLowerCase() > y.toLowerCase() ? 1 : 0));
+    const outOf = (sorted: string[]) => names.findIndex((n, i) => n !== sorted[i]);
+    const firstOut = Math.max(outOf(locale), -1) === -1 || outOf(codepoint) === -1 ? -1 : Math.min(outOf(locale), outOf(codepoint));
     note('TC-LORG-07g', { firstOut, around: names.slice(Math.max(0, firstOut - 2), firstOut + 3), locations: a.items.slice(0, 40).map((r: any) => `${r.name} @ ${r.location?.name ?? '-'}`) });
     expect(firstOut, `out of order at ${firstOut}: ${names.slice(Math.max(0, firstOut - 2), firstOut + 3).join(' | ')}`).toBe(-1);
   });

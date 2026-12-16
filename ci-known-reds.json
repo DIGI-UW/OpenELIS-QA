@@ -19,8 +19,8 @@
    "since": "2026-10-15"
   },
   "all-tc|test-catalog|tests/reference-lab-results-fhir-contract.spec.ts|Reference Lab Results — FHIR contract (OGC-802 / 805 / 809) > RLR-FHIR-04 [OGC-802/805]: a returned referral carries the peer result card, or says why none exists": {
-   "ticket": "harness",
-   "note": "harness call() truncates responses at 4000 characters",
+   "ticket": "ci-env",
+   "note": "Precondition, not a harness fault: no referral carries a returned result payload unless org.openelisglobal.remote.source.uri points at a FHIR store with returned results (the test says so and fails rather than skip). Neither the CI stack nor testing sets it today. The old note (call() truncates at 4000 characters) was wrong. Rechecked 16 Dec 2026 on testing 7a6d5b11.",
    "since": "2026-10-15"
   },
   "deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-PANEL-ASSIGN: assign test to a panel reads back via REST [ROUND-TRIP]": {
@@ -114,8 +114,8 @@
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-07g: the default sort (Name) lists records in name order across pages (FR-B1, FR-B2) [FIXED OGC-1363]": {
-   "ticket": "ci-env",
-   "note": "Passes on testing (8 Dec); red on the CI stack where seeded QA_ and QA- names interleave in the sort (\"QA Loc Renamed\" before \"QA-EQA-DEEP\"). Collation of \"_\"/\"-\" on a fresh database; recheck with a CI run. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
+   "ticket": "harness",
+   "note": "Fixed 16 Dec 2026: accepts either a locale or a code-point name sort (the CI database sorts by code point, testing by en_US); two sorted runs back to back still fail. Passes on testing. Take it out when develop-stack reports it passing.",
    "since": "2026-10-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-28t: exporting the referral labs and re-importing that file in Replace mode changes nothing (AC12)": {
@@ -124,8 +124,8 @@
    "since": "2026-10-15"
   },
   "modules|modules|tests/reference-lab-results-fhir-contract.spec.ts|Reference Lab Results — FHIR contract (OGC-802 / 805 / 809) > RLR-FHIR-04 [OGC-802/805]: a returned referral carries the peer result card, or says why none exists": {
-   "ticket": "harness",
-   "note": "harness call() truncates responses at 4000 characters",
+   "ticket": "ci-env",
+   "note": "Precondition, not a harness fault: no referral carries a returned result payload unless org.openelisglobal.remote.source.uri points at a FHIR store with returned results (the test says so and fails rather than skip). Neither the CI stack nor testing sets it today. The old note (call() truncates at 4000 characters) was wrong. Rechecked 16 Dec 2026 on testing 7a6d5b11.",
    "since": "2026-10-15"
   },
   "modules|modules|tests/reflex-testing-ui.spec.ts|Reflex Tests — UI round-trip (TC-REFLEX-UI) > TC-REFLEX-UI-01: rule built in the UI persists condition testId AND action reflexTestId": {
@@ -208,11 +208,6 @@
    "note": "Activity Report by Test 500 (item 1)",
    "since": "2026-10-15"
   },
-  "qa|setup|auth.setup.ts|authenticate": {
-   "ticket": "question",
-   "note": "qa.config.ts logs in to pngdemo.openelis-global.org, which no longer resolves (ERR_NAME_NOT_RESOLVED). Not a product bug. Casey to call: drop the qa config from develop-stack CI, or point it at a live server. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
   "regression-chains|chain-ab|tests/chains/chain-ab-env-holding-time.spec.ts|Chain AB — Env Holding-Time + Sertifikat Hasil Uji > Step 2 — Expired sample shows \"Holding Time Exceeded\" + boxed result (CROSS-LINK)": {
    "ticket": "ci-env",
    "note": "Step 2 needs HT_ACCESSION, a back-dated environmental order; the chain does not seed one and the CI stack has none. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -220,7 +215,7 @@
   },
   "regression-chains|chain-a|tests/chains/chain-a-order-lifecycle.spec.ts|Chain A — Order Lifecycle > Step 6 — Lab number present on PDF (REPORTABLE)": {
    "ticket": "harness",
-   "note": "spec drift: since the V1 patient report (#4747, 16 Oct) the chain's simple PDF text extractor does not find the lab number; pdfjs reads \"Lab Number <accession>\" on every order section (checked 20 Oct). Switch the step to helpers/report-pdf readPdf.",
+   "note": "Fixed 16 Dec 2026: Step 6 reads the PDF with pdfjs and matches the lab number with or without the V1 report's dashes (26-000-206); passes on testing 7a6d5b11. Take it out when develop-stack reports it passing.",
    "since": "2026-10-20"
   },
   "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 3 — Reject the sample via API substitute (PERSIST)": {
