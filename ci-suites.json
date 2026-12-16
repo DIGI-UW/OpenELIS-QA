@@ -131,16 +131,6 @@
       "budgetMinutes": 10
     },
     {
-      "config": "qa.config.ts",
-      "why": "the /qa module on demo-png — QC, EQA (schemes and cycles), QI and QMS. This is the ONLY suite that targets a different instance, because it has to: develop and testing do not carry this module at all, and pointing it at them does not fail loudly, it silently loads a different application. Its own canaries catch that, but the env below is what keeps them from firing every night for a non-reason. TEMPORARY: the module lands on develop once it passes QC, and this env block should be deleted then so the suite follows the shared target like every other one.",
-      "shard": 2,
-      "env": {
-        "BASE": "https://pngdemo.openelis-global.org",
-        "AUTH_STATE_FILE": ".auth/png.json"
-      },
-      "budgetMinutes": 10
-    },
-    {
       "config": "reval2.config.ts",
       "why": "revalidation tier 2",
       "shard": 4,
@@ -270,6 +260,18 @@
     {
       "match": "tests/amr-v2.spec.ts",
       "why": "Microbiology / AMR V2 (OGC-1383) guards and the tripwires the v3 work (OGC-1528) and OGC-1522 to 1527 flip. Every case reads the QA_AMR fixture built by hand on pngtest.openelis-global.org on 19 Oct 2026 (culture tests, organisms, AST panels, a synthetic breakpoint standard, a medium lot, three orders with cases). The shared CI target has no microbiology reference data, so on it every case would skip or fail for want of a fixture. Run it with amr.config.ts against pngtest."
+    },
+    {
+      "match": "tests/qa/eqa-cycle-lifecycle.spec.ts",
+      "why": "qa.config.ts targets pngdemo.openelis-global.org, which no longer resolves, so its sign-in fails and these never ran on CI. Dropped from develop-stack on Casey's call (15 Dec 2026). The /qa module is not on develop; add the config back to suites when it lands there."
+    },
+    {
+      "match": "tests/qa/qa-contracts.spec.ts",
+      "why": "qa.config.ts targets pngdemo.openelis-global.org, which no longer resolves, so its sign-in fails and these never ran on CI. Dropped from develop-stack on Casey's call (15 Dec 2026). The /qa module is not on develop; add the config back to suites when it lands there."
+    },
+    {
+      "match": "tests/qa/qa-surfaces.spec.ts",
+      "why": "qa.config.ts targets pngdemo.openelis-global.org, which no longer resolves, so its sign-in fails and these never ran on CI. Dropped from develop-stack on Casey's call (15 Dec 2026). The /qa module is not on develop; add the config back to suites when it lands there."
     }
   ],
   "$shards": [
