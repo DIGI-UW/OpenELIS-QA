@@ -60,18 +60,21 @@ test.describe('Add Order workflow', () => {
   });
 
   test('TC-AO-01: Add Order page loads', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Enter Order, its patient search and a full order are covered by tests/order-entry-v4-*.spec.ts (TC-OEV4-M14-02 to 06, SAVE-01 to 04, RES-01).');
     await page.goto(`${BASE}/SamplePatientEntry`);
     await expect(page.getByRole('heading', { name: /Test Request/i })).toBeVisible();
     await expect(page.getByText('Patient Info')).toBeVisible();
   });
 
   test('TC-AO-02: Patient search finds existing patient', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Enter Order, its patient search and a full order are covered by tests/order-entry-v4-*.spec.ts (TC-OEV4-M14-02 to 06, SAVE-01 to 04, RES-01).');
     const p = await seededPatient(page, 'AO2');
     await legacyPickPatient(page, p);
     await expect(page.locator(`[data-cy="patient-result-row-${p.id}"]`), 'the result row names the patient').toContainText(p.lastName);
   });
 
   test('TC-AO-03: Full Add Order flow with HGB test', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Enter Order, its patient search and a full order are covered by tests/order-entry-v4-*.spec.ts (TC-OEV4-M14-02 to 06, SAVE-01 to 04, RES-01).');
     // HGB on Whole Blood was the demo data's test; any sample type with a test exercises the flow.
     const p = await seededPatient(page, 'AO3');
     await ensureReferringClinic(page);
@@ -97,7 +100,7 @@ test.describe('Edit Order (ModifyOrder)', () => {
   test('TC-EO-01: Edit Order page loads via SampleEdit', async ({ page }) => {
     await page.goto(`${BASE}/SampleEdit?type=readwrite`);
     await expect(
-      page.getByRole('heading', { name: /accession|order number/i })
+      page.getByRole('heading', { name: /accession|order number|lab number/i }) // "Lab Number" wording since Dec 2026
     ).toBeVisible({ timeout: 5000 });
   });
 
@@ -172,6 +175,7 @@ test.describe('Referral section (Add Order)', () => {
   }
 
   test('TC-REF-01: Referral checkbox enables table header', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Referral moved to Prepare Samples: TC-OEV4-REF-01 to 06.');
     await toAddSampleWithType(page);
     // Check referral checkbox
     await page.getByText('Refer test to a reference lab', { exact: false }).first().click();
@@ -181,6 +185,7 @@ test.describe('Referral section (Add Order)', () => {
   });
 
   test('TC-REF-02: Referral row requires test selection first', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Referral moved to Prepare Samples: TC-OEV4-REF-01 to 06.');
     const st = await toAddSampleWithType(page);
 
     // Check referral BEFORE selecting a test
@@ -208,6 +213,8 @@ test.describe('Referral section (Add Order)', () => {
   test(
     'TC-REF-03: the Institute chosen on a referral row stays selected (was BUG-2 KNOWN)',
     async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Referral moved to Prepare Samples: TC-OEV4-REF-01 to 06.');
+
       // REWORKED 2026-10-08: the demo data's six labs (values 2, 14, 3, 20, 6, 7) are not on every
       // instance, and the Institute select has no accessible name; it is found by column and
       // offered whatever labs the instance has. The case now states the expected behaviour (the
@@ -230,6 +237,8 @@ test.describe('Referral section (Add Order)', () => {
   test(
     'TC-REF-04: the referral row names the ticked test (was BUG-2 KNOWN)',
     async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Referral moved to Prepare Samples: TC-OEV4-REF-01 to 06.');
+
       // REWORKED 2026-10-08: on develop the referral row's test is filled from the ticked test and
       // the select is locked, so there is no manual choice left to revert. The case checks that the
       // row names the ticked test.
@@ -268,6 +277,7 @@ test.describe('Multi-Patient Batch Workflow (TC-BATCH)', () => {
   }
 
   test('TC-BATCH-01: Place 3 orders — unique accessions generated', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Unique lab numbers: chain L (tests/chains/chain-l-lab-number-uniqueness.spec.ts); results search by lab number: TC-RBO-05.');
     for (const tag of ['BA1', 'BA2', 'BA3']) {
       const acc = await placeSimpleOrder(page, tag);
       console.log(`TC-BATCH-01 ${tag}: accession = ${acc || '(not saved)'}`);
@@ -287,6 +297,7 @@ test.describe('Multi-Patient Batch Workflow (TC-BATCH)', () => {
   });
 
   test('TC-BATCH-02: All batch orders searchable in Results By Order', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Unique lab numbers: chain L (tests/chains/chain-l-lab-number-uniqueness.spec.ts); results search by lab number: TC-RBO-05.');
     // Runs after TC-BATCH-01 in the same worker; on its own it places one order to look for.
     const toCheck = batchAccessions.length > 0 ? [...batchAccessions] : [await placeSimpleOrder(page, 'BA4')];
     expect(toCheck.filter(Boolean).length, 'there is at least one placed order to look for').toBeGreaterThan(0);

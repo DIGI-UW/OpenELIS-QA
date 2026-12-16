@@ -284,6 +284,10 @@ async function firstComponent(page: Page, code: string, label: string): Promise<
   await page.locator('#comp-label-0').fill(label);
 }
 
+// The memberships table's accessible name: "panel-memberships" until #5481 (OGC-556, 10 Dec 2026)
+// moved the admin screens' aria-labels into en.json; it reads "Panels" since.
+const PANEL_TABLE = /^(panel-memberships|Panels)$/;
+
 test.describe('Test Catalog editor — section round-trips (A–G)', () => {
   test.beforeEach(async ({ page }) => login(page));
 
@@ -446,14 +450,14 @@ test.describe('Test Catalog editor — section round-trips (A–G)', () => {
     const addTo = page.getByRole('combobox', { name: 'Add to panel' });
     await addTo.click(); await addTo.fill('Bilan Bio');
     await page.getByRole('option', { name: /^Bilan Biochimique/ }).first().click();
-    const memberships = page.getByRole('table', { name: 'panel-memberships' });
+    const memberships = page.getByRole('table', { name: PANEL_TABLE });
     await expect(memberships.getByRole('cell', { name: 'Bilan Biochimique', exact: true })).toBeVisible();
     await sectionSave(page);
     let panels = await getJson(request, `${TC}/tests/${id}/panels`);
     expect(panels.memberships.map((m: any) => m.panelName)).toContain('Bilan Biochimique');
 
     // remove membership (trash icon), save
-    await page.getByRole('table', { name: 'panel-memberships' }).getByRole('button', { name: 'Remove from panel' }).first().click();
+    await page.getByRole('table', { name: PANEL_TABLE }).getByRole('button', { name: 'Remove from panel' }).first().click();
     // Removing now asks to confirm ("Remove test from panel?").
     const confirm = page.getByRole('dialog', { name: 'Remove test from panel?' });
     await confirm.getByRole('button', { name: /Remove from panel/ }).click();

@@ -25,6 +25,7 @@ test.describe('Performance Smoke (TC-PERF)', () => {
   });
 
   test('TC-PERF-02: Add Order wizard step transition time', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Step timing on the order flow is not measured yet: queued in the 15 Dec session doc.');
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(`${BASE}/SamplePatientEntry`);
     await page.waitForTimeout(1500);

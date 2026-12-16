@@ -206,6 +206,7 @@ async function patientWithPhoto(page: Page): Promise<string> {
 }
 
 test('item 9 — Add Order loads an existing patient\'s photo on first paint', async ({ page }) => {
+  test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry?patientId=) was removed by #5457 (OGC-1239, develop bd6c7194); the address now opens Enter Order, which does not load a patient from ?patientId=. The photo on Enter Order\'s patient panel is not covered yet: queued in the 15 Dec session doc.');
   const patientId = await patientWithPhoto(page);
   const stored = await api<PatientPhotoResponse>(page, `/patient-photos/${patientId}/false`);
   expect(stored.body.data.length).toBeGreaterThan(100);
@@ -229,6 +230,7 @@ test('item 9 — Add Order loads an existing patient\'s photo on first paint', a
 test('item 10 — photo dialogs escape the disabled fieldset and keep their controls live', async ({
   page,
 }) => {
+  test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry?patientId=) was removed by #5457 (OGC-1239, develop bd6c7194); the address now opens Enter Order, which does not load a patient from ?patientId=. The photo on Enter Order\'s patient panel is not covered yet: queued in the 15 Dec session doc.');
   const patientId = await patientWithPhoto(page);
   await page.goto(`/SamplePatientEntry?patientId=${patientId}`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.image-display')).toBeVisible({ timeout: 20_000 });
@@ -324,6 +326,7 @@ test('item 10 — photo dialogs escape the disabled fieldset and keep their cont
 test('follow-up: Add Order photo opens read-only on a read-only patient panel', async ({
   page,
 }) => {
+  test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry?patientId=) was removed by #5457 (OGC-1239, develop bd6c7194); the address now opens Enter Order, which does not load a patient from ?patientId=. The photo on Enter Order\'s patient panel is not covered yet: queued in the 15 Dec session doc.');
   const patientId = await patientWithPhoto(page);
   await page.goto(`/SamplePatientEntry?patientId=${patientId}`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.image-display')).toBeVisible({ timeout: 20_000 });

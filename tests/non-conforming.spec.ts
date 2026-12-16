@@ -23,6 +23,7 @@ test.describe('Non-conforming samples (TC-NC)', () => {
   });
 
   test('TC-NC-01: Reject Sample checkbox appears on Add Sample step', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Rejecting a sample at order entry has no order-flow case yet: queued in the 15 Dec session doc.');
     await page.goto(`${BASE}/SamplePatientEntry`);
 
     // Step 1: Patient Info
@@ -49,6 +50,7 @@ test.describe('Non-conforming samples (TC-NC)', () => {
   });
 
   test('TC-NC-02: Checking Reject Sample reveals rejection reason UI', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Rejecting a sample at order entry has no order-flow case yet: queued in the 15 Dec session doc.');
     await page.goto(`${BASE}/SamplePatientEntry`);
 
     await page.locator('input[placeholder*="patient" i]').first().fill('0123456');
@@ -87,6 +89,7 @@ test.describe('Non-conforming samples (TC-NC)', () => {
   });
 
   test('TC-NC-03: Order with rejected sample submits and shows NC icon in Results view', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. Rejecting a sample at order entry has no order-flow case yet: queued in the 15 Dec session doc.');
     // REWORKED 2026-10-08: written against the old testing server's demo data (patient 0123456,
     // HGB test 743, sites "Adiba SC" / "Anga, Dr"), none of which exists on a fresh or CI stack.
     // It now seeds its own patient and uses the Add Sample step's #reject_0 / #rejectedReasonId_0.

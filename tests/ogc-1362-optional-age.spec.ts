@@ -125,16 +125,18 @@ test.describe("OGC-1362 optional patient age", () => {
     const esigWas = await isSettingOn(page, ESIG_SETTING);
     if (esigWas) await setSetting(page, ESIG_SETTING, false);
     try {
-      const dobLegend = page.locator("label, legend").filter({ hasText: /^Date of Birth/ }).first();
+      const dobLegend = page.locator(".new-patient-content").locator("label, legend").filter({ hasText: /^Date of Birth/ }).first();
 
       if (!ageWas) await setSetting(page, AGE_SETTING, true);
-      await page.goto("/SamplePatientEntry", { waitUntil: "domcontentloaded" });
-      await page.getByRole("button", { name: "New Patient" }).click();
+      // Enter Order since #5457 (OGC-1239) retired Add Order (/SamplePatientEntry).
+      await page.goto("/order/clinical/enter", { waitUntil: "domcontentloaded" });
+      await page.getByTestId("patient-search-section").getByRole("button", { name: "New Patient" }).click();
       await expect(dobLegend, "age required: Date of Birth is starred").toContainText("*", { timeout: NAV_TIMEOUT });
 
       await setSetting(page, AGE_SETTING, false);
-      await page.goto("/SamplePatientEntry", { waitUntil: "domcontentloaded" });
-      await page.getByRole("button", { name: "New Patient" }).click();
+      // Enter Order since #5457 (OGC-1239) retired Add Order (/SamplePatientEntry).
+      await page.goto("/order/clinical/enter", { waitUntil: "domcontentloaded" });
+      await page.getByTestId("patient-search-section").getByRole("button", { name: "New Patient" }).click();
       await expect(dobLegend).toBeVisible({ timeout: NAV_TIMEOUT });
       await expect(dobLegend, "age optional: Date of Birth not starred").not.toContainText("*");
 

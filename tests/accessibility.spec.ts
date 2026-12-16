@@ -41,7 +41,7 @@ test.describe('Accessibility WCAG Smoke (TC-A11Y)', () => {
   });
 
   test('TC-A11Y-02: Form inputs have associated labels', async ({ page }) => {
-    await page.goto(`${BASE}/SamplePatientEntry`);
+    await page.goto(`${BASE}/order/clinical/enter`); // Add Order retired by #5457 (OGC-1239); this is the order flow
     await page.waitForTimeout(2000);
 
     const unlabeled = await page.evaluate(() => {
@@ -125,7 +125,7 @@ test.describe('Accessibility WCAG Smoke (TC-A11Y)', () => {
   });
 
   test('TC-A11Y-05: Error messages use aria-describedby', async ({ page }) => {
-    await page.goto(`${BASE}/SamplePatientEntry`);
+    await page.goto(`${BASE}/order/clinical/enter`); // Add Order retired by #5457 (OGC-1239); this is the order flow
     await page.waitForTimeout(1500);
 
     // Try to advance without filling required fields
@@ -136,7 +136,10 @@ test.describe('Accessibility WCAG Smoke (TC-A11Y)', () => {
     }
 
     const errAssociated = await page.evaluate(() => {
-      const errors = document.querySelectorAll('[class*="error"], [role="alert"], [aria-errormessage]');
+      // Only elements that SAY something count. Enter Order carries 15 empty Carbon live regions
+      // (span.cds--text-input__counter-alert, role=alert) that are not error messages (15 Dec 2026).
+      const errors = Array.from(document.querySelectorAll('[class*="error"], [role="alert"], [aria-errormessage]'))
+        .filter((e) => ((e as HTMLElement).innerText || '').trim().length > 0);
       let associated = 0;
       errors.forEach(err => {
         const id = err.id;
@@ -285,7 +288,7 @@ test.describe('Accessibility Extended (TC-A11Y-EXT)', () => {
      * to their inputs so screen readers announce the error when the field is focused.
      * Lab personnel using assistive tech must know which field needs correction.
      */
-    await page.goto(`${BASE}/SamplePatientEntry`);
+    await page.goto(`${BASE}/order/clinical/enter`); // Add Order retired by #5457 (OGC-1239); this is the order flow
     await page.waitForLoadState('networkidle');
     await waitForRouteContent(page);
 

@@ -249,7 +249,7 @@ test.describe('OGC-1159 — a failed order save must say so, readably', () => {
       expect(a.posts, `[${lane}] nothing is sent while the requester is missing`).toEqual([]);
       await expect(page.locator('main').getByRole('button', { name: /^Save & Next$/ })).toBeDisabled();
       const why = a.notices.join(' ');
-      expect(why, `[${lane}] the held save names what is missing`).toMatch(/requesting organi[sz]ation or requestor/i);
+      expect(why, `[${lane}] the held save names what is missing`).toMatch(/requesting organi[sz]ation or request[oe]r/i); // "requester" since Dec 2026
       expect(a.notices.flatMap(rawKeysIn), `[${lane}] in words, not i18n keys`).toEqual([]);
     });
   }

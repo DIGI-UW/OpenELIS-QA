@@ -367,6 +367,13 @@ export async function ensureEqaSchemes(page: Page, testId: string, log: string[]
   return { programId, myProgramId: String(my.id) };
 }
 
+/**
+ * The eqaEnabled row on Order Entry Configuration. Since develop 53f4433c (11 Dec 2026) the
+ * settings pages show a label and a description instead of the property key, so the row reads
+ * "EQA samples"; the key is matched too for older builds.
+ */
+const EQA_ROW = /eqaEnabled|EQA samples/;
+
 /** Chain F and the EQA sidebar: eqaEnabled = true (Admin > Order Entry Configuration). */
 export async function ensureEqaEnabled(page: Page, log: string[]): Promise<void> {
   const read = async () => {
@@ -378,7 +385,7 @@ export async function ensureEqaEnabled(page: Page, log: string[]): Promise<void>
   // There is no REST toggle; the save is POST /rest/SampleEntryConfig?ID=<row id> from this form
   // (same path as tests/eqa-prereq.spec.ts).
   await page.goto('/MasterListsPage/SampleEntryConfigurationMenu', { waitUntil: 'domcontentloaded' });
-  const row = page.locator('tr').filter({ hasText: 'eqaEnabled' }).first();
+  const row = page.locator('tr').filter({ hasText: EQA_ROW }).first();
   await expect(row, 'the eqaEnabled row is listed').toBeVisible({ timeout: 30_000 });
   // Two stages: select the row radio, then Modify (disabled until a row is selected) opens the
   // value form. The row radio is Carbon's visually hidden input: a forced pointer click on it is

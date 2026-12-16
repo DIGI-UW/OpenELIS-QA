@@ -202,6 +202,7 @@ test.describe('Order entry off the happy path', () => {
   // ── Legacy Add Order ───────────────────────────────────────────────────────
 
   test('TC-OEX-00: [guard] legacy Add Order: a ticked test reaches Result Reporting', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. On the order flow: saved requests match what was ticked per sample (TC-OEV4-GATE-02, DATA-02), a sample with no test is named (DATA-04), the labels table names each sample (LBL-07), a ticked test reaches Results (RES-01).');
     const [A] = await sampleTypes(page);
     await legacySampleStep(page);
     await legacyPick(page, A.id);
@@ -210,6 +211,7 @@ test.describe('Order entry off the happy path', () => {
   });
 
   test('TC-OEX-01: legacy Add Order: an unticked test is not ordered (OGC-1388) [FIXED OGC-1388]', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. On the order flow: saved requests match what was ticked per sample (TC-OEV4-GATE-02, DATA-02), a sample with no test is named (DATA-04), the labels table names each sample (LBL-07), a ticked test reaches Results (RES-01).');
     // FIXED OGC-1388, flipped 2026-10-08 (passes on local develop 2026-10-08 and in CI run 126); was FLIP-WHEN-FIXED.
     const [A] = await sampleTypes(page);
     await legacySampleStep(page);
@@ -220,6 +222,7 @@ test.describe('Order entry off the happy path', () => {
   });
 
   test('TC-OEX-02: legacy Add Order: Next then Back keeps an unticked test unticked (OGC-1388) [FIXED OGC-1388]', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. On the order flow: saved requests match what was ticked per sample (TC-OEV4-GATE-02, DATA-02), a sample with no test is named (DATA-04), the labels table names each sample (LBL-07), a ticked test reaches Results (RES-01).');
     // FIXED OGC-1388, flipped 2026-10-08 (passes on local develop 2026-10-08 and in CI run 126); was FLIP-WHEN-FIXED.
     const [A] = await sampleTypes(page);
     await legacySampleStep(page);
@@ -233,6 +236,7 @@ test.describe('Order entry off the happy path', () => {
   });
 
   test('TC-OEX-03: legacy Add Order: changing the sample type drops the old test from the order (OGC-1388) [FIXED OGC-1388]', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. On the order flow: saved requests match what was ticked per sample (TC-OEV4-GATE-02, DATA-02), a sample with no test is named (DATA-04), the labels table names each sample (LBL-07), a ticked test reaches Results (RES-01).');
     // FIXED OGC-1388, flipped 2026-10-08 (passes on local develop 2026-10-08 and in CI run 126); was FLIP-WHEN-FIXED.
     const [A, B] = await sampleTypes(page);
     const t = onlyIn(A, B);
@@ -244,6 +248,7 @@ test.describe('Order entry off the happy path', () => {
   });
 
   test('TC-OEX-04: legacy Add Order: test search follows a sample type change (OGC-1387) [FIXED OGC-1387]', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. On the order flow: saved requests match what was ticked per sample (TC-OEV4-GATE-02, DATA-02), a sample with no test is named (DATA-04), the labels table names each sample (LBL-07), a ticked test reaches Results (RES-01).');
     // FIXED OGC-1387, flipped 2026-10-08 (passes on local develop 2026-10-08 and in CI run 126); was FLIP-WHEN-FIXED.
     const [A, B] = await sampleTypes(page);
     const t = onlyIn(A, B);
@@ -271,6 +276,7 @@ test.describe('Order entry off the happy path', () => {
   // Reporting does in the labels table and the missing-test warning" ("Sample N: <type>").
 
   test('TC-OEX-30: legacy Add Order: the missing-test warning names the sample and its type (#4757)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. On the order flow: saved requests match what was ticked per sample (TC-OEV4-GATE-02, DATA-02), a sample with no test is named (DATA-04), the labels table names each sample (LBL-07), a ticked test reaches Results (RES-01).');
     const [A] = await sampleTypes(page);
     await legacySampleStep(page);
     await legacyPick(page, A.id);
@@ -285,6 +291,7 @@ test.describe('Order entry off the happy path', () => {
   });
 
   test('TC-OEX-31: legacy Add Order: the labels table names each sample "Sample N: <type>" (#4757)', async ({ page }) => {
+    test.fixme(true, 'RETIRED 15 Dec 2026: legacy Add Order (/SamplePatientEntry) was removed by #5457 (OGC-1239, develop bd6c7194, 9 Dec 2026); the address now opens Enter Order. On the order flow: saved requests match what was ticked per sample (TC-OEV4-GATE-02, DATA-02), a sample with no test is named (DATA-04), the labels table names each sample (LBL-07), a ticked test reaches Results (RES-01).');
     const [A] = await sampleTypes(page);
     await legacySampleStep(page);
     await legacyPick(page, A.id);

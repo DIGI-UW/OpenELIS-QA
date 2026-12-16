@@ -536,6 +536,10 @@ export interface OrderOptions {
   /** Sample quantity and unit-of-measure id for the sample item (Aliquot needs a quantity). */
   quantity?: string;
   uomId?: string;
+  /** Sample type id for the sample item. Defaults to QA_SAMPLE_TYPE_ID or 2 (Serum). */
+  sampleTypeId?: string;
+  /** Panel ids to carry on the sample item (the sampleXML `panels` attribute). */
+  panelIds?: string[];
 }
 
 export async function createOrderViaAPI(
@@ -568,6 +572,7 @@ export async function createOrderViaAPI(
         nextVisitDate: string;
         quantity: string;
         uomId: string;
+        panelIds: string;
       }) => {
         const csrf = localStorage.getItem('CSRF') || '';
         const j = async (p: string) => {
@@ -636,7 +641,7 @@ export async function createOrderViaAPI(
           sampleXML:
             '<?xml version="1.0" encoding="utf-8"?><samples><sample ' +
             `sampleID='${args.sampleTypeId}' date='' time='' collector='' quantity='${args.quantity}' uom='${args.uomId}' ` +
-            `tests='${args.testId}' testSectionMap='' testSampleTypeMap='' panels='' rejected='false' ` +
+            `tests='${args.testId}' testSectionMap='' testSampleTypeMap='' panels='${args.panelIds}' rejected='false' ` +
             "rejectReasonId='' initialConditionIds='' storageLocationId='' storageLocationType='' " +
             "storagePositionCoordinate='' gpsLatitude='' gpsLongitude='' gpsAccuracy='' " +
             "gpsCaptureMethod='' collectionMethod='' sampleTemperature='' specimenOrigin='' " +
@@ -726,12 +731,13 @@ export async function createOrderViaAPI(
           ? options.testIds
           : [process.env.QA_TEST_ID || '3']
         ).join(','),
-        sampleTypeId: process.env.QA_SAMPLE_TYPE_ID || '2',
+        sampleTypeId: options.sampleTypeId || process.env.QA_SAMPLE_TYPE_ID || '2',
         providerFirstName: options.providerFirstName ?? '',
         providerLastName: options.providerLastName ?? '',
         nextVisitDate: options.nextVisitDate ?? '',
         quantity: options.quantity ?? '',
         uomId: options.uomId ?? '',
+        panelIds: (options.panelIds ?? []).join(','),
       }
     );
 

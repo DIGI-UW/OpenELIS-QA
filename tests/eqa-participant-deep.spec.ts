@@ -130,7 +130,7 @@ test.describe('EQA participant lane, deep (TC-EQAPT)', () => {
     expect((await myCycle(page, F.cycleId)).status, 'nothing was received').toBe('PLANNED');
   });
 
-  test('TC-EQAPT-03: two panel items are received through Add Order and linked to the cycle', async ({ page }) => {
+  test('TC-EQAPT-03: two panel items are received through the order flow and linked to the cycle', async ({ page }) => {
     F.labNo = F.labNo ?? {};
     for (const k of ['A', 'B']) {
       if (F.labNo[k]) continue;
