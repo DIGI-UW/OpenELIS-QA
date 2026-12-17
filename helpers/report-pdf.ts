@@ -263,15 +263,17 @@ export async function seedReportData(page: Page): Promise<ReportSeed> {
     return labNo;
   };
 
-  const complete = await order([{ type: SERUM, tests: [T.GPT, T.Glucose, T.Creatinine, T.Amylase] }]);
-  await enterResults(page, complete, { [T.GPT]: '25', [T.Glucose]: '1', [T.Creatinine]: '4', [T.Amylase]: '600' });
+  // No Glucose in a resulted order (16 Dec 2026): a server whose Glucose has a QC rule holds every
+  // run without QC (409 QC_MISSING), as testing does. Glucose stays on the unresulted order below.
+  const complete = await order([{ type: SERUM, tests: [T.GPT, T.Creatinine, T.Amylase] }]);
+  await enterResults(page, complete, { [T.GPT]: '25', [T.Creatinine]: '4', [T.Amylase]: '600' });
   await validateAll(page, complete);
 
   const partial = await order([{ type: SERUM, tests: [T.Cholesterol, T.HDL] }]);
   await enterResults(page, partial, { [T.Cholesterol]: '2' });
   await validateAll(page, partial);
 
-  const serumLarge = [T.Glucose, T.Creatinine, T.Amylase, T.Cholesterol, T.HDL, T.Triglycerides];
+  const serumLarge = [T.Creatinine, T.Amylase, T.Cholesterol, T.HDL, T.Triglycerides];
   const large = await order([{ type: WHOLE_BLOOD, tests: HEME }, { type: SERUM, tests: serumLarge }]);
   const lv: Record<string, string> = {};
   HEME.forEach((t, i) => { lv[t] = String(5 + i); });

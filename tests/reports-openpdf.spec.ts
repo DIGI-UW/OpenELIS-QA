@@ -40,6 +40,12 @@ let seed: ReportSeed;
 
 test.beforeAll(async ({ browser }, testInfo) => {
   test.setTimeout(600_000);
+  // RPTPDF_SEED=<report-seed.json from an earlier run> reuses that run's orders instead of seeding
+  // again. Seeding saves results, which needs e-signatures off on a server that has them on.
+  if (process.env.RPTPDF_SEED) {
+    seed = JSON.parse(fs.readFileSync(process.env.RPTPDF_SEED, 'utf8'));
+    return;
+  }
   const ctx = await browser.newContext({ ...(testInfo.project.use as any) });
   const page = await ctx.newPage();
   seed = await seedReportData(page);
@@ -48,29 +54,45 @@ test.beforeAll(async ({ browser }, testInfo) => {
   await ctx.close();
 });
 
-/** Lines of the patient report that belong to one order, from its identity line to the next order's notice. */
+// The V1 patient report (Dec 2026) prints one order per block: a "Results: final report" or
+// "Results: partial report" title, the details box with "Lab Number 26-000-6XV" (the accession
+// with dashes added), the results table, "End of report", the legend and a footer
+// "Version n · Issued <date> <lab number> · <patient id> Page n of N".
+const bare = (s: string) => s.replace(/[\s-]/g, '');
+const NOTICE = /^Results: (final|partial) report$/;
+const LEGEND = /Legend: ↑ H above normal ↓ L below normal/;
+
+/** Index of the details line that carries this order's lab number. */
+function labLineAt(lines: string[], lab: string): number {
+  return lines.findIndex((l) => {
+    const m = l.match(/Lab Number (\S+)/);
+    return !!m && bare(m[1]) === bare(lab);
+  });
+}
+
+/** Lines of the patient report that belong to one order, from its lab number line to "End of report". */
 function orderBlock(doc: PdfDoc, lab: string): string[] {
   const all = doc.pages.flatMap((p) => p.lines);
-  const start = all.findIndex((l) => l.includes(`Lab Number ${lab}`) && l.startsWith('Patient code'));
+  const start = labLineAt(all, lab);
   if (start < 0) return [];
   const rest = all.slice(start + 1);
-  const end = rest.findIndex((l) => /^Results (Complete|Partial) Report$/.test(l) || (l.startsWith('Patient code') && !l.includes(lab)));
+  const end = rest.findIndex((l) => l === 'End of report' || NOTICE.test(l));
   return [all[start], ...(end < 0 ? rest : rest.slice(0, end))];
 }
 
-/** The completion notice printed above an order's details. */
+/** The title printed above an order's details: "Results: final report" or "Results: partial report". */
 function noticeFor(doc: PdfDoc, lab: string): string {
   const all = doc.pages.flatMap((p) => p.lines);
-  const at = all.findIndex((l) => l.includes(`Lab Number ${lab}`) && l.startsWith('Patient code'));
-  for (let i = at; i >= 0; i--) if (/^Results (Complete|Partial) Report$/.test(all[i])) return all[i];
+  for (let i = labLineAt(all, lab); i >= 0; i--) if (NOTICE.test(all[i])) return all[i];
   return '';
 }
 
 async function patientReport(page: Page, from: string, to: string): Promise<PdfDoc> {
   await page.goto('/Report?type=patient&report=patientCILNSP_vreduit');
   await page.getByRole('button', { name: 'Report By Lab Number' }).click();
-  await page.locator('#from').fill(from);
-  await page.locator('#to').fill(to);
+  // #from and #to are hidden inputs since the V1 report form (Dec 2026); fill the labelled boxes.
+  await page.getByRole('textbox', { name: 'From' }).fill(from);
+  await page.getByRole('textbox', { name: 'To' }).fill(to);
   const url = await generateUrl(page);
   const r = await fetchReport(page, url);
   expect(r.status, `Patient Status Report answers 200 (${url})`).toBe(200);
@@ -115,42 +137,43 @@ test.describe('Patient Status Report (PatientResultsPdf)', () => {
     const doc = await patientReport(page, seed.complete, seed.partial);
     const a = orderBlock(doc, seed.complete);
     const row = (name: string) => a.find((l) => l.startsWith(name)) ?? '';
-    expect(row('Creatinine'), 'Creatinine 4 below 6-13: value, Validated, flag B, range, unit').toMatch(/4\.00 Validated B 6\.00-13\.00 mg\/dl/);
-    expect(row('Amylase'), 'Amylase 600 above 1-486: flag E').toMatch(/600 Validated E 1-486 Ul\/l/);
-    expect(row('GPT/ALAT'), 'GPT 25 in 7-40: no flag').toMatch(/25 Validated 7-40 Ul\/l/);
-    expect(noticeFor(doc, seed.complete), 'every test validated').toBe('Results Complete Report');
-    expect(noticeFor(doc, seed.partial), 'one test never resulted').toBe('Results Partial Report');
-    expect(orderBlock(doc, seed.partial).join('\n'), 'the unresulted test is listed In progress').toMatch(/HDL cholesterol.*In progress/);
-    expect(doc.pages.at(-1)!.lines.join('\n'), 'legend at the foot').toMatch(/Legend B = Below Normal E = Above Normal/);
-    expect(doc.text, 'signature box').toMatch(/Signature \/ Validation/);
+    // Value, flag, range and unit as stored; the decimals and unit follow the site's catalog.
+    expect(row('Creatinine'), 'Creatinine 4 below 6-13: value, flag L, range, unit').toMatch(/ 4(\.00)? ↓ L 6(\.00)?-13(\.00)? mg\/d?l /i);
+    expect(row('Amylase'), 'Amylase 600 above 1-486: flag H').toMatch(/ 600 ↑ H 1-486 U[Il]\/[lL] /);
+    expect(row('GPT/ALAT'), 'GPT 25 in 7-40: no flag').toMatch(/ 25 7-40 U[Il]\/[lL] /);
+    expect(noticeFor(doc, seed.complete), 'every test validated').toBe('Results: final report');
+    expect(noticeFor(doc, seed.partial), 'one test never resulted').toBe('Results: partial report');
+    expect(orderBlock(doc, seed.partial).join('\n'), 'the unresulted test is listed In progress').toMatch(/HDL cholesterol.*In progress/i);
+    expect(doc.pages.at(-1)!.lines.join('\n'), 'legend at the foot').toMatch(LEGEND);
+    expect(a.join('\n'), 'validated and released by').toMatch(/VALIDATED AND RELEASED BY/);
   });
 
   test('TC-RPTPDF-03 unvalidated results are not printed; a rejected sample says so', async ({ page }) => {
     const doc = await patientReport(page, seed.awaiting, seed.rejected);
     const w = orderBlock(doc, seed.awaiting).join('\n');
-    expect(w, 'awaiting validation is shown as such').toMatch(/Waiting/);
-    expect(w, 'the entered value 30 is not released on the report').not.toMatch(/Amylase \(Serum\) 1 30\b/);
-    expect(orderBlock(doc, seed.rejected).join('\n'), 'rejected sample').toMatch(/Rejected/);
+    expect(w, 'awaiting validation is shown as such').toMatch(/Amylase \(Serum\).*Awaiting validation/);
+    expect(w, 'the entered value 30 is not released on the report').not.toMatch(/Amylase \(Serum\)( †)? 1 30\b/);
+    expect(orderBlock(doc, seed.rejected).join('\n'), 'rejected sample').toMatch(/Sample rejected/);
   });
 
-  test('TC-RPTPDF-04 every continuation page names the patient and order it belongs to', async ({ page }) => {
+  test('TC-RPTPDF-04 every page names the patient and order it belongs to', async ({ page }) => {
     const doc = await patientReport(page, seed.complete, seed.ordered);
     doc.pages.forEach((p, i) => {
-      expect(p.lines.some((l) => /^Patient code \S+ Lab Number DEV\d+/.test(l)),
-        `page ${i + 1} carries a patient code / lab number line`).toBe(true);
-      expect(p.lines.join('\n'), `page ${i + 1} carries the legend`).toMatch(/Legend B = Below Normal/);
+      const foot = p.lines.find((l) => /Page \d+ of \d+$/.test(l)) ?? '';
+      // The footer prints the patient's Patient ID (the seed's subject number, QARPTS<stamp>).
+      expect(foot, `page ${i + 1} footer names the patient`).toContain(seed.nationalId.replace(/\D/g, ''));
+      // ... and the order: "<lab number> · <patient id> Page n of N".
+      expect(foot, `page ${i + 1} footer names its order`).toMatch(/\S+ · \S+ Page \d+ of \d+$/);
+      expect(p.lines.join('\n'), `page ${i + 1} carries the legend`).toMatch(LEGEND);
     });
   });
 
   test('TC-RPTPDF-05 the lab number prints whole in the order details box on A4', async ({ page }) => {
-    // FLIP-WHEN-FIXED. Observed 2026-10-08 (images 18:53 UTC): on A4 the details box's
-    // Lab Number cell is too narrow for a 20-character accession, so it wraps as
-    // "DEV0126000000000210" / "5". The Jasper template printed it on one line; on Letter
-    // (wider) it fits. PatientResultsPdf.addOrderDetails column widths {100, 100, ...}.
-    test.fail();
+    // Guard since the V1 report (16 Dec 2026). Before it (2026-10-08) the A4 details box wrapped a
+    // 20-character accession as "DEV0126000000000210" / "5"; the V1 box prints it on one line.
     const doc = await patientReport(page, seed.complete, seed.complete);
-    expect(doc.pages[0].lines.some((l) => l.startsWith(`Lab Number ${seed.complete}`)),
-      `the details row reads "Lab Number ${seed.complete}" on one line`).toBe(true);
+    expect(labLineAt(doc.pages[0].lines, seed.complete),
+      `the details row reads "Lab Number ${seed.complete}" (with dashes) on one line`).not.toBe(-1);
   });
 });
 
@@ -418,7 +441,9 @@ test.describe('Cold storage temperature log (FreezerTemperatureReportPdf)', () =
 test.describe('Printed Reports Configuration: paper size and page numbers', () => {
   async function setConfig(page: Page, name: 'reportPaperSize' | 'reportPageNumbers', value: string) {
     await page.goto('/MasterListsPage/PrintedReportsConfigurationMenu', { waitUntil: 'domcontentloaded' });
-    const row = page.locator('tr').filter({ hasText: name }).first();
+    // The table shows each setting's label, not its key, since #5481 (Dec 2026).
+    const label = { reportPaperSize: /paper size/i, reportPageNumbers: /page numbers on reports/i }[name];
+    const row = page.locator('tr').filter({ has: page.getByRole('cell', { name: label }) }).first();
     await expect(row, `${name} is listed`).toBeVisible({ timeout: 30_000 });
     const modify = page.getByRole('button', { name: /Modify/i }).first();
     const save = page.getByRole('button', { name: /^Save$/i }).first();
@@ -454,13 +479,16 @@ test.describe('Printed Reports Configuration: paper size and page numbers', () =
     try {
       await setConfig(page, 'reportPageNumbers', 'true');
       const doc = await patientReport(page, seed.complete, seed.ordered);
-      for (const p of doc.pages) expect([p.width, p.height], 'Letter portrait').toEqual([612, 792]);
-      doc.pages.forEach((p, i) => expect(p.lines.join('\n'), `patient report page ${i + 1} is numbered`).toMatch(new RegExp(`Page ${i + 1}\\b`)));
-      expect(doc.pages[0].lines.some((l) => l.startsWith(`Lab Number ${seed.complete}`)), 'on Letter the lab number fits on one line').toBe(true);
+      // The V1 report numbers each order's pages on their own ("Page 1 of 1" per order).
+      doc.pages.forEach((p, i) => expect(p.lines.join('\n'), `patient report page ${i + 1} is numbered`).toMatch(/Page \d+ of \d+/));
+      expect(labLineAt(doc.pages[0].lines, seed.complete), 'on Letter the lab number fits on one line').not.toBe(-1);
       const act = await dateReport(page, '/Report?type=indicator&report=activityReportByTestSection', seed.date, seed.date, '56');
       const ap = act.r.pdf!.pages;
       expect([ap[0].width, ap[0].height].sort((a, b) => a - b), 'activity report on Letter (landscape)').toEqual([612, 792]);
       expect(ap.at(-1)!.lines.join('\n'), 'last page reads Page N of N').toMatch(new RegExp(`Page ${ap.length} of ${ap.length}`));
+      // Last, so the checks above still run: on testing a362f638 (16 Dec 2026) the V1 patient report
+      // stays A4 with reportPaperSize=Letter (lead in ci-known-reds.json).
+      for (const p of doc.pages) expect([p.width, p.height], 'patient report on Letter portrait').toEqual([612, 792]);
     } finally {
       await setConfig(page, 'reportPageNumbers', numbers).catch(() => {});
       await setConfig(page, 'reportPaperSize', paper);
