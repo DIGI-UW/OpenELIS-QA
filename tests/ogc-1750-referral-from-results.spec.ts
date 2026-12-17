@@ -9,25 +9,13 @@
  * not driven here: a shared server's store cannot be taken down from a spec. The dev team covers it
  * in ResultEntryRestControllerTest.
  */
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { ADMIN } from '../helpers/test-helpers';
 import { API, placeOrder, serverToday, WHOLE_BLOOD } from '../helpers/report-pdf';
+import { signIfAsked } from '../helpers/esign';
 
 const WBC = '13';
 const RBC = '14';
-
-/** Sign when a signature dialog opens (servers with e-signatures on); a no-op otherwise. */
-async function signIfAsked(page: Page): Promise<void> {
-  const pw = page.locator('input[type="password"]').locator('visible=true').first();
-  if (!(await pw.waitFor({ state: 'visible', timeout: 8_000 }).then(() => true).catch(() => false))) return;
-  const ack = page.getByRole('checkbox', { name: /I have read/i }).first();
-  if (await ack.isVisible().catch(() => false)) await ack.check({ force: true });
-  const user = page.getByPlaceholder(/username/i).locator('visible=true').first();
-  if (await user.isVisible().catch(() => false)) await user.fill(ADMIN.user);
-  await pw.fill(ADMIN.pass);
-  await page.getByRole('button', { name: /^(certify|sign|confirm|continue|submit)/i }).locator('visible=true').last().click();
-  await expect(pw, 'the signature dialog closes').toBeHidden({ timeout: 20_000 });
-}
 
 let lab = '';
 
@@ -62,7 +50,7 @@ test.describe.serial('OGC-1750 referring a test from Results', () => {
       { timeout: 60_000 },
     );
     await main.getByTestId(/^panel-\d+-primary$/).getByRole('button', { name: 'Save', exact: true }).click();
-    await signIfAsked(page);
+    await signIfAsked(page, ADMIN.user, ADMIN.pass);
     const r = await saved;
     expect(r.status(), `referral save on ${lab}: ${(await r.text()).slice(0, 200)}`).toBe(200);
 

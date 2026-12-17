@@ -113,11 +113,6 @@
    "note": "Same as TC-LORG-04-low: skips when the page did not scroll. Harness fixed in this PR and green on testing; take it out when develop-stack reports it passing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
-  "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-07g: the default sort (Name) lists records in name order across pages (FR-B1, FR-B2) [FIXED OGC-1363]": {
-   "ticket": "harness",
-   "note": "Fixed 16 Dec 2026: accepts either a locale or a code-point name sort (the CI database sorts by code point, testing by en_US); two sorted runs back to back still fail. Passes on testing. Take it out when develop-stack reports it passing.",
-   "since": "2026-10-15"
-  },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-28t: exporting the referral labs and re-importing that file in Replace mode changes nothing (AC12)": {
    "ticket": "ci-env",
    "note": "Tripwire passes as expected on testing (export, Replace re-import changes something); on the CI stack the referral-lab set is empty, so the export/re-import round trip has nothing to compare. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -192,11 +187,6 @@
    "ticket": "ci-env",
    "note": "Step 2 needs HT_ACCESSION, a back-dated environmental order; the chain does not seed one and the CI stack has none. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
-  },
-  "regression-chains|chain-a|tests/chains/chain-a-order-lifecycle.spec.ts|Chain A — Order Lifecycle > Step 6 — Lab number present on PDF (REPORTABLE)": {
-   "ticket": "harness",
-   "note": "Fixed 16 Dec 2026: Step 6 reads the PDF with pdfjs and matches the lab number with or without the V1 report's dashes (26-000-206); passes on testing 7a6d5b11. Take it out when develop-stack reports it passing.",
-   "since": "2026-10-20"
   },
   "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 3 — Reject the sample via API substitute (PERSIST)": {
    "ticket": "harness",
@@ -273,16 +263,6 @@
    "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026. Rechecked on testing 8 Dec 2026: still lists DEV01260000000000314 twice, so R49 holds there; it passed on the CI stack in run 355 (fewer orders).",
    "since": "2026-11-17"
   },
-  "modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)": {
-   "ticket": "harness",
-   "note": "Intermittent on the CI stack since run 216; passed in run 355 and on testing (8 Dec). Kept until it is green for a week. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-17"
-  },
-  "modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)": {
-   "ticket": "lead",
-   "note": "develop-stack run 44049333844 (develop 82f5bebe, 17 Nov 2026): home-dashboard/metrics averageTurnAroudTime = -1 (hours from started to released, averaged over analyses finalized today). Depends on the data other suites seeded that day. Lead until the dashboard tile is checked in the UI.",
-   "since": "2026-11-17"
-  },
   "modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: coded calculated values (Ebola and Marburg PCR) > TC-EBOV-02: a calculated-values file loads coded rules that read each call and write an answer to RESULT": {
    "ticket": "ci-env",
    "note": "New in run 355: on the CI stack the imported QA EBOV tests run on 0 specimens (no Plasma there), so every rule row is skipped \"runs on 0 specimens, name one\". Green on testing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -296,11 +276,6 @@
   "all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)": {
    "ticket": "lead",
    "note": "Times out at 540 s on CI since run 358 (develop bd6c7194); passes on testing 7a6d5b11 in 12 s (15 Dec 2026). Read the CI trace before calling it.",
-   "since": "2026-12-15"
-  },
-  "modules|modules|tests/reference-lab-results-fhir-contract.spec.ts|Reference Lab Results — FHIR contract (OGC-802 / 805 / 809) > RLR-FHIR-03 [OGC-809]: the browser-reachable FHIR facade does not serve Task": {
-   "ticket": "lead",
-   "note": "Failed on CI in runs 362 and 369 only; passes on testing 7a6d5b11 (15 Dec 2026). Watch for a pattern before calling it.",
    "since": "2026-12-15"
   },
   "regression-chains|chain-e|tests/chains/chain-e-sample-validation-lifecycle.spec.ts|Chain E — Sample Validation Lifecycle > Step 6 — Patient report contains corrected value, not initial value (CROSS-LINK, ROUND-TRIP)": {
@@ -317,6 +292,11 @@
    "ticket": "OGC-1805",
    "note": "Since run 362 (first run with #5467): Locations import previews over about 1,100 rows answer 504 after 60 s and keep running on the server (OGC-1805, rechecked on testing a362f638, 16 Dec 2026). Also seen 15 Dec: a geographic level named as a type is refused as \"unknown organization type\" without the FR-F7 hint (not filed).",
    "since": "2026-12-15"
+  },
+  "modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-PATHW-03: an empty case cannot be saved as Completed": {
+   "ticket": "lead",
+   "note": "Tripwire (R-45) passes on CI run 375 (develop d8185a64): the empty case was not stored as Completed. On testing d1bb351f (17 Dec 2026) the redesigned case view keeps Findings disabled at Ready for Pathologist, so the case never reaches Release and the tripwire fails for that reason instead. Read the CI trace and check on testing once it carries d8185a64 before flipping.",
+   "since": "2026-12-17"
   }
  },
  "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-01: numeric calc built in the UI persists operand + final-result testIds": {
