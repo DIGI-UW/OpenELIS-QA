@@ -643,9 +643,9 @@ test.describe('Suite AC — Merge Patient', () => {
   // So there is no TC-MP-08 for the filter-ON state yet, on purpose. It gets
   // written against the real control on the day there is one.
   //
-  // ORDER ENTRY IS SETTLED AND IS NOT PART OF THIS. Casey: "Order entry should
-  // not block a merged patient." TC-MP-06 is therefore ordinary green coverage
-  // of allow-plus-disclose, not a tripwire. One question that only the real
+  // ORDER ENTRY IS SETTLED AND IS NOT PART OF THIS. Ruling R-55 (16 Dec 2026):
+  // Enter Order lists only the kept record of a merged pair. TC-MP-06 is
+  // ordinary green coverage of that, not a tripwire. One question that only the real
   // filter can answer: if merged records are hidden from search results by
   // default, how does a user reach one in order entry — through the filter, or
   // not at all? Noted, not guessed at.
@@ -693,64 +693,33 @@ test.describe('Suite AC — Merge Patient', () => {
     ).not.toContain(pair.ids[1]);
   });
 
-  test('TC-MP-06: Order entry accepts a merged-away patient, and discloses the merge', async ({ page }) => {
-    // BY DESIGN. Casey, 2026-09-09: "Order entry should not block a merged
-    // patient." So this is NOT a guard that is missing — it is intended
-    // behaviour, and this case is ordinary green coverage that locks it in.
+  test('TC-MP-06: Enter Order offers only the kept record of a merged pair (R-55)', async ({ page }) => {
+    // Ruling R-55 (Casey, 16 Dec 2026): Enter Order's patient search lists only the kept record;
+    // the merged-away record is not offered. This replaces the 9 Sep 2026 allow-and-disclose call,
+    // which was made for the retired Add Order (/SamplePatientEntry, #5457 OGC-1239).
     //
-    // It replaces a test.fail()-marked case that asserted the opposite. I had
-    // read "the merge is advisory in order entry" as a safety gap on the
-    // reasoning that a requisition against a consolidated record is how a
-    // result ends up on a dead patient. That reasoning was mine, not the
-    // product's, and it was wrong about the intent. What the product does is
-    // disclose and allow, which is a legitimate choice: the record still
-    // exists, someone may have a sample in hand labelled with it, and blocking
-    // at the counter would strand that work.
-    //
-    // So what is worth protecting here is the DISCLOSURE, not a block. If a
-    // future change quietly drops the banner while still allowing the order,
-    // this case goes red — which is the actual risk now that allowing is
-    // settled.
+    // Search by the pair's shared subject number ("Patient Id"), which finds exactly this pair, not
+    // by last name (every run's seeds share it). The survivor must be listed first, so an empty
+    // result (a broken search) cannot pass for "the merged record is hidden".
     const pair = await seedMergedPair(page, 'ORD');
 
-    // Ported 15 Dec 2026 from the retired Add Order (/SamplePatientEntry, #5457 OGC-1239) to the
-    // patient search on Enter Order. Search by the pair's shared subject number ("Patient Id"),
-    // which finds exactly this pair, not by last name (every run's seeds share it).
     await page.goto(`${BASE}/order/clinical/enter`, { waitUntil: 'domcontentloaded' });
     const box = page.locator('#order-patient-search-patientId');
     await expect(box).toBeVisible({ timeout: 60_000 });
     await box.fill(pair.subjectNumber);
     await page.locator('#order-patient-search-local_search').click();
 
-    // The merged-away record must still be offered: that is the point.
-    const mergedRow = page.locator(`[data-cy="patient-result-row-${pair.ids[1]}"]`);
+    const keptRow = page.locator(`[data-cy="patient-result-row-${pair.ids[0]}"]`);
     await expect(
-      mergedRow,
-      `order entry must still offer merged-away record ${pair.ids[1]} (url=${page.url()})`
+      keptRow,
+      `Enter Order must list the kept record ${pair.ids[0]} (url=${page.url()})`
     ).toBeAttached({ timeout: 30_000 });
-    await mergedRow.locator('label').first().click();
-
-    // Disclosure is the requirement. It must say the record was merged AND
-    // point at where the active records now live, which is the surviving
-    // record's identifier: a bare "this was merged" would leave the user
-    // nowhere to go.
-    const shell = page.locator('body');
     await expect(
-      shell,
-      'selecting a merged record in order entry must disclose that it was merged'
-    ).toContainText(/this patient record was merged/i, { timeout: 15_000 });
-    await expect(
-      shell,
-      `the disclosure must name where the active records are kept (${pair.nationalId})`
-    ).toContainText(pair.nationalId);
+      page.locator(`[data-cy="patient-result-row-${pair.ids[1]}"]`),
+      `Enter Order must not offer merged-away record ${pair.ids[1]} (R-55)`
+    ).toHaveCount(0);
 
-    // And it must not block: the patient is on the order.
-    await expect(
-      page.getByRole('link', { name: 'Select or create the patient' }),
-      'order entry must take a merged patient onto the order',
-    ).toHaveCount(0, { timeout: 15_000 });
-
-    console.log(`TC-MP-06: order entry accepted merged record ${pair.ids[1]} and disclosed the merge to ${pair.nationalId}`);
+    console.log(`TC-MP-06: Enter Order listed kept record ${pair.ids[0]} and not merged record ${pair.ids[1]}`);
   });
 
   // ---------------------------------------------------------------------------

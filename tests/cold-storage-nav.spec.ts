@@ -18,8 +18,8 @@ test.describe('Cold Storage sidebar deep links', () => {
   });
 
   test('TC-CSN-01: ?tab=1..4 opens the matching tab', async ({ page }) => {
-    // FLIP-WHEN-FIXED (R67). Observed 2026-09-27: every ?tab= value shows the Dashboard.
-    test.fail();
+    // Guard since #5462 (16 Dec 2026, Freezer Monitoring follows ?tab=). Observed 2026-09-27
+    // (R67): every ?tab= value showed the Dashboard. Passes on testing d1bb351f and CI run 375.
     for (let i = 1; i < TABS.length; i++) {
       await page.goto(`${BASE}/FreezerMonitoring?tab=${i}`, { waitUntil: 'domcontentloaded' });
       await expect(page.getByRole('tab', { name: TABS[i], exact: true }), `?tab=${i}`).toHaveAttribute('aria-selected', 'true', { timeout: 10_000 });

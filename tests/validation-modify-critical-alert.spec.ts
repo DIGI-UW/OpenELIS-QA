@@ -22,6 +22,10 @@ import {
   activateViaRest,
   placeLegacySerumOrder,
 } from '../legacy-order-helper';
+import { signIfAsked } from '../helpers/esign';
+
+const USER = process.env.OE_USER ?? 'admin';
+const PASS = process.env.OE_PASS ?? '';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -58,6 +62,7 @@ async function enterAtResults(page: Page, accession: string, value: string) {
   const ack = page.getByRole('button', { name: 'Acknowledge and save' });
   await ack.waitFor({ timeout: 5_000 }).catch(() => undefined);
   if (await ack.count()) await ack.click();
+  await signIfAsked(page, USER, PASS);
   expect((await saved).status(), `result saved for ${accession}`).toBe(200);
 }
 
@@ -103,7 +108,8 @@ test('TC-VMCA-02: a value changed into the critical range by Validation Modify c
   const ack = page.getByRole('button', { name: /Acknowledge/i });
   await ack.first().waitFor({ timeout: 10_000 }).catch(() => undefined);
   if (await ack.count()) await ack.first().click();
+  await signIfAsked(page, USER, PASS);
   expect((await modify).status(), 'the modification saves').toBe(200);
-  test.fail(true, 'OGC-1743: Validation Modify records no CRITICAL_RESULT alert');
+  // Guard since OGC-1743 was fixed (#5537, 15 Dec 2026); flipped on CI run 375.
   await expect.poll(async () => (await alertsFor(page, orderA)).length, { timeout: 30_000, message: 'CRITICAL_RESULT alert for the modified value' }).toBeGreaterThan(0);
 });
