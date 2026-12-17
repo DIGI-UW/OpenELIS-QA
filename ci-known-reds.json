@@ -298,16 +298,6 @@
    "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026. Rechecked on testing 8 Dec 2026: still lists DEV01260000000000314 twice, so R49 holds there; it passed on the CI stack in run 355 (fewer orders).",
    "since": "2026-11-17"
   },
-  "modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)": {
-   "ticket": "harness",
-   "note": "Intermittent on the CI stack since run 216; passed in run 355 and on testing (8 Dec). Kept until it is green for a week. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-11-17"
-  },
-  "modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)": {
-   "ticket": "lead",
-   "note": "develop-stack run 44049333844 (develop 82f5bebe, 17 Nov 2026): home-dashboard/metrics averageTurnAroudTime = -1 (hours from started to released, averaged over analyses finalized today). Depends on the data other suites seeded that day. Lead until the dashboard tile is checked in the UI.",
-   "since": "2026-11-17"
-  },
   "modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: coded calculated values (Ebola and Marburg PCR) > TC-EBOV-02: a calculated-values file loads coded rules that read each call and write an answer to RESULT": {
    "ticket": "ci-env",
    "note": "New in run 355: on the CI stack the imported QA EBOV tests run on 0 specimens (no Plasma there), so every rule row is skipped \"runs on 0 specimens, name one\". Green on testing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -326,11 +316,6 @@
   "modules|modules|tests/patient-management.spec.ts|Suite AC — Merge Patient > TC-MP-06: Order entry accepts a merged-away patient, and discloses the merge": {
    "ticket": "question",
    "note": "Enter Order's patient search no longer offers a merged-away record: a search by the pair's shared subject number lists only the surviving record (testing 7a6d5b11, 15 Dec 2026). Legacy Add Order offered it with a merge disclosure, which Casey ruled 9 Sep 2026 is the requirement (allow and disclose). Case ported to Enter Order; it waits on Casey: keep hiding (rewrite the case to expect the survivor only) or restore the disclosure.",
-   "since": "2026-12-15"
-  },
-  "modules|modules|tests/reference-lab-results-fhir-contract.spec.ts|Reference Lab Results — FHIR contract (OGC-802 / 805 / 809) > RLR-FHIR-03 [OGC-809]: the browser-reachable FHIR facade does not serve Task": {
-   "ticket": "lead",
-   "note": "Failed on CI in runs 362 and 369 only; passes on testing 7a6d5b11 (15 Dec 2026). Watch for a pattern before calling it.",
    "since": "2026-12-15"
   },
   "regression-chains|chain-e|tests/chains/chain-e-sample-validation-lifecycle.spec.ts|Chain E — Sample Validation Lifecycle > Step 6 — Patient report contains corrected value, not initial value (CROSS-LINK, ROUND-TRIP)": {
