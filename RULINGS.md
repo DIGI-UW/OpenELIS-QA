@@ -65,6 +65,7 @@ to contradict a row, ask Casey which stands; do not pick one yourself.
 | R-53 | WHONET and GLASS export of a "Not tested" agent (OGC-1790) | Exported with no result (blank cell, which WHONET reads as not tested); the reason is not exported. It never counts as tested in GLASS or any aggregate. The reason stays in OpenELIS for audit. | 2026-12-09 |
 | R-54 | Changing a "Not tested" agent after validation (OGC-1790) | Only through Repeat or Retest (a new attempt), never by editing the validated run, as for every other validated AST correction. Depends on the v3 case page being able to report a repeat (OGC-1755). | 2026-12-09 |
 | R-55 | Merged-away patients in Enter Order's patient search (TC-MP-06) | Enter Order lists only the kept (surviving) record; the merged-away record is not offered. Replaces the 9 Sep 2026 allow-and-disclose call for the retired Add Order. | 2026-12-16 |
+| R-56 | GeneXpert HIV-1 VL call from the main line (OGC-1793) | A quantified number sent with an empty call sets the call to DETECTED. A below or above range result (<40, >1E7) keeps the DETECTED the instrument sends; <40 is detected below the quantifiable range, never Not detected. A number never becomes Not detected (NOT DETECTED comes from the instrument, with no number). The call comes from the main line only, never the HIV-1 probe line. | 2026-12-18 |
 
 ## Release calls
 
