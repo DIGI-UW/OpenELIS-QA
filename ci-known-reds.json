@@ -173,11 +173,6 @@
    "note": "reflex save 500 and calculation save 400, both on OGC-730",
    "since": "2026-10-15"
   },
-  "modules|modules|tests/reports-openpdf.spec.ts|Printed Reports Configuration: paper size and page numbers > TC-RPTPDF-50 Letter with page numbers: the reports follow the setting, then the saved settings come back": {
-   "ticket": "lead",
-   "note": "Rewritten for the V1 patient report (16 Dec 2026); on testing a362f638 everything passes except the last check: with reportPaperSize=Letter the patient report still prints A4 (595x842), while the Activity Report follows Letter. Not yet confirmed in the UI.",
-   "since": "2026-12-16"
-  },
   "modules|modules|tests/reports-output-correctness.spec.ts|Routine Reports: output matches the request > TC-RPTOUT-04: Activity report by test type returns a PDF": {
    "ticket": "OGC-1446",
    "note": "Activity Report by Test 500 (item 1)",
@@ -281,11 +276,6 @@
   "regression-chains|chain-e|tests/chains/chain-e-sample-validation-lifecycle.spec.ts|Chain E — Sample Validation Lifecycle > Step 6 — Patient report contains corrected value, not initial value (CROSS-LINK, ROUND-TRIP)": {
    "ticket": "lead",
    "note": "New on CI since run 358 (develop bd6c7194). Not reproducible on testing: chain E stops at step 1 there (Glucose held for QC). Read the CI trace before calling it.",
-   "since": "2026-12-15"
-  },
-  "modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through the order flow and linked to the cycle": {
-   "ticket": "lead",
-   "note": "Ported to the order flow 15 Dec 2026 (Receive panel opens Enter Order since #5457). On testing 7a6d5b11 the EQA order save answers 500 \"Unparseable date: \\\"12/29/2026\\\"\": Enter Order sends the cycle deadline as eqaDeadline in MM/dd (eqaCyclePreset.js formats it with the date locale) and the server parses dd/MM. UI, network and code; OGC-1239 comment 39588; a ticket waits on Casey.",
    "since": "2026-12-15"
   },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-29: malformed files are refused with a reason, never a 500 (FR-F7)": {
