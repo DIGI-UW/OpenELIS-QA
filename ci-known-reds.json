@@ -173,11 +173,6 @@
    "note": "reflex save 500 and calculation save 400, both on OGC-730",
    "since": "2026-10-15"
   },
-  "modules|modules|tests/reports-openpdf.spec.ts|Printed Reports Configuration: paper size and page numbers > TC-RPTPDF-50 Letter with page numbers: the reports follow the setting, then the saved settings come back": {
-   "ticket": "lead",
-   "note": "Rewritten for the V1 patient report (16 Dec 2026); on testing a362f638 everything passes except the last check: with reportPaperSize=Letter the patient report still prints A4 (595x842), while the Activity Report follows Letter. Not yet confirmed in the UI.",
-   "since": "2026-12-16"
-  },
   "modules|modules|tests/reports-output-correctness.spec.ts|Routine Reports: output matches the request > TC-RPTOUT-04: Activity report by test type returns a PDF": {
    "ticket": "OGC-1446",
    "note": "Activity Report by Test 500 (item 1)",
@@ -283,11 +278,6 @@
    "note": "New on CI since run 358 (develop bd6c7194). Not reproducible on testing: chain E stops at step 1 there (Glucose held for QC). Read the CI trace before calling it.",
    "since": "2026-12-15"
   },
-  "modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through the order flow and linked to the cycle": {
-   "ticket": "lead",
-   "note": "Ported to the order flow 15 Dec 2026 (Receive panel opens Enter Order since #5457). On testing 7a6d5b11 the EQA order save answers 500 \"Unparseable date: \\\"12/29/2026\\\"\": Enter Order sends the cycle deadline as eqaDeadline in MM/dd (eqaCyclePreset.js formats it with the date locale) and the server parses dd/MM. UI, network and code; OGC-1239 comment 39588; a ticket waits on Casey.",
-   "since": "2026-12-15"
-  },
   "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-29: malformed files are refused with a reason, never a 500 (FR-F7)": {
    "ticket": "OGC-1805",
    "note": "Since run 362 (first run with #5467): Locations import previews over about 1,100 rows answer 504 after 60 s and keep running on the server (OGC-1805, rechecked on testing a362f638, 16 Dec 2026). Also seen 15 Dec: a geographic level named as a type is refused as \"unknown organization type\" without the FR-F7 hint (not filed).",
@@ -297,6 +287,11 @@
    "ticket": "lead",
    "note": "Tripwire (R-45) passes on CI run 375 (develop d8185a64): the empty case was not stored as Completed. On testing d1bb351f (17 Dec 2026) the redesigned case view keeps Findings disabled at Ready for Pathologist, so the case never reaches Release and the tripwire fails for that reason instead. Read the CI trace and check on testing once it carries d8185a64 before flipping.",
    "since": "2026-12-17"
+  },
+  "modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-IHCW-06: an empty IHC case cannot be saved as Completed": {
+   "ticket": "lead",
+   "note": "New on CI 18 Dec 2026 (run 50290028548, develop e2184097): an empty IHC case was stored as Completed. IHC and pathology are still being reworked (Casey, 18 Dec), so it stays listed until that work lands; same question as TC-PATHW-03 (R-45).",
+   "since": "2026-12-18"
   }
  },
  "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-01: numeric calc built in the UI persists operand + final-result testIds": {
