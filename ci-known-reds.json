@@ -287,11 +287,6 @@
    "ticket": "lead",
    "note": "Tripwire (R-45) passes on CI run 375 (develop d8185a64): the empty case was not stored as Completed. On testing d1bb351f (17 Dec 2026) the redesigned case view keeps Findings disabled at Ready for Pathologist, so the case never reaches Release and the tripwire fails for that reason instead. Read the CI trace and check on testing once it carries d8185a64 before flipping.",
    "since": "2026-12-17"
-  },
-  "modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-IHCW-06: an empty IHC case cannot be saved as Completed": {
-   "ticket": "lead",
-   "note": "New on CI 18 Dec 2026 (run 50290028548, develop e2184097): an empty IHC case was stored as Completed. IHC and pathology are still being reworked (Casey, 18 Dec), so it stays listed until that work lands; same question as TC-PATHW-03 (R-45).",
-   "since": "2026-12-18"
   }
  },
  "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-01: numeric calc built in the UI persists operand + final-result testIds": {
