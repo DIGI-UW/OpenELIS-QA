@@ -1,25 +1,25 @@
-# develop-stack: develop `2d2dc695`
+# develop-stack: develop `39dc7100`
 
-feat(order): record coded clinical findings on an order (OGC-1686) (#5676)
+fix(analyzers): let a mapping be saved when another row's test has no place for a call (OGC-1746) (#5695)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51068688022 · TZ UTC · 2026-12-22T15:28:53.752Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51164216741 · TZ UTC · 2026-12-22T22:42:25.570Z
 
 **NO NEW FAILURES**: 39 failing = 39 known + 0 new; 13 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 358 | 4 | 0 | 0 | 37 | 0 |
+| all-tc | 358 | 4 | 0 | 0 | 38 | 0 |
 | census | 124 | 0 | 0 | 0 | 2 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 6 | 0 | 0 | 0 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
-| e2e | 18 | 0 | 0 | 0 | 5 | 0 |
+| e2e | 18 | 0 | 0 | 0 | 4 | 0 |
 | envseed | 3 | 0 | 0 | 0 | 0 | 0 |
 | eqa | 3 | 0 | 0 | 0 | 0 | 0 |
-| guards | 19 | 0 | 0 | 0 | 4 | 0 |
+| guards | 19 | 0 | 0 | 0 | 3 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1351 | 26 | 0 | 13 | 115 | 8 |
+| modules | 1351 | 26 | 0 | 13 | 112 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -41,13 +41,13 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51068688022 · TZ UTC �
 
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 481 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 236 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 225 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 467 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 237 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 227 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
 - 135 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 87 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 65 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
 - 65 s `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order`
-- 61 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
+- 62 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
 - 57 s `modules|modules|tests/order-entry-state.spec.ts|Order entry — state reset and lab number lifecycle (TC-OE) > TC-OE-05: nothing must be posted while the form sits untouched`
 
 ## Known reds now passing (remove from ci-known-reds.json, check the ticket) (13)
