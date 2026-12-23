@@ -1,14 +1,14 @@
-# develop-stack: develop `62abf7dc`
+# develop-stack: develop `fb2b5fa9`
 
-feat(analyzers): pin Analyzer Bridge 3.8.1 and bring the profile editor in step with its contract (OGC-1817) (#5699)
+fix(compliance): list an order's tests in lab unit, panel and test order (OGC-1794) (#5704)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51213636616 · TZ UTC · 2026-12-23T03:10:29.732Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51291761799 · TZ Pacific/Port_Moresby · 2026-12-23T10:45:01.890Z
 
 **1 NEW FAILURE(S)**: 39 failing = 38 known + 1 new; 15 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 358 | 4 | 0 | 0 | 39 | 0 |
+| all-tc | 358 | 4 | 0 | 0 | 37 | 0 |
 | census | 124 | 0 | 0 | 0 | 2 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 6 | 0 | 0 | 0 | 3 | 0 |
@@ -16,10 +16,10 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51213636616 · TZ UTC �
 | e2e | 18 | 0 | 0 | 0 | 4 | 0 |
 | envseed | 3 | 0 | 0 | 0 | 0 | 0 |
 | eqa | 3 | 0 | 0 | 0 | 0 | 0 |
-| guards | 19 | 0 | 0 | 0 | 3 | 0 |
+| guards | 19 | 0 | 0 | 0 | 4 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1352 | 26 | 1 | 15 | 116 | 8 |
+| modules | 1352 | 26 | 1 | 15 | 101 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -41,18 +41,18 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51213636616 · TZ UTC �
 
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 479 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 244 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 228 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
-- 138 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 89 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
-- 65 s `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order`
-- 63 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
-- 57 s `modules|modules|tests/order-entry-state.spec.ts|Order entry — state reset and lab number lifecycle (TC-OE) > TC-OE-05: nothing must be posted while the form sits untouched`
+- 441 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 219 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 206 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 126 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 94 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 64 s `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order`
+- 64 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
+- 56 s `modules|modules|tests/order-entry-state.spec.ts|Order entry — state reset and lab number lifecycle (TC-OE) > TC-OE-05: nothing must be posted while the form sits untouched`
 
 ## New failures (1)
 
-- `modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)`
+- `modules|modules|tests/ranges-discover.spec.ts|audit editor sections`
 
 ## Known reds now passing (remove from ci-known-reds.json, check the ticket) (15)
 
