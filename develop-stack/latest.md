@@ -1,25 +1,25 @@
-# develop-stack: develop `df4127c2`
+# develop-stack: develop `acac1ee1`
 
-fix(notifications): one ready notice per order, after its last test is released (OGC-1506) (#5754)
+feat(test-catalog): alert rules are turned off, never deleted (OGC-1506) (#5764)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51698363221 · TZ UTC · 2026-12-25T03:12:52.597Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51765779335 · TZ UTC · 2026-12-25T11:44:11.690Z
 
 **2 NEW FAILURE(S)**: 39 failing = 37 known + 2 new; 16 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 358 | 4 | 0 | 0 | 38 | 0 |
-| census | 124 | 0 | 0 | 0 | 2 | 0 |
+| all-tc | 357 | 5 | 1 | 0 | 34 | 0 |
+| census | 124 | 0 | 0 | 0 | 3 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 6 | 0 | 0 | 0 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
-| e2e | 18 | 0 | 0 | 0 | 4 | 0 |
+| e2e | 18 | 0 | 0 | 0 | 3 | 0 |
 | envseed | 3 | 0 | 0 | 0 | 0 | 0 |
 | eqa | 3 | 0 | 0 | 0 | 0 | 0 |
 | guards | 19 | 0 | 0 | 0 | 3 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1354 | 26 | 2 | 16 | 121 | 8 |
+| modules | 1355 | 25 | 1 | 16 | 104 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -41,19 +41,19 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51698363221 · TZ UTC �
 
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 491 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 251 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 234 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
-- 141 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 91 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
-- 66 s `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order`
+- 456 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 227 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 213 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 129 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 89 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 64 s `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order`
 - 62 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
-- 60 s `modules|modules|tests/ogc-1515-part3.spec.ts|OGC-1515 part 3: searchable lists (#4929) > TC-1515-24 Study export: every offered study exports with each date type; an empty trends export answers 200`
+- 56 s `modules|modules|tests/order-entry-state.spec.ts|Order entry — state reset and lab number lifecycle (TC-OE) > TC-OE-05: nothing must be posted while the form sits untouched`
 
 ## New failures (2)
 
-- `modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)`
 - `modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: the calls calculate RESULT at result entry > TC-EBOV-04: Ebola Not detected with IC Detected gives Not detected; Marburg and IC both Not detected give Invalid, retest`
+- `all-tc|test-catalog|test-catalog-chaos-rules.spec.ts|Test Catalog chaos: Alerts (TC-CX-AL) > TC-CX-AL-01: lifecycle: create a rule, rename it, disable it, enable it, delete it; each step reads back`
 
 ## Known reds now passing (remove from ci-known-reds.json, check the ticket) (16)
 
