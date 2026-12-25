@@ -1,31 +1,31 @@
-# develop-stack: develop `acac1ee1`
+# develop-stack: develop `244c8ea0`
 
-feat(test-catalog): alert rules are turned off, never deleted (OGC-1506) (#5764)
+fix(qc): show QC dashboard dates in the site's date format (#5727) (#5733)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51765779335 · TZ UTC · 2026-12-25T11:44:11.690Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51827661285 · TZ UTC · 2026-12-25T20:42:24.774Z
 
 **2 NEW FAILURE(S)**: 39 failing = 37 known + 2 new; 16 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 357 | 5 | 1 | 0 | 34 | 0 |
-| census | 124 | 0 | 0 | 0 | 3 | 0 |
+| all-tc | 357 | 5 | 1 | 0 | 36 | 0 |
+| census | 124 | 0 | 0 | 0 | 2 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 6 | 0 | 0 | 0 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
-| e2e | 18 | 0 | 0 | 0 | 3 | 0 |
+| e2e | 18 | 0 | 0 | 0 | 6 | 0 |
 | envseed | 3 | 0 | 0 | 0 | 0 | 0 |
 | eqa | 3 | 0 | 0 | 0 | 0 | 0 |
-| guards | 19 | 0 | 0 | 0 | 3 | 0 |
+| guards | 19 | 0 | 0 | 0 | 4 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1355 | 25 | 1 | 16 | 104 | 8 |
+| modules | 1355 | 25 | 1 | 16 | 101 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
 | personas-admin | 16 | 0 | 0 | 0 | 0 | 0 |
 | personas-roles | 16 | 0 | 0 | 0 | 1 | 0 |
-| pr3987 | 10 | 0 | 0 | 0 | 1 | 0 |
+| pr3987 | 10 | 0 | 0 | 0 | 0 | 0 |
 | preflight | 4 | 0 | 0 | 0 | 0 | 0 |
 | probe-combo | 3 | 0 | 0 | 0 | 0 | 0 |
 | rbac | 57 | 0 | 0 | 0 | 4 | 0 |
@@ -39,15 +39,15 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/51765779335 · TZ UTC �
 
 ## Slowest tests
 
-- 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-10: deactivating a lab unit that still holds an assigned test asks first (OGC-189 deactivation flow)`
-- 456 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 227 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 213 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
-- 129 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 89 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 540 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
+- 443 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 220 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 207 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 128 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 65 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
 - 64 s `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order`
-- 62 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
+- 64 s `all-tc|test-catalog|tests/calculated-results-bounded.spec.ts|Calculated results run on the bounded evaluator (#4852) > TC-CALCB-01 a whole-number result is stored with no trailing .0`
 - 56 s `modules|modules|tests/order-entry-state.spec.ts|Order entry — state reset and lab number lifecycle (TC-OE) > TC-OE-05: nothing must be posted while the form sits untouched`
 
 ## New failures (2)
