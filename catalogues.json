@@ -32,6 +32,11 @@
       "note": "Deep-interaction companion to test-catalog-mgmt.md."
     },
     {
+      "file": "release-3.4-feature-cases.md",
+      "area": "Release 3.4 new features (alerts and notices, Save all, phrases, clinical findings, reflex refusals)",
+      "note": "Written 30 Dec 2026 at the check-in of develop 22 to 30 Dec."
+    },
+    {
       "file": "label-presets.md",
       "area": "Label Preset Management",
       "note": "Feature suite, route /MasterListsPage/labelPresets."
