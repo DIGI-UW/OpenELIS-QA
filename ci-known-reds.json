@@ -33,71 +33,6 @@
    "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
    "since": "2026-10-15"
   },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-admin: Admin landing has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-alerts: Alerts has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-enter-order: Enter Order (v4) has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-eqa-my-cycles: EQA My Cycles has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-home: Home dashboard has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-inventory: Inventory Management has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-locations: Locations & Organizations has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-case: Pathology case view has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-dashboard: Pathology dashboard has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-patient: Patient Management has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-results: Results Entry has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-storage: Storage Management has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
-  "modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-validation: Validation has no new serious or critical WCAG violations": {
-   "ticket": "OGC-1782",
-   "note": "Filed on Casey's call (7 Dec): the header bell's visible badge count is not in its accessible name (axe label-content-name-mismatch on #notification-Icon). Red on the CI stack, where the badge shows. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-10-15"
-  },
   "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-02: dictionary/relational calc built in the UI persists testId + dictionary value": {
    "ticket": "OGC-730",
    "note": "reflex save 500 and calculation save 400, both on OGC-730",
@@ -258,11 +193,6 @@
    "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026. Rechecked on testing 8 Dec 2026: still lists DEV01260000000000314 twice, so R49 holds there; it passed on the CI stack in run 355 (fewer orders).",
    "since": "2026-11-17"
   },
-  "modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: coded calculated values (Ebola and Marburg PCR) > TC-EBOV-02: a calculated-values file loads coded rules that read each call and write an answer to RESULT": {
-   "ticket": "ci-env",
-   "note": "New in run 355: on the CI stack the imported QA EBOV tests run on 0 specimens (no Plasma there), so every rule row is skipped \"runs on 0 specimens, name one\". Green on testing. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
-   "since": "2026-12-08"
-  },
   "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 5 — NCE list contains accession (CROSS-LINK, BUG-29 Symptom A)": {
    "ticket": "OGC-515",
    "note": "Reached once step 3 rejects for real: the rejection creates no NCE record (BUG-29 Symptom A), seen on testing 8 Dec. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
@@ -278,20 +208,10 @@
    "note": "New on CI since run 358 (develop bd6c7194). Not reproducible on testing: chain E stops at step 1 there (Glucose held for QC). Read the CI trace before calling it.",
    "since": "2026-12-15"
   },
-  "modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-29: malformed files are refused with a reason, never a 500 (FR-F7)": {
-   "ticket": "OGC-1805",
-   "note": "Since run 362 (first run with #5467): Locations import previews over about 1,100 rows answer 504 after 60 s and keep running on the server (OGC-1805, rechecked on testing a362f638, 16 Dec 2026). Also seen 15 Dec: a geographic level named as a type is refused as \"unknown organization type\" without the FR-F7 hint (not filed).",
-   "since": "2026-12-15"
-  },
   "modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-PATHW-03: an empty case cannot be saved as Completed": {
    "ticket": "lead",
    "note": "Tripwire (R-45) passes on CI run 375 (develop d8185a64): the empty case was not stored as Completed. On testing d1bb351f (17 Dec 2026) the redesigned case view keeps Findings disabled at Ready for Pathologist, so the case never reaches Release and the tripwire fails for that reason instead. Read the CI trace and check on testing once it carries d8185a64 before flipping.",
    "since": "2026-12-17"
-  },
-  "modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-IHCW-06: an empty IHC case cannot be saved as Completed": {
-   "ticket": "lead",
-   "note": "New on CI 18 Dec 2026 (run 50290028548, develop e2184097): an empty IHC case was stored as Completed. IHC and pathology are still being reworked (Casey, 18 Dec), so it stays listed until that work lands; same question as TC-PATHW-03 (R-45).",
-   "since": "2026-12-18"
   }
  },
  "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-01: numeric calc built in the UI persists operand + final-result testIds": {
