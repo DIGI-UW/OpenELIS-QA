@@ -109,7 +109,7 @@ Rulings respected (not cases): copy configuration **replaces** (2026-09-23). Cle
 
 | ID | Case | Expected |
 | --- | --- | --- |
-| TC-CX-AL-01 | Lifecycle: create, rename, disable, enable, delete, delete again | Each step reads back; second delete 404 |
+| TC-CX-AL-01 | Lifecycle: create, rename, disable, enable; delete is refused | Each step reads back; delete answers 405 and the rule stays (alert rules are turned off, never deleted, #5764) |
 | TC-CX-AL-02 | API: phone 21, name 101, e-mail 101, role id "abc" and 999999 | 4xx, never 500 |
 | TC-CX-AL-03 | Lifecycle: rule scoped to a component, component removed, switch the rule off | 200 |
 | TC-CX-AL-04 | Two editors: B switches a rule off, A renames from its old page | A refused, or the rule stays off |

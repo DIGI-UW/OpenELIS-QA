@@ -127,7 +127,7 @@ const rule = (over: Record<string, unknown> = {}) => ({
 const rulesOf = async (page: Page, id: string) => (await apiGet<any[]>(page, AL(id))).json ?? [];
 
 test.describe('Test Catalog chaos: Alerts (TC-CX-AL)', () => {
-  test('TC-CX-AL-01: lifecycle: create a rule, rename it, disable it, enable it, delete it; each step reads back', async ({ page }) => {
+  test('TC-CX-AL-01: lifecycle: create a rule, rename it, disable it, enable it, each step reads back; a rule is never deleted', async ({ page }) => {
     const t = await seedTest(page, 'AL1');
     const c = await apiWrite<any>(page, 'POST', AL(t.id), rule());
     expect(c.status, c.text.slice(0, 160)).toBe(201);
@@ -138,9 +138,9 @@ test.describe('Test Catalog chaos: Alerts (TC-CX-AL)', () => {
     expect((await rulesOf(page, t.id)).find((r: any) => r.id === id)?.enabled, 'disabled').toBe(false);
     expect((await apiWrite(page, 'PUT', `${AL(t.id)}/${id}`, rule({ name: `QA CX renamed ${RUN}`, enabled: true }))).status).toBe(200);
     expect((await rulesOf(page, t.id)).find((r: any) => r.id === id)?.enabled, 'enabled').toBe(true);
-    expect((await apiWrite(page, 'DELETE', `${AL(t.id)}/${id}`)).status).toBe(204);
-    expect(await rulesOf(page, t.id), 'deleted').toHaveLength(0);
-    expect((await apiWrite(page, 'DELETE', `${AL(t.id)}/${id}`)).status, 'deleting again is a clean 404').toBe(404);
+    // Since #5764 (OGC-1506) alert rules are turned off, never deleted.
+    expect((await apiWrite(page, 'DELETE', `${AL(t.id)}/${id}`)).status, 'delete is refused').toBe(405);
+    expect((await rulesOf(page, t.id)).some((r: any) => r.id === id), 'the rule is still there').toBe(true);
   });
 
   test('TC-CX-AL-02: over-long or malformed recipient fields are 4xx, never 500', async ({ page }) => {

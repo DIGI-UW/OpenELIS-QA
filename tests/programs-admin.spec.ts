@@ -75,7 +75,7 @@ test.describe('Programs admin (TC-PRGW)', () => {
     // Was FLIP-WHEN-FIXED. Observed 2026-09-27: DEV...0090 listed twice; Total Entries
     // counted the duplicate.
     await page.goto(`${BASE}/genericProgram`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('columnheader', { name: /Accession number/i })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('columnheader', { name: /Accession number|Lab number/i })).toBeVisible({ timeout: 20_000 });
     await page.waitForLoadState('networkidle');
     const accessions = (await page.locator('tbody tr').allInnerTexts()).map(t => (t.match(/[A-Z]+\d{10,}/) ?? [''])[0]).filter(Boolean);
     expect(accessions.length, 'Order Programs has rows').toBeGreaterThan(0);
