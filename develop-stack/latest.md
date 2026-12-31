@@ -1,25 +1,25 @@
-# develop-stack: develop `a92d5aa2`
+# develop-stack: develop `2f567d32`
 
-feat(workplan): named QC layouts lay out a batch run (OGC-1200) (#6023)
+feat(runs): a planned duplicate gets its aliquot and its own label (OGC-1200 FR-I3) (#6028)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/52976244476 · TZ UTC · 2026-12-31T16:13:15.927Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/53038844277 · TZ UTC · 2026-12-31T23:09:53.985Z
 
-**49 NEW FAILURE(S)**: 80 failing = 31 known + 49 new; 19 known reds now pass.
+**48 NEW FAILURE(S)**: 79 failing = 31 known + 48 new; 2 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-tc | 168 | 5 | 4 | 0 | 40 | 0 |
+| all-tc | 169 | 4 | 3 | 0 | 40 | 0 |
 | census | 124 | 0 | 0 | 0 | 2 | 0 |
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
-| deep | 7 | 0 | 0 | 1 | 3 | 0 |
+| deep | 7 | 0 | 0 | 0 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
-| e2e | 18 | 0 | 0 | 0 | 4 | 0 |
+| e2e | 18 | 0 | 0 | 0 | 5 | 0 |
 | envseed | 3 | 0 | 0 | 0 | 0 | 0 |
 | eqa | 3 | 0 | 0 | 0 | 0 | 0 |
-| guards | 19 | 0 | 0 | 0 | 4 | 0 |
+| guards | 19 | 0 | 0 | 0 | 5 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1302 | 63 | 42 | 18 | 128 | 8 |
+| modules | 1326 | 63 | 42 | 2 | 112 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -39,39 +39,39 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/52976244476 · TZ UTC �
 
 ## Slowest tests
 
-- 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-03: the session ends while editing basic-info: Save is not shown as saved, nothing is written, and the typing is not thrown away`
 - 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-05: the session ends while editing storage: Save is not shown as saved, nothing is written, and the typing is not thrown away`
+- 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-03: the session ends while editing basic-info: Save is not shown as saved, nothing is written, and the typing is not thrown away`
 - 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-04: the session ends while editing sample-results: Save is not shown as saved, nothing is written, and the typing is not thrown away`
-- 463 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
+- 425 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
 - 296 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
-- 237 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 224 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
-- 141 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 92 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
-- 65 s `modules|modules|tests/inventory-board.spec.ts|Ordering (OGC-438 #4359) > TC-INVB-53: Not ordered after all clears the mark and the item is critical again; it is disabled when nothing selected is on order`
+- 211 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 197 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 127 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
+- 85 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 75 s `modules|modules|tests/result-alerts.spec.ts|Alerts and notices a released result sends (TC-RALERT) > TC-RALERT-07: a patient gets one ready notice, after the last test is released; one with no email is recorded as Skipped`
 
-## New failures (49)
+## New failures (48)
 
 - `modules|modules|tests/cphl-field-report.spec.ts|Results entry Method list (OGC-1614) > TC-CPHL-31: the Method list offers the test's linked active methods, A to Z`
 - `modules|modules|tests/deep-endpoint-testing.spec.ts|Deep GET Endpoint Structure (Phase 31) > TC-DEEP-02: WorkPlanByTest returns form with testTypes`
 - `modules|modules|tests/deep-endpoint-testing.spec.ts|Deep GET Endpoint Structure (Phase 31) > TC-DEEP-03: WorkPlanByPanel returns form with panelTypes`
 - `modules|modules|tests/deep-endpoint-testing.spec.ts|Parameterized GET Tests (Phase 31) > TC-DEEP-12: WorkPlanByTest accepts ?type=Hematology parameter`
 - `modules|modules|tests/deep-endpoint-testing.spec.ts|Parameterized GET Tests (Phase 31) > TC-DEEP-13: WorkPlanByTest accepts ?testTypeID=36 parameter`
-- `modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through the order flow and linked to the cycle`
 - `modules|modules|tests/ogc-1515-searchable-lists.spec.ts|OGC-1515 part 1: searchable lists (#4922) > TC-1515-01 Workplan Test Type: type to search, pick, worklist loads`
 - `modules|modules|tests/ogc-1515-searchable-lists.spec.ts|OGC-1515 part 1: searchable lists (#4922) > TC-1515-02 Workplan Panel Type: type to search, pick, worklist loads`
 - `modules|modules|tests/ogc-1515-searchable-lists.spec.ts|OGC-1515 part 1: searchable lists (#4922) > TC-1515-03 Workplan Unit Type: type to search, pick, worklist loads`
-- `modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: the calls calculate RESULT at result entry > TC-EBOV-04: Ebola Not detected with IC Detected gives Not detected; Marburg and IC both Not detected give Invalid, retest`
-- `modules|modules|tests/order-entry-duplicate-patient.spec.ts|TC-DUPPAT-03 existing patient chosen from the search stays one patient (guard)`
+- `modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: the calls calculate RESULT at result entry > TC-EBOV-06: with the call missing RESULT stays empty and the test stays open; entering the call completes it`
+- `modules|modules|tests/ogc-788-phrase-library.spec.ts|Phrase library (TC-PHR, OGC-788) > TC-PHR-08: Remove local phrases asks for a danger confirmation and removes only the selected phrase`
 - `modules|modules|tests/order-entry-v4-acceptance.spec.ts|OGC-1423 Refer Out from Prepare Samples > TC-OEV4-REF-03 every tube referred: order entry finishes at Prepare Samples and the test leaves the worklist`
-- `modules|modules|tests/patient-management.spec.ts|Suite AC — Merge Patient > TC-MP-04: A merge completes and consolidates the duplicate`
-- `modules|modules|tests/patient-management.spec.ts|Suite AC — Merge Patient > TC-MP-07b: the merge confirmation step lists the patients' identifiers`
 - `modules|modules|tests/performance.spec.ts|Phase 4 — X-DEEP: Performance > TC-X-DEEP-02: Large dropdown renders`
+- `modules|modules|tests/ranges-discover.spec.ts|audit editor sections`
+- `modules|modules|tests/reflex-refusal-and-section-category.spec.ts|TC-FSEC-01: every FHIR Observation names a lab unit this lab has`
+- `modules|modules|tests/reflex-refusal-and-section-category.spec.ts|Reflex rule refusals (TC-RFXV) > TC-RFXV-02: the reflex editor shows the reason a rule was refused`
 - `modules|modules|tests/reports-openpdf.spec.ts|Patient Status Report (PatientResultsPdf) > TC-RPTPDF-02 results, flags, ranges and units print as stored; Complete vs Partial per order`
 - `modules|modules|tests/reports-openpdf.spec.ts|Patient Status Report (PatientResultsPdf) > TC-RPTPDF-03 unvalidated results are not printed; a rejected sample says so`
 - `modules|modules|tests/reports-openpdf.spec.ts|Printed workplans (WorkplanPdf) > TC-RPTPDF-30 Workplan by unit prints the unit and every row the screen listed`
 - `modules|modules|tests/reports-openpdf.spec.ts|Printed Reports Configuration: paper size and page numbers > TC-RPTPDF-50 Letter with page numbers: the reports follow the setting, then the saved settings come back`
-- `modules|modules|tests/shipment-integrity.spec.ts|Sample Shipment integrity > TC-SHIPI-11: the Cancel Referral dialog names the destination and the test`
+- `modules|modules|tests/result-alerts.spec.ts|Alerts and notices a released result sends (TC-RALERT) > TC-RALERT-07: a patient gets one ready notice, after the last test is released; one with no email is recorded as Skipped`
 - `modules|modules|tests/workplan-deep.spec.ts|Suite AJ — Workplan By Panel/Priority Core (TC-WPD) > TC-WPD-01: Workplan By Panel page is reachable`
 - `modules|modules|tests/workplan-deep.spec.ts|Suite AJ — Workplan By Panel/Priority Core (TC-WPD) > TC-WPD-02: Workplan By Panel has panel selector with ≥40 options`
 - `modules|modules|tests/workplan-deep.spec.ts|Suite N-DEEP-EXT — Workplan Deep Extended (TC-WPD-06–10) > TC-WPD-06: WorkPlanByTest has ≥200 test types in dropdown`
@@ -98,31 +98,13 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/52976244476 · TZ UTC �
 - `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-03: the session ends while editing basic-info: Save is not shown as saved, nothing is written, and the typing is not thrown away`
 - `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-04: the session ends while editing sample-results: Save is not shown as saved, nothing is written, and the typing is not thrown away`
 - `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-05: the session ends while editing storage: Save is not shown as saved, nothing is written, and the typing is not thrown away`
-- `all-tc|test-catalog|test-catalog-chaos-rules.spec.ts|Test Catalog chaos: Alerts (TC-CX-AL) > TC-CX-AL-01: lifecycle: create a rule, rename it, disable it, enable it, delete it; each step reads back`
 - `workplan|workplan|tests/workplan-by-unit-crash.spec.ts|TC-WP-UNIT — Workplan By Unit > TC-WP-UNIT-1: every unit in the picker answers without a 5xx`
 - `workplan|workplan|tests/workplan-by-unit-crash.spec.ts|TC-WP-UNIT — Workplan By Unit > TC-WP-UNIT-2: a 5xx on the workplan query must not unmount the app`
 
-## Known reds now passing (remove from ci-known-reds.json, check the ticket) (19)
+## Known reds now passing (remove from ci-known-reds.json, check the ticket) (2)
 
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-home: Home dashboard has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-enter-order: Enter Order (v4) has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-results: Results Entry has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-validation: Validation has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-patient: Patient Management has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-dashboard: Pathology dashboard has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-pathology-case: Pathology case view has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-eqa-my-cycles: EQA My Cycles has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-inventory: Inventory Management has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-storage: Storage Management has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-locations: Locations & Organizations has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-admin: Admin landing has no new serious or critical WCAG violations`
-- `modules|modules|tests/a11y-axe-scan.spec.ts|Accessibility scan, WCAG 2.1 A/AA (TC-AXE) > TC-AXE-alerts: Alerts has no new serious or critical WCAG violations`
-- `modules|modules|tests/locations-organizations.spec.ts|Locations & Organizations (OGC-1363) > TC-LORG-29: malformed files are refused with a reason, never a 500 (FR-F7)`
-- `modules|modules|tests/ogc-1610-coded-calculations.spec.ts|OGC-1610: coded calculated values (Ebola and Marburg PCR) > TC-EBOV-02: a calculated-values file loads coded rules that read each call and write an answer to RESULT`
-- `modules|modules|tests/reflex-testing.spec.ts|Reflex Tests Management (Phase 28) > TC-REFLEX-04b: POST /rest/reflexrule creates a new rule via API`
-- `modules|modules|tests/reflex-testing.spec.ts|Reflex Rule Lifecycle Tests (Phase 28 Extended) > TC-REFLEX-07: Create reflex rule and verify it appears in GET /rest/reflexrules`
-- `modules|modules|tests/reflex-testing.spec.ts|Reflex Rule Lifecycle Tests (Phase 28 Extended) > TC-REFLEX-09: Inactive reflex rule is visible in the list`
-- `deep||test-catalog-mgmt-deep.spec.ts|TC-DEEP-PANEL-ASSIGN: assign test to a panel reads back via REST [ROUND-TRIP]`
+- `modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-IHCW-06: an empty IHC case cannot be saved as Completed`
+- `modules|modules|tests/programs-admin.spec.ts|Programs admin (TC-PRGW) > TC-PRGW-03: Order Programs lists each order once`
 
 ## Known reds by ticket
 
@@ -131,6 +113,6 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/52976244476 · TZ UTC �
 - harness: 5
 - lead: 3
 - OGC-1782: 1
-- R49: 1
+- OGC-1803: 1
 - OGC-1446: 1
 - OGC-515: 1
