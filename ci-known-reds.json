@@ -292,6 +292,11 @@
    "ticket": "lead",
    "note": "New on CI 18 Dec 2026 (run 50290028548, develop e2184097): an empty IHC case was stored as Completed. IHC and pathology are still being reworked (Casey, 18 Dec), so it stays listed until that work lands; same question as TC-PATHW-03 (R-45).",
    "since": "2026-12-18"
+  },
+  "modules|modules|tests/eqa-participant-deep.spec.ts|EQA participant lane, deep (TC-EQAPT) > TC-EQAPT-03: two panel items are received through the order flow and linked to the cycle": {
+   "ticket": "OGC-1803",
+   "note": "Enter Order sends the EQA deadline as MM/dd before the site format has loaded, so the save answers 500 \"Unparseable date\" whenever the suite's 14-day deadline falls after the 12th. It passes when the day is 12 or less (day and month are swapped instead), so a pass does not mean it is fixed: check OGC-1803 first. Rechecked on testing 20c6a709.",
+   "since": "2026-12-30"
   }
  },
  "modules|modules|tests/calculated-values-ui.spec.ts|Calculated Values — UI round-trip (TC-CALC-UI) > TC-CALC-UI-01: numeric calc built in the UI persists operand + final-result testIds": {

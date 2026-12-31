@@ -81,4 +81,4 @@ FLIP-WHEN-FIXED (R42). Skips with a reason when the unit has one page of work. *
 Canary for TC-MP-07b. Stops before executing the merge. **Criterion:** RENDER.
 
 ### TC-MP-07b: The merge confirmation step lists the patients' identifiers
-FLIP-WHEN-FIXED (R40). Today it says "No identifiers recorded". **Criterion:** RENDER.
+GUARD since 30 Dec 2026 (R40). It said "No identifiers recorded". **Criterion:** RENDER.

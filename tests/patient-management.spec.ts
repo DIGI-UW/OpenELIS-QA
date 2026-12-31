@@ -525,21 +525,21 @@ test.describe('Suite AC — Merge Patient', () => {
       shell,
       'the primary-selection step must say what happens to the non-primary record'
     ).toContainText(/marked as merged and inactive/i, { timeout: 15_000 });
-    // The wizard labels each candidate with its SUBJECT NUMBER when it has one,
-    // falling back to the internal patient id when it does not — so asserting
+    // The wizard labels each candidate with its NATIONAL ID (since develop ecd26740, 27 Dec 2026;
+    // it was the subject number before), falling back to the internal patient id when it does not — so asserting
     // `Patient 1: <patientId>` fails on a seeded pair. And because a duplicate
-    // pair shares its subject number, both candidates carry the SAME identifier
+    // pair shares its identifier, both candidates carry the SAME identifier
     // string here; the only thing distinguishing them on screen is the given
     // name. Assert the pair including the name, and see harness 12.23 for why
     // that is also a finding rather than just a test detail.
     await expect(
       shell,
       'the first candidate must be labelled with its identifier and name'
-    ).toContainText(`Patient 1: ${pair.subjectNumber} - Alpha`);
+    ).toContainText(`Patient 1: ${pair.nationalId} - Alpha`);
     await expect(
       shell,
       'the second candidate must be labelled with its identifier and name'
-    ).toContainText(`Patient 2: ${pair.subjectNumber} - Beta`);
+    ).toContainText(`Patient 2: ${pair.nationalId} - Beta`);
     await expect(
       nextStep,
       'Next Step must be disabled until a primary record is chosen'
@@ -755,8 +755,8 @@ test.describe('Suite AC — Merge Patient', () => {
   });
 
   test('TC-MP-07b: the merge confirmation step lists the patients\' identifiers', async ({ page }) => {
-    // FLIP-WHEN-FIXED. Both seeded records carry a National ID and a subject number.
-    test.fail();
+    // GUARD since 2026-12-30 (passes on testing 20c6a709 and in CI since run 414). Was a tripwire.
+    // Both seeded records carry a National ID and a subject number.
     const pair = await seedDuplicatePair(page, 'IDS');
     await openConfirmStep(page, pair);
     const body = page.locator('body');

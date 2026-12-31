@@ -424,7 +424,7 @@ Canary for TC-SHIPI-01..04. Automated: `tests/shipment-integrity.spec.ts`. **Cri
 **Today:** reception form shown; Confirm Reception marks it RECEIVED and the dashboard counts it DELIVERED (R65a). Automated (test.fail). **Criterion:** FUNCTION.
 
 ### TC-SHIPI-04: The Receive view expects exactly the samples in the box
-**Today:** "1 accepted / 2 expected" and a phantom "No matching order" specimen for a 1-sample box (R65b). Automated (test.fail). **Criterion:** RENDER.
+**Fixed** (R65b, seen on testing 30 Dec 2026): was "1 accepted / 2 expected" for a 1-sample box. Automated (guard). **Criterion:** RENDER.
 
 ### TC-SHIPI-05: Sending a box marks each referral in it as sent
 Send a box; each referral's sent date becomes the box send time and its status moves on. **Today:** works for a normal referral (BOX-2026-0004), not for a REJECTED one (R64c). **Criterion:** PERSIST.
@@ -445,7 +445,7 @@ Capacity 1, scan two samples. Observed working 2026-09-27 (1 / 1, second not add
 **Today:** "Q A/1" saves with no message. **Criterion:** FUNCTION.
 
 ### TC-SHIPI-11: Cancel Referral and Mark as Lost dialogs name the referral's destination and test
-**Today:** both fields empty (R73). Reason is required (button disabled until typed): working. **Criterion:** RENDER.
+**Cancel Referral fixed** (R73, seen on testing 30 Dec 2026): both fields were empty. Mark as Lost not rechecked. Reason is required (button disabled until typed): working. **Criterion:** RENDER.
 
 ### TC-SHIPI-12: Import from FHIR brings in an inbound box addressed to this lab
 Covered by TC-SHIPF-00/01 below (simulated external lab, 2026-09-28). **Criterion:** CROSS-LINK.

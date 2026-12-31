@@ -146,6 +146,12 @@ async function enterCall(page: Page, labNo: string, test: string, component: str
     await expect(page.getByRole('dialog').filter({ hasText: 'Critical result' }), 'the dialog names the call').toContainText(`${test}(Plasma) — ${component}: ${answer}`);
     await ack.click();
   }
+  const sign = page.getByRole('button', { name: 'Sign', exact: true });
+  await Promise.race([done.catch(() => null), sign.waitFor({ state: 'visible', timeout: 8000 }).catch(() => null)]);
+  if (await sign.isVisible().catch(() => false)) {
+    await page.getByLabel('Password').fill(process.env.OE_PASS ?? 'adminADMIN!');
+    await sign.click();
+  }
   const r = await done;
   expect(r.status(), `${component} ${answer} saves on ${labNo}`).toBe(200);
   return { critical, body: await r.json().catch(() => null) };
@@ -162,9 +168,12 @@ async function shown(page: Page, labNo: string, test: string): Promise<Record<st
     if (await sel.count()) {
       out[label] = await sel.evaluate((s: HTMLSelectElement) => (s.selectedIndex > 0 ? s.options[s.selectedIndex].text : ''));
     } else {
-      // The Result cell of a saved component: cells are expand, patient, test, method, analyzer, sample, reference range, result.
-      const cells = await r.getByRole('cell').allInnerTexts();
-      out[label] = (cells[7] ?? '').trim();
+      // The Result cell of a saved component, found from its column header: the columns have moved before.
+      const col = await r.evaluate((tr) => {
+        const heads = Array.from(tr.closest('table')?.querySelectorAll('thead th') ?? []);
+        return heads.findIndex((h) => (h.textContent ?? '').trim() === 'Result');
+      });
+      out[label] = col < 0 ? '(no Result column)' : (await r.locator(':scope > td, :scope > th').nth(col).innerText()).trim();
     }
   }
   return out;

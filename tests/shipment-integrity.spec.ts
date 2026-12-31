@@ -94,7 +94,7 @@ test.describe('Sample Shipment integrity', () => {
   });
 
   test('TC-SHIPI-04: the Receive view expects exactly the samples in the box', async ({ page }) => {
-    // FLIP-WHEN-FIXED (R65b). Observed 2026-09-27: "1 accepted / 2 expected" for a 1-sample box.
+    // GUARD since 2026-12-30 (R65b; passes on testing 20c6a709). Was a tripwire. Observed 2026-09-27: "1 accepted / 2 expected" for a 1-sample box.
     await open(page, '/SampleShipment/receive');
     const boxes = await getJson<Box[]>(page, 'shipping-box');
     const box = boxes.find(b => b.state === 'SENT' && b.actualSampleCount > 0);
@@ -106,12 +106,11 @@ test.describe('Sample Shipment integrity', () => {
     const text = await page.locator('main').innerText();
     const expected = Number((text.match(/(\d+)\s*expected/) ?? [])[1] ?? -1);
     expect(expected, 'an expected count is shown').toBeGreaterThan(0);
-    test.fail();
     expect(expected, `${box!.boxId} holds ${box!.actualSampleCount}`).toBe(box!.actualSampleCount);
   });
 
   test('TC-SHIPI-11: the Cancel Referral dialog names the destination and the test', async ({ page }) => {
-    // FLIP-WHEN-FIXED (R73). Observed 2026-09-28: "Destination:" and "Referral Test:" empty.
+    // GUARD since 2026-12-30 (R73; passes on testing 20c6a709 and in CI since run 412). Was a tripwire. Observed 2026-09-28: "Destination:" and "Referral Test:" empty.
     // Opens the dialog and cancels it; nothing is changed.
     await open(page, '/SampleShipment/unassigned');
     const items = await getJson<(Unassigned & { referralTestsAsString?: string })[]>(page, 'unassigned-sample/items');
@@ -124,7 +123,6 @@ test.describe('Sample Shipment integrity', () => {
     await expect(dialog).toContainText(pick!.accessionNumber);
     const text = await dialog.innerText();
     await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
-    test.fail();
     expect(text, 'dialog names the test').toContain(pick!.referralTestsAsString!);
     expect(text, 'dialog names the destination').toContain(pick!.referralTests[0].organizationName);
   });
