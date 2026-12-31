@@ -7,6 +7,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { api, ready } from '../helpers/ci-fixtures';
+import { requiresCommit } from '../helpers/build';
 import { RUN, ok, retireTest, seedRangedTest, type SeededTest } from '../helpers/result-flow';
 
 test.describe('Reflex rule refusals (TC-RFXV)', () => {
@@ -58,29 +59,26 @@ test.describe('Reflex rule refusals (TC-RFXV)', () => {
   });
 
   test('TC-RFXV-02: the reflex editor shows the reason a rule was refused', async ({ page }) => {
-    // FLIP-WHEN-FIXED. Observed 2026-12-30 on testing 20c6a709: every refusal shows
-    // "Duplicate Calculation Name or Error while saving", whatever reason the server gave.
+    // Fixed with OGC-1821 (72b42ca41). Until then every refusal read "Duplicate Calculation Name
+    // or Error while saving". The same change added the search box this case finds its rule with.
+    await requiresCommit('72b42ca41', 'the editor shows the reason the server gives (OGC-1821)');
     await ready(page);
     await ok(page, 'POST', '/reflexrule', rule());
     const id = (await rules(page))[0].id;
     await page.goto('/MasterListsPage/reflex');
-    const names = page.getByRole('textbox', { name: 'Rule Name' });
-    await expect(names.first()).toBeVisible({ timeout: 60_000 });
-    const at = await names.evaluateAll((els, want) => els.findIndex((e) => (e as HTMLInputElement).value === want), ruleName);
-    expect(at, 'the editor lists the rule').toBeGreaterThanOrEqual(0);
-    await names.nth(at).fill('   ');
-    await page.getByText('View Rule').nth(at).click();
+    const search = page.getByRole('searchbox', { name: 'Search reflex rules' });
+    await expect(search).toBeVisible({ timeout: 60_000 });
+    await search.fill(ruleName);
+    const name = page.getByRole('textbox', { name: 'Rule Name' });
+    await expect(name, 'the search leaves only this rule').toHaveCount(1, { timeout: 60_000 });
+    await expect(name).toHaveValue(ruleName);
+    await name.fill('   ');
+    await page.getByText('View Rule').click();
     const answered = page.waitForResponse((r) => r.url().endsWith('/rest/reflexrule') && r.request().method() === 'POST');
-    await page.locator(`#submit_${at}`).click();
+    await page.getByRole('button', { name: 'Submit', exact: true }).click();
     expect((await answered).status()).toBe(400);
-    // The reason itself is asserted in TC-RFXV-01. It cannot be read here: the page never reads the
-    // refusal's body, so response.json() waits for ever. That is the gap this case records.
+    await expect(page.locator('.cds--toast-notification, .cds--inline-notification').first()).toContainText('Give the rule a name');
     expect((await rules(page))[0].id, 'the stored rule keeps its name').toBe(id);
-    const toast = page.locator('.cds--toast-notification, .cds--inline-notification').first();
-    await expect(toast, 'the save answers on screen').toBeVisible();
-    // Everything above must hold; only the wording is the known gap.
-    test.fail();
-    await expect(toast).toContainText('Give the rule a name', { timeout: 5_000 });
   });
 });
 

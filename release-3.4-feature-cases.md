@@ -69,7 +69,7 @@ Enter the addresses in Locations and Organizations. **Expected:** both report ad
 **Expected:** 400 with a message key for a missing name, condition, relation, value or action. **Criterion:** PERSIST.
 
 ### TC-RFXV-02: The reflex editor shows the reason a rule was refused
-**Today:** every refusal shows "Duplicate Calculation Name or Error while saving" (20c6a709). Automated (test.fail). **Criterion:** FUNCTION.
+**Expected:** a blank name answers "Give the rule a name." Fixed with OGC-1821 (72b42ca41); older builds skip the case. **Criterion:** FUNCTION.
 
 ## Lab unit on FHIR Observations (PR 5488). Spec: `tests/reflex-refusal-and-section-category.spec.ts`
 
