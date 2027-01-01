@@ -397,3 +397,11 @@ open "Known reds: remove those that passed in run N" PRs (runs 300 to 340, since
 merged; three `qa/spec-*` branches from August still carry SPEC-DIVERGENCE flags; ST-2b still marks
 OGC-1156 as open while STW-4 records it fixed on 2026-10-08. No Jira read or written.
 
+## 2027-01-01 -- monthly consolidation (state only, no test execution)
+
+Branch `skill/consolidation-2027-01`, which carries the never-pushed 2026-12 entry above. Router re-read
+from bundle `index-xJhMSF4A.js`, logged out: workplan, Add Order and analyzer results legacy paths are
+redirects. Read from the `ci-reports` branch: develop-stack run 431 (develop 89e834d0) has **80 failing,
+31 known and 49 new**; run 426 two days earlier had 7 new. 33 of the 49 are workplan cases. Coverage
+delta in `coverage-gap-analysis.md`; open questions 23 and 24 added. The known-red clean-up PRs noted on
+2026-12-01 are now being handled (3 open). No Jira written.

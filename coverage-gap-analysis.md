@@ -433,6 +433,35 @@ by name (OGC-1169), Label Presets content-fields editor (OGC-1218 group), menu f
 (OGC-1151), Overdue STAT alerts (OGC-1372), the `ReferredOutTests` specs (open-question 15), the
 harness vs constitution V.7 question (open-question 14).
 
+## 2027-01-01: Monthly consolidation: coverage delta since 2026-12-01
+
+Method: router re-read (`index-xJhMSF4A.js`, logged out) plus develop's first-parent log since 2026-12-01
+(431 commits: 62 `feat`, 282 `fix`), checked against `main` by OGC key and route. A key search misses
+cases that do not cite their ticket, so read this as "no case cites it". Nothing run.
+
+**Broken coverage (cases exist, the page moved):** the four legacy workplan pages redirect to
+`/Workplan` (OGC-1807). 33 of the 49 new failures in develop-stack run 431 are workplan cases:
+`tests/workplan.spec.ts`, `tests/workplan-deep.spec.ts`, `tests/workplan-by-unit-crash.spec.ts`,
+`tests/ogc-1515-searchable-lists.spec.ts`, `tests/deep-endpoint-testing.spec.ts`, chain T and
+TC-RPTPDF-30. NEEDS-GUIDANCE: open-question 23.
+
+**UNCOVERED (no case on `main` cites it):**
+- Batch Workplan as the only workplan, and `/Workplan/print` (OGC-1807).
+- Report Management: print defaults, logos, signature, header lines (OGC-1111, #5952, #5999).
+  TC-RPTPDF-50 still drives Printed Report Configuration.
+- Custom lab number template (#2892, develop #5726) and the patient image upload switch (#5630).
+  NEEDS-GUIDANCE: open-question 24.
+- Reporting ranges and codes per method (#3481, develop #5742); default method on result entry (#2891, #5758).
+- Several Analyzer Bridges on one OpenELIS (#5569); profile tests with no coding (OGC-1685).
+- In-app help viewer `/help` (OGC-737); lab units import and export (OGC-189, #5617).
+- AMR: versioned and partial release, referring-lab results (#5912, #5925, #5927), SDD range (OGC-1648).
+- Pathology second opinion and bench requests (OGC-264, #5224, #5115); vector trap fields (OGC-777).
+- Role checks added to many REST controllers (community issue #3966): no case cites it; check whether
+  `rbac` already exercises those endpoints.
+- Hematology reference range and dissolved oxygen LOINC corrections (develop #5567). The migration
+  corrects the shipped rows; the dev test covers ranges a laboratory changed, and an upgrade check
+  (qa-upgrade-check) should confirm it on real data.
+
 ## 2026-12-01: Monthly consolidation: coverage delta since 2026-11-01
 
 Method: router re-read (`index-CxKo3av5.js`, logged out, bundle fetched directly) plus develop's

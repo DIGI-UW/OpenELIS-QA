@@ -3,6 +3,12 @@
 > **2026-11-03:** the skill this changelog tracked is retired. Its successor is the openelis-qa
 > plugin (`plugin/openelis-qa/`, its own `CHANGELOG.md`). Entries below are history.
 
+## 2027-01-01 - monthly consolidation (harness state only)
+
+- `references/suite-catalog.md` Section 5: router re-read from `index-xJhMSF4A.js`.
+- `coverage-gap-analysis.md`: 2027-01-01 delta. `references/open-questions.md`: rows 23 and 24; row 13 answered.
+- `references/validation-history.md`: dated note. Carries the never-pushed 2026-12 pass.
+
 ## 2026-12-01 - monthly consolidation (harness state only)
 
 - Merged the unmerged `skill/consolidation-2026-11` branch; dropped its rebuilt
