@@ -312,3 +312,159 @@ boxes (`/SampleShipment` → `/boxes`).
 Domain filtering (not built — see openelis-design current-state-gotchas). New admin config pages
 (Test Notification, Menu Config, Application Properties) are admin-route coverage — deferred to
 `openelis-design/admin-ia-inventory.md`, not maintained here.
+
+## 2026-10-01: Monthly consolidation: new-surface coverage delta
+
+Method: routes in the shipped router (2026-10-01) and develop merges since 2026-09-01, checked
+against `master-test-cases.md` and the Playwright specs by route and ticket string. A spec that
+mentions a route may only visit it; "no case" means no row in `master-test-cases.md`. Nothing
+here was run. Confirm each item before authoring; expected results are **not** proposed for
+workflows marked NEEDS-GUIDANCE.
+
+**UNCOVERED (no case and no spec found):**
+- **Microbiology case and worklist**: `/MicrobiologyWorklist`, `/MicrobiologyCaseView/:caseId`,
+  admin `MicrobiologyReference`. First shipped micro screens. NEEDS-GUIDANCE (open-question 9):
+  which case states are live on testing versus spec-only.
+- **Validation triage and "Release all clear"** (OGC-1027 to OGC-1030, OGC-1226). The drift check
+  confirmed the lanes and the guarded button live on 2026-09-22, but no case asserts the lane
+  rule and `tests/validation-review*.spec.ts` have never run (no config collects them).
+  NEEDS-GUIDANCE (open-question 10): whether a QA run may press Release on shared data.
+- **Optional patient sex and age** (OGC-1362, develop PR #4455, merged 2026-09-28): the two new
+  Order Entry Configuration settings and the "Range not applied" review signal. NEEDS-GUIDANCE
+  (open-question 11): the range shown when sex is blank.
+- **Storage Inventory Lots tab** (`/Storage/inventory-lots`, PRs #4016/#4033/#4026): lot storage
+  location and barcode; "free a disposed lot's box" untested (needs a disposed lot).
+- **Provider titles** (`providerTitleMenu`, OGC-1223) and **Programs admin** (OGC-781, develop PR
+  #3979; `tests/programs-admin.spec.ts` exists, no case).
+- **Analyzer profile authoring** (`/analyzers/types/:profileId/mapping`, Bridge profile catalog):
+  no case. See `openelis-design` / `analyzer-mapping-spec` for the new profile model.
+- **Admin pages with no case:** `ComplianceStandardsAdmin`, `stuckAnalyzerEvents` (route presence
+  only; admin coverage is owned by `openelis-design/admin-ia-inventory.md`).
+
+**THIN (spec exists, no master case):** `/qa/qi/*` and `/qa/qms/*` (QA module, develop PR #4069,
+merged 2026-09-24; 2 specs each), `/qa/eqa/*` (coverage sits on the unmerged `qa/eqa-coverage`
+branch), `/vector/deconvolution` (2 specs; still blocked on open-question 1's resolved intent
+being authored), `/LaporanHasil`, `/EnvironmentalDashboard`, `/MasterListsPage/CatalogImport`
+(render only; no import exercised).
+
+**Carried from 2026-07-01, now resolvable:** the referral reference-lab view has its intent
+(open-question 2 resolved); Analyzer Maintenance is still not built, so still not a gap.
+
+## 2026-10-06: Consolidation top-up: coverage delta since 2026-10-01
+
+Method as on 2026-10-01 (router `index-CeaYeajT.js` plus develop first-parent merges 2026-10-01 to
+2026-10-06, checked against `main` specs and `master-test-cases.md`). Nothing run.
+
+**Closed or narrowed since 2026-10-01 (QA PRs #197, #202, #203, #204 merged):**
+- Storage Inventory Lots: `tests/inventory-happy-path.spec.ts` receives a lot into storage and
+  disposes it (INVHP); "free a disposed lot's box" still unasserted.
+- Pathology and IHC (`tests/pathology-ihc-happy-path.spec.ts`), EQA participant cycle
+  (`tests/eqa-participant-happy-path.spec.ts`), e-signature end to end, Locations & Organizations
+  (TC-LORG, 81 cases), duplicate patient on Enter Order (TC-DUPPAT). Still no rows in
+  `master-test-cases.md` for any of these; the catalogues are `happy-path-modules.md` and the
+  Playwright notes.
+
+**UNCOVERED (new or still open):**
+- **Microbiology WHONET export** (`/Microbiology/whonet`, new route) and the micro worklist/case
+  pages under their new paths. NEEDS-GUIDANCE: open-question 9 still open.
+- **Validation one-page search** (OGC-1418, develop #4513) and **critical-value acknowledgement
+  on Results** (OGC-1417, #4512): no case. The acknowledgement flow is a story Casey ruled on
+  2026-10-02, so expected behaviour exists in Jira; author from OGC-1417's AC, not from the UI.
+- **Prepare Samples refer-out and print labels** (OGC-1423 #4594, OGC-1422 #4590, merged
+  2026-10-06) and **Print Barcode by name** (OGC-1169 #4602): no case.
+- **Label Presets content-fields editor** (OGC-1218 #4600, OGC-1219 #4589, OGC-1227 #4582, OGC-1217 #4598): the old
+  Label Presets suite pinned OGC-1227 as a defect; it now needs flipping and a write case for the
+  per-preset field editor.
+- **Menu filtered by user privileges** (OGC-1151, #3996) and **Overdue STAT alerts / Acknowledge
+  vs Resolve** (OGC-1372, #4502 merged 2026-10-05): the tracker's tripwires for both (R103,
+  TC-TZ-04, ALRT-04/05) should flip; verify before closing.
+- **Legacy Test Management and Results Entry retired** (#4528): any spec that opens the retired
+  JSP pages will now fail on routing, not on behaviour. Needs a sweep. NEEDS-GUIDANCE: none.
+
+**Harness vs constitution V.7 (Test Isolation, MANDATORY since 1.12.0):** specs that read
+"everything from today" or depend on rows another spec seeded (shared `seedOrder`, chain seeds,
+dashboard count specs such as `home-dashboard-counts`) are now non-compliant upstream. QUESTION
+for Casey (open-question 14): bring the QA harness under V.7, or record it as an intentional
+exception because this repo tests shared instances.
+
+**Stale `test.fail()` markers to flip:** ST-2b, ST-3, ST-4 (`test-catalog-sample-type-management.spec.ts`),
+STW-4, STW-6 (`test-catalog-admin-list-screens-write.spec.ts`): OGC-1156/1157 closed as fixed.
+LU-W-11 should cite OGC-1415 (filed 2026-10-02) instead of OGC-189 alone.
+
+## 2026-11-01: Monthly consolidation: coverage delta since 2026-10-06
+
+Method: router re-read (`index-BmuW64ma.js`, logged out, Claude in Chrome) plus the 168 develop
+merges from 2026-10-07 to 2026-11-01 (GitHub search, read-only), checked against `main` specs and
+`*.md` catalogues by OGC key and route. Nothing run. Release 3.3.0 was cut on develop 2026-10-20
+(#4777); develop is now 3.4.0-SNAPSHOT.
+
+**Closed or narrowed since 2026-10-06 (QA #207 to #230):** Report Print Queue V1 (OGC-431, #224,
+#227), Inventory items board, scan-first receive and reports (OGC-438, #215, #220, #221), Management
+Overview (OGC-897, #230), EQA deep suite (#218), Test Catalog chaos to guards (OGC-1455 to 1467,
+#214, #216, #220), app shell (OGC-1448, #217, #228), order entry 3-step rework and OGC-1419/1422/1423/1424
+acceptance (#207, #212, #226), validation specs moved to the one-page Validation (#208, covers OGC-1418's
+surface). Prepare Samples refer-out and print labels from the 2026-10-06 list are now covered.
+
+**UNCOVERED (no case, new since 2026-10-06):**
+- **Result Delivery foundation** (OGC-439, #4755) and its `/SentMessages` page. NEEDS-GUIDANCE:
+  open-question 16.
+- **Workplan batch: reagent lot, QC check, override release** (OGC-427, #4858) and
+  `/Workplan/batch/:id/print`. NEEDS-GUIDANCE: open-question 17.
+- **Microbiology V2 baseline** (OGC-1383, #4646, #4650, #4653). NEEDS-GUIDANCE: open-question 18
+  (supersedes 9 for V2).
+- **Analyzer baseline** (OGC-1054: per-analyzer mapping #4584, profile adoption and its review #4604
+  and #4607, remediation in setup #4611, set-aside results on the types page #4625, one coding shape
+  OGC-1519 #4770, Bridge missing or unreachable message OGC-1546 #4831). The upstream harness has its
+  own E2E (#4629, #4647); this repo has none for the new screens. NEEDS-GUIDANCE: open-question 19.
+- **Pathology OGC-264**: case view on the shared shell (#4392), blocks and slides as identified rows
+  (#4410), grossing (#4859) and embedding (#4864) sections. Existing pathology specs predate them.
+- **Modify Order add-test search, tags and panels** (OGC-1514, #4769) and **Modify Order opens only
+  once loaded** (OGC-1543, #4822): no case; expected behaviour is in OGC-1514's AC and design D-371.
+- **Redesigned V1 patient report** (OGC-932, #4747): two catalogue mentions, no case that reads the
+  new layout.
+- **Users: two people with the same name; refused saves say why** (OGC-1545, #4833), **rounded
+  reported values keep the entered result** (OGC-1544, #4824), **NCE and dictionary values through
+  Transifex keys** (OGC-1507, #4800, #4842), **configuration settings shown by name** (OGC-1547,
+  #4836): no case.
+- **Patient search by telecom email and phone** (#4236): no case.
+
+**Still open from 2026-10-06:** critical-value acknowledgement on Results (OGC-1417), Print Barcode
+by name (OGC-1169), Label Presets content-fields editor (OGC-1218 group), menu filtered by privilege
+(OGC-1151), Overdue STAT alerts (OGC-1372), the `ReferredOutTests` specs (open-question 15), the
+harness vs constitution V.7 question (open-question 14).
+
+## 2026-12-01: Monthly consolidation: coverage delta since 2026-11-01
+
+Method: router re-read (`index-CxKo3av5.js`, logged out, bundle fetched directly) plus develop's
+first-parent log from 2026-11-01 to 2026-12-01 (288 commits; 122 since the last QA merge on 11-23,
+of which 20 `feat`, 63 `fix`), checked against `main` specs and `*.md` by OGC key and route. Nothing
+run. Testing is on develop 3f1f0dc6 (deployed 30 Nov); 38 further merges landed on 1 Dec.
+
+**Closed or narrowed since 2026-11-01 (QA #231 to #277):** OGC-1515 parts 1 to 4, OGC-1598, 1591,
+1587, 1600, 1608, 1609, 1613 to 1617, 1619, 1620, 1549, 1635, 1647, 1362; Runs slice 1 and the empty
+module system (OGC-1200, 1577, #241); OGC-1610 Ebola PCR coded calculated results (#257, #258, #260);
+Microbiology V2 phrase library (OGC-1383, #254); OGC-1364 validation coverage (#249). From the
+2026-11-01 list: Microbiology V2 baseline (open-question 18) and Modify Order search (OGC-1514) now
+have cases.
+
+**UNCOVERED (no case on `main`):**
+- **Legacy results routes now redirect to `/Results`** (router, 2026-12-01): nine spec files open
+  the old pages. NEEDS-GUIDANCE: open-question 20.
+- **Runs slices after slice 3** (OGC-1200, #5188, #5197, #5200, #5203). NEEDS-GUIDANCE:
+  open-question 21.
+- **Pathology prior results and staining/coverslip QC** (OGC-264, #5135, #5102). NEEDS-GUIDANCE:
+  open-question 22.
+- **Module pages under `/m/:moduleId`** once a real module ships (only the empty system is checked).
+- **Community `issue-NNNN` merges with user-facing effect**, none with a case: Active Alerts Clear
+  action and Acknowledge (#4008), admin role checks on the user endpoint (#4955, security), idle
+  timeout keeps the route mounted (#4981), patient info on the validation screen (#3923), analyzer
+  delivery Retry/Dismiss in the audit trail (#4421), site-themed home dashboard tiles (#4765),
+  imported QuestionnaireResponse for eOrders (#4982), clinical interpretation in FHIR
+  DiagnosticReport and Observation (#4964). Expected behaviour is not in an FRS for most of these;
+  NEEDS-GUIDANCE before writing expected results.
+- **Still uncovered from 2026-11-01:** Result Delivery foundation and `/SentMessages` (OGC-439,
+  open-question 16), Workplan batch print (OGC-427, open-question 17), analyzer adoption review
+  (OGC-1054, open-question 19), Modify Order opens once loaded (OGC-1543), users with the same name
+  (OGC-1545), Transifex keys for NCE and dictionary values (OGC-1507), configuration settings by
+  name (OGC-1547). Still open from 2026-10-06: OGC-1169, OGC-1372, `ReferredOutTests` (open-question 15).
+
