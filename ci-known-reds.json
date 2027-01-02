@@ -168,11 +168,6 @@
    "note": "Fresh stack only (develop-stack 43961492669, a2e66aed): the calculated result is stored as \"40.0\" where testing (0937523e6) stores \"40\"; no calculation code changed between the two builds. Check on a fresh Mac stack before calling it (#4852 contract). 17 Nov 2026.",
    "since": "2026-11-16"
   },
-  "modules|modules|tests/programs-admin.spec.ts|Programs admin (TC-PRGW) > TC-PRGW-03: Order Programs lists each order once": {
-   "ticket": "R49",
-   "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026. Rechecked on testing 8 Dec 2026: still lists DEV01260000000000314 twice, so R49 holds there; it passed on the CI stack in run 355 (fewer orders).",
-   "since": "2026-11-17"
-  },
   "regression-chains|chain-b|tests/chains/chain-b-rejection.spec.ts|Chain B — Rejection → NCE → Report > Step 5 — NCE list contains accession (CROSS-LINK, BUG-29 Symptom A)": {
    "ticket": "OGC-515",
    "note": "Reached once step 3 rejects for real: the rejection creates no NCE record (BUG-29 Symptom A), seen on testing 8 Dec. Triaged 2026-12-08 (QA PR qa/triage-known-reds-1208).",
