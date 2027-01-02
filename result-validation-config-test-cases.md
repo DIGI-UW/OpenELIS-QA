@@ -32,12 +32,12 @@ Not covered: the other 26 screens that took the shared DatePicker in #5095 (the 
 
 ## OGC-1647 workplan paging
 
-Spec: `tests/workplan.spec.ts`, describe "Workplan paging, total and print (OGC-1647)". Skips where no panel has more than one page (the CI stack).
+Spec: `tests/workplan.spec.ts`. Rewritten 2 Jan 2027 for Batch Workplan (OGC-1807), which replaced the four legacy pages.
 
 | TC | What | Tier | Status |
 |---|---|---|---|
-| TC-WPP-09 | A workplan longer than one page shows its pages, a Total Tests line and an enabled Print Workplan | RENDER | Guard, canary for TC-WPP-10 (17 Nov, testing: Bilan Biochimique, 15 pages) |
-| TC-WPP-10 | Total Tests counts the whole queue and Print Workplan posts every page | FUNCTION | Tripwire, OGC-1647 (17 Nov: Total Tests = 100 over 15 pages, print posted 100 rows) |
+| TC-WPP-09 | a list longer than one page says how many tests it holds | FUNCTION | Guard |
+| TC-WPP-10 | Print list prints every page of the filter, with no batch | FUNCTION | Guard (was a tripwire on the legacy print, OGC-1647) |
 
 ## Planned, not yet written
 

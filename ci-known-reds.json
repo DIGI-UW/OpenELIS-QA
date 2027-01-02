@@ -168,6 +168,11 @@
    "note": "Fresh stack only (develop-stack 43961492669, a2e66aed): the calculated result is stored as \"40.0\" where testing (0937523e6) stores \"40\"; no calculation code changed between the two builds. Check on a fresh Mac stack before calling it (#4852 contract). 17 Nov 2026.",
    "since": "2026-11-16"
   },
+  "modules|modules|tests/reflex-refusal-and-section-category.spec.ts|TC-FSEC-01: every FHIR Observation names a lab unit this lab has": {
+   "ticket": "ci-env",
+   "note": "Passes on testing (2 Jan 2027). The CI stack's FHIR store holds no Observation when the case runs, so it has nothing to read and says so.",
+   "since": "2027-01-02"
+  },
   "modules|modules|tests/programs-admin.spec.ts|Programs admin (TC-PRGW) > TC-PRGW-03: Order Programs lists each order once": {
    "ticket": "R49",
    "note": "Not fixed: run 295 listed DEV01260000000000301 twice. It passed in run 293 only because no order then had two program entries; flipped to a guard too early in QA #249. 17 Nov 2026. Rechecked on testing 8 Dec 2026: still lists DEV01260000000000314 twice, so R49 holds there; it passed on the CI stack in run 355 (fewer orders).",

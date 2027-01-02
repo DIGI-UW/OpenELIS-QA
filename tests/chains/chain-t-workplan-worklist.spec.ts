@@ -4,9 +4,8 @@
  * SKILL §11 Chain T — Workplan worklist (by test / panel / unit / priority)
  *
  * Deep build-out (v6.17): graduates the render-only workplan suites.
- * Endpoints from OpenELIS-Global-2 WorkplanSearchForm.jsx, confirmed live:
- *   GET /rest/WorkPlanByTest?test_id= , /WorkPlanByPanel?panel_id= ,
- *       /WorkPlanByTestSection?test_section_id= , /WorkPlanByPriority?priority=
+ * Since 31 Dec 2026 (OGC-1807) the worklist is Pending Tests of Batch Workplan:
+ *   GET /rest/batch-workplans/pending-tests/page?testId=|panelId=|testSectionId=|priority=
  *   Filter sources: displayList/ALL_TESTS, /PANELS, /ORDER_PRIORITY, user-test-sections/{role}.
  *
  * Round-trip: discover a real test section → request its workplan → assert the
@@ -49,30 +48,33 @@ test.describe.serial('Chain T — Workplan worklist', () => {
   });
 
   // Step 2 — Workplan-by-unit returns its worklist (ROUND-TRIP)
-  test('Step 2 — WorkPlanByTestSection returns the unit worklist (ROUND-TRIP)', async ({ page }) => {
+  test('Step 2 — Pending tests by lab unit return that unit\'s worklist (ROUND-TRIP)', async ({ page }) => {
     if (!domainOk) { markStep('T', 2, 'GAP', 'Skipped — filters unavailable (Step 1)'); return; }
     await page.goto(BASE);
     const r = await apiCall<Record<string, unknown>>(page, WORKPLAN_BY_TESTSECTION(sectionId || '1'));
     if (r.ok && r.body && typeof r.body === 'object') {
-      const keys = Object.keys(r.body as Record<string, unknown>);
-      markStep('T', 2, 'PASS', `Workplan-by-unit returned for section '${sectionId || '1'}' (form keys: ${keys.slice(0, 5).join(',')})`);
-      expect(r.ok).toBeTruthy();
+      const items = (r.body.items ?? []) as { testSectionId: string }[];
+      expect(Array.isArray(r.body.items), 'the worklist is a list').toBe(true);
+      expect(items.filter((i) => i.testSectionId !== (sectionId || '1')), 'rows of another unit').toEqual([]);
+      markStep('T', 2, 'PASS', `Section '${sectionId || '1'}' has ${r.body.total} pending tests`);
     } else {
-      markStep('T', 2, 'GAP', `WorkPlanByTestSection HTTP ${r.status}`);
+      markStep('T', 2, 'GAP', `pending tests by unit HTTP ${r.status}`);
       test.info().annotations.push({ type: 'gap', description: 'workplan-by-unit failed' });
     }
   });
 
   // Step 3 — Workplan-by-priority returns (FUNCTION)
-  test('Step 3 — WorkPlanByPriority returns a worklist (FUNCTION)', async ({ page }) => {
+  test('Step 3 — Pending tests by priority return that priority only (FUNCTION)', async ({ page }) => {
     if (!domainOk) { markStep('T', 3, 'GAP', 'Skipped — filters unavailable (Step 1)'); return; }
     await page.goto(BASE);
     const r = await apiCall<Record<string, unknown>>(page, WORKPLAN_BY_PRIORITY('ROUTINE'));
     if (r.ok) {
-      markStep('T', 3, 'PASS', 'Workplan-by-priority (Routine) returned a worklist form');
-      expect(r.ok).toBeTruthy();
+      const body = r.body as { items?: { priority: string }[]; total?: number };
+      const items = body.items ?? [];
+      expect(items.filter((i) => i.priority !== 'ROUTINE'), 'rows of another priority').toEqual([]);
+      markStep('T', 3, 'PASS', `Routine has ${body.total} pending tests`);
     } else {
-      markStep('T', 3, 'GAP', `WorkPlanByPriority HTTP ${r.status} (priority value may differ)`);
+      markStep('T', 3, 'GAP', `pending tests by priority HTTP ${r.status}`);
       test.info().annotations.push({ type: 'gap', description: 'workplan-by-priority failed' });
     }
   });

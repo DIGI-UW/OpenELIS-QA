@@ -22,6 +22,7 @@
  */
 import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
+import { pending } from '../helpers/batch-workplan';
 import {
   API, ENTRY_POST, apiJson, dashboardHas, footer, letters, cap, newOrderToPrepare, openEnter, openPrepare,
   orderSearch, pdfPageCount, pickPatient, pickReferenceLab, pickSampleAndTest, pickSite, rawKeysOnScreen,
@@ -220,16 +221,15 @@ test.describe('OGC-1423 Refer Out from Prepare Samples', () => {
 
   test('TC-OEV4-REF-03 every tube referred: order entry finishes at Prepare Samples and the test leaves the worklist', async ({ page }) => {
     const o = await savedPrepare(page);
-    const before = await page.request.get(`${API}/rest/WorkPlanByTest?test_id=${o.testIds[0]}`);
-    expect((await before.text()).includes(o.lab), 'the test is on the worklist before the referral').toBe(true);
+    const waiting = async () => (await pending(page, { testId: o.testIds[0], search: o.lab })).total;
+    expect(await waiting(), 'the test is on the worklist before the referral').toBe(1);
     await referRow(page, 0);
     expect((await saveStep(page, 'next')).status()).toBe(200);
     await expect(page, 'no Sample check for a fully referred order').not.toHaveURL(/\/order\/clinical\/qa/, { timeout: 30_000 });
     const order = await orderSearch(page, o.lab);
     expect(order.fullyReferred).toBe(true);
     expect(await dashboardHas(page, o.lab, 'referred_out'), 'listed as Referred Out').not.toBeNull();
-    const after = await page.request.get(`${API}/rest/WorkPlanByTest?test_id=${o.testIds[0]}`);
-    expect((await after.text()).includes(o.lab), 'the referred test left the worklist').toBe(false);
+    expect(await waiting(), 'the referred test left the worklist').toBe(0);
   });
 
   test('TC-OEV4-REF-04 a referred tube cannot be referred a second time', async ({ page }) => {

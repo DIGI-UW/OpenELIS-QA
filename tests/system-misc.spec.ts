@@ -1042,7 +1042,7 @@ test.describe('Suite AM — Analyzers', () => {
   test('TC-ANZ-01: Analyzer List screen loads', async ({ page }) => {
     await login(page, ADMIN.user, ADMIN.pass);
     await page.goto(`${BASE}/analyzers`);
-    await expect(page.getByRole('heading', { name: /^Analy[sz]ers$/ }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^(Instruments|Analy[sz]ers)$/ }).first()).toBeVisible();
     await expect(page.getByTestId('add-analyzer-button')).toBeVisible();
   });
   test('TC-ANZ-02: Analyzer list shows instruments', async ({ page }) => {
@@ -1052,7 +1052,7 @@ test.describe('Suite AM — Analyzers', () => {
     for (const th of ['Name', 'Connection', 'Lab Units', /Analy[sz]er type/, 'Status']) {
       await expect(page.locator('main th', { hasText: th }).first()).toBeVisible();
     }
-    await expect(page.locator('main')).toContainText(/TOTAL ANALY[SZ]ERS\s*\d+/i);
+    await expect(page.locator('main')).toContainText(/\d+\s*TOTAL INSTRUMENTS|TOTAL ANALY[SZ]ERS\s*\d+/i);
   });
   // TC-ANZ-03 (Error Dashboard) retired 2026-09-24: Casey ruled the Analyzer Error Dashboard
   // superseded (open question 8). /analyzers/errors has no menu entry and lands blank.
@@ -1243,13 +1243,14 @@ test.describe('Phase 4 — M-DEEP: Analyzer Interactions', () => {
 
   test('TC-M-DEEP-01: Analyzer search filters the list', async ({ page }) => {
     await page.goto(`${BASE}/analyzers`);
-    await expect(page.getByRole('heading', { name: /^Analy[sz]ers$/ }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^(Instruments|Analy[sz]ers)$/ }).first()).toBeVisible();
     const search = page.getByTestId('analyzer-search-input');
     await expect(search).toBeVisible();
     const rows = page.locator('main tbody tr');
     const before = await rows.count();
     test.skip(before === 0, 'No analyzers configured on this instance, so there is nothing to filter');
-    const firstName = (await rows.first().locator('td').first().innerText()).trim();
+    // The cell carries the instrument's kind on a second line since OGC-1015 (#6098).
+    const firstName = (await rows.first().locator('td').first().innerText()).trim().split('\n')[0].trim();
     await search.fill(firstName);
     await expect(rows.first()).toContainText(firstName);
     await search.fill('ZZZZNONEXIST');

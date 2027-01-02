@@ -136,21 +136,27 @@ async function enterCall(page: Page, labNo: string, test: string, component: str
   // A new critical answer opens the dialog before any request; an edited one is refused first
   // (422 ACKNOWLEDGEMENT_REQUIRED) and then opens it. Either way the save that counts answers 200.
   const isSave = (r: any) => /\/rest\/results-entry\/analysis\/\d+\/result$/.test(r.url()) && r.request().method() === 'POST';
-  const done = page.waitForResponse((r) => isSave(r) && r.status() !== 422, { timeout: 30_000 });
+  let settled = false;
+  const done = page.waitForResponse((r) => isSave(r) && r.status() !== 422, { timeout: 60_000 }).finally(() => { settled = true; });
+  done.catch(() => {}); // reported by the await below
   await row.getByRole('button', { name: 'Save', exact: true }).click();
+  // Answer whichever dialog opens, whenever it opens. Waiting a fixed 8 s for each lost the critical
+  // dialog on a slow server (testing, 2 Jan 2027: it opened after the wait, and nobody pressed it).
   const ack = page.getByRole('button', { name: 'Acknowledge and save' });
-  await Promise.race([done.catch(() => null), ack.waitFor({ state: 'visible', timeout: 8000 }).catch(() => null)]);
-  let critical = false;
-  if (await ack.isVisible().catch(() => false)) {
-    critical = true;
-    await expect(page.getByRole('dialog').filter({ hasText: 'Critical result' }), 'the dialog names the call').toContainText(`${test}(Plasma) — ${component}: ${answer}`);
-    await ack.click();
-  }
   const sign = page.getByRole('button', { name: 'Sign', exact: true });
-  await Promise.race([done.catch(() => null), sign.waitFor({ state: 'visible', timeout: 8000 }).catch(() => null)]);
-  if (await sign.isVisible().catch(() => false)) {
-    await page.getByLabel('Password').fill(process.env.OE_PASS ?? 'adminADMIN!');
-    await sign.click();
+  let critical = false;
+  let signed = false;
+  while (!settled) {
+    if (!critical && await ack.isVisible()) {
+      critical = true;
+      await expect(page.getByRole('dialog').filter({ hasText: 'Critical result' }), 'the dialog names the call').toContainText(`${test}(Plasma) — ${component}: ${answer}`);
+      await ack.click();
+    } else if (!signed && await sign.isVisible()) {
+      signed = true;
+      await page.getByLabel('Password').fill(process.env.OE_PASS ?? 'adminADMIN!');
+      await sign.click();
+    }
+    await page.waitForTimeout(200);
   }
   const r = await done;
   expect(r.status(), `${component} ${answer} saves on ${labNo}`).toBe(200);
@@ -163,7 +169,8 @@ async function shown(page: Page, labNo: string, test: string): Promise<Record<st
   await expect(componentRow(page, test, 'Result')).toBeVisible({ timeout: 30_000 });
   const out: Record<string, string> = {};
   for (const r of await page.getByRole('row').filter({ hasText: `${test}(Plasma) — ` }).all()) {
-    const label = (await r.innerText()).match(/\(Plasma\) — ([^\t\n]+)/)?.[1]?.trim() ?? '?';
+    // The row opens with a hidden "Select <test> for a batch" label while the test can be batched.
+    const label = (await r.innerText()).match(/\(Plasma\) — ([^\t\n]+)/)?.[1]?.replace(/ for a batch$/, '').trim() ?? '?';
     const sel = r.locator('select');
     if (await sel.count()) {
       out[label] = await sel.evaluate((s: HTMLSelectElement) => (s.selectedIndex > 0 ? s.options[s.selectedIndex].text : ''));

@@ -17,8 +17,6 @@ const KNOWN: Record<string, number> = {
   // R74 (2026-09-28): empty <label for> on these controls.
   '/order/environmental/enter': 4, '/order/environmental/label': 4, // collection date, per-sample type/container/collected
   '/order/vector/enter': 1, '/order/vector/label': 1,               // collection date
-  '/WorkPlanByTest?type=test': 1, '/WorkPlanByPanel?type=panel': 1,
-  '/WorkPlanByTestSection?type=': 1, '/WorkPlanByPriority?type=priority': 1, // the Workplan type select
   '/SampleShipment/reference-lab-results': 1,                         // date-range "to"
   '/ResultValidationByTestDate': 1,                                   // test date
   '/NceDashboard': 200,                                               // search box + one row-select checkbox per NCE row

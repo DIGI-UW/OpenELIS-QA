@@ -323,18 +323,12 @@ test.describe('Phase 4 — X-DEEP: Performance', () => {
   });
 
   test('TC-X-DEEP-02: Large dropdown renders', async ({ page }) => {
-    // REWORKED 2026-10-08: the menu path "Workplan > By Test Type" no longer exists by that text;
-    // clicking 'text=...' landed on another page and counted the locale picker's options. The
-    // page is Workplan By Test (/WorkPlanByTest); its test type picker is the large dropdown.
-    await page.goto(`${BASE}/WorkPlanByTest`);
-    await expect(page.getByRole('heading', { name: 'Workplan By Test' })).toBeVisible();
-    // A searchable list since OGC-1515 (#4922), #workplan-test; it offers /rest/test-list.
-    const picker = page.locator('#workplan-test');
+    // Was the By Test workplan's picker, retired 31 Dec 2026 (OGC-1807). The activity report by test
+    // still lists the whole catalogue in one searchable list.
+    await page.goto(`${BASE}/Report?type=indicator&report=activityReportByTest`);
+    const picker = page.getByRole('combobox', { name: 'Search By' });
     await expect(picker).toBeVisible({ timeout: 30_000 });
     await expect.poll(async () => (await optionTexts(picker)).length, { timeout: 30_000 }).toBeGreaterThan(100);
-    const optionCount = (await optionTexts(picker)).length;
-    console.log(`TC-X-DEEP-02: ${optionCount} test types listed`);
-    expect(optionCount).toBeGreaterThan(100); // 236 on testing, 16 Nov 2026
   });
 
   test('TC-X-DEEP-03: Memory utilization check', async ({ page }) => {

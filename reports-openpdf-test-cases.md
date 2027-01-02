@@ -42,8 +42,7 @@ Data: `seedReportData` creates one QA patient (`Rptqa, Thérèse`, national id `
 
 | ID | Case | Kind | Origin / ticket |
 | --- | --- | --- | --- |
-| TC-RPTPDF-30 | Workplan by unit (Biochemistry): title "Work plan: Biochemistry" on every page, and every lab number the screen sent is on the sheet | Guard | #4535, #4649 |
-| TC-RPTPDF-31 | Workplan by test prints which test it is for | Tripwire | Pre-existing: the screen sends the test id as `testSectionId` and an empty `testTypeID`, the controller names the plan from `testTypeID`, so the title is "Work plan:" and the sheet has no test column |
+| TC-RPTPDF-30, 31 | Workplan by unit and by test | Retired 2 Jan 2027 | The four legacy workplan pages and their sheets were replaced by Batch Workplan (OGC-1807). The printed worklist is TC-WPP-10 in `tests/workplan.spec.ts` |
 
 ## Cold storage (FreezerTemperatureReportPdf)
 
@@ -56,7 +55,7 @@ Data: `seedReportData` creates one QA patient (`Rptqa, Thérèse`, national id `
 
 | ID | Case | Kind | Origin / ticket |
 | --- | --- | --- | --- |
-| TC-RPTPDF-50 | With reportPaperSize Letter and reportPageNumbers true (set through the admin form, restored after): the patient report is Letter with "Page n" on each page and the lab number on one line; the activity report is Letter landscape and ends "Page N of N" | Guard | #4546 (paper size setting) |
+| TC-RPTPDF-50 | With reportPaperSize Letter and reportPageNumbers true (set through Report Management, restored after; the case seeds its own orders, because an order already printed is reprinted on its original paper): the patient report is Letter with "Page n" on each page and the lab number on one line; the activity report is Letter landscape and ends "Page N of N" | Guard | #4546 (paper size setting) |
 
 ## Not automated here
 

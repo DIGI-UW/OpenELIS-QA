@@ -52,7 +52,7 @@ import { apiSession } from '../helpers/test-helpers';
  *
  * Key Findings (Phase 31):
  * - TestSectionCreate: 15 active, 8 inactive sections. POST returns 400 (HttpMessageNotReadableException)
- * - WorkPlanByTest: 0 workplan items (no pending work). Parameterized ?type= and ?testTypeID= both accepted
+ * - WorkPlanByTest and its siblings were retired on 31 Dec 2026 (OGC-1807); see TC-DEEP-02, 03, 12, 13
  * - PanelCreate: 23 existing panels, 23 sample types
  * - TestAdd: 24 sample types, 37 UOM, 6 result types, 23 lab units
  * - ReferredOutTests: 15 test units, 170 tests, 0 referral items
@@ -118,44 +118,23 @@ test.describe('Deep GET Endpoint Structure (Phase 31)', () => {
     expect(result.firstActive).toHaveProperty('value');
   });
 
-  test('TC-DEEP-02: WorkPlanByTest returns form with testTypes', async ({ page }) => {
-    const result = await page.evaluate(async () => {
-      const csrf = localStorage.getItem('CSRF') || '';
-      const res = await fetch('/api/OpenELIS-Global/rest/WorkPlanByTest', {
-        headers: { 'X-CSRF-Token': csrf },
-      });
-      const data = await res.json();
-      return {
-        status: res.status,
-        formName: data.formName,
-        hasWorkplanTests: Array.isArray(data.workplanTests),
-        workplanTestCount: data.workplanTests?.length || 0,
-        hasCurrentDate: !!data.currentDate,
-        hasPaging: data.paging !== undefined,
-      };
-    });
-
-    expect(result.status).toBe(200);
-    expect(result.hasWorkplanTests).toBe(true);
-    // Workplan may be empty if no pending tests
-    expect(result.workplanTestCount).toBeGreaterThanOrEqual(0);
+  test('TC-DEEP-02: pending tests page returns rows, a total and each filter list', async ({ page }) => {
+    // Was /rest/WorkPlanByTest, retired with the legacy workplan pages (OGC-1807, 31 Dec 2026).
+    const r = await page.request.get('/api/OpenELIS-Global/rest/batch-workplans/pending-tests/page?page=1&pageSize=5');
+    expect(r.status()).toBe(200);
+    const body = await r.json();
+    for (const list of ['items', 'tests', 'panels', 'units', 'priorities']) {
+      expect(Array.isArray(body[list]), `${list} is a list`).toBe(true);
+    }
+    expect(body.items.length, 'a page holds at most what was asked for').toBeLessThanOrEqual(5);
+    expect(body.total, 'the total counts at least the page').toBeGreaterThanOrEqual(body.items.length);
   });
 
-  test('TC-DEEP-03: WorkPlanByPanel returns form with panelTypes', async ({ page }) => {
-    const result = await page.evaluate(async () => {
-      const csrf = localStorage.getItem('CSRF') || '';
-      const res = await fetch('/api/OpenELIS-Global/rest/WorkPlanByPanel', {
-        headers: { 'X-CSRF-Token': csrf },
-      });
-      const data = await res.json();
-      return {
-        status: res.status,
-        formName: data.formName,
-        hasPanelTypes: data.panelTypes !== undefined,
-      };
-    });
-
-    expect(result.status).toBe(200);
+  test('TC-DEEP-03: the retired workplan endpoints are gone', async ({ page }) => {
+    for (const name of ['WorkPlanByTest', 'WorkPlanByPanel', 'WorkPlanByTestSection', 'WorkPlanByPriority']) {
+      const r = await page.request.get(`/api/OpenELIS-Global/rest/${name}`);
+      expect(r.status(), name).toBe(404);
+    }
   });
 
   test('TC-DEEP-04: ReferredOutTests returns test/unit selection lists', async ({ page }) => {
@@ -461,32 +440,16 @@ test.describe('Parameterized GET Tests (Phase 31)', () => {
     await apiSession(page);
   });
 
-  test('TC-DEEP-12: WorkPlanByTest accepts ?type=Hematology parameter', async ({ page }) => {
-    const result = await page.evaluate(async () => {
-      const csrf = localStorage.getItem('CSRF') || '';
-      const res = await fetch('/api/OpenELIS-Global/rest/WorkPlanByTest?type=Hematology', {
-        headers: { 'X-CSRF-Token': csrf },
-      });
-      const data = await res.json();
-      return { status: res.status, workplanTests: data.workplanTests?.length || 0 };
-    });
-
-    expect(result.status).toBe(200);
-    // May be empty if no pending Hematology tests
-    expect(result.workplanTests).toBeGreaterThanOrEqual(0);
+  test('TC-DEEP-12: pending tests refuse an unknown filter value with a reason', async ({ page }) => {
+    const r = await page.request.get('/api/OpenELIS-Global/rest/batch-workplans/pending-tests/page?page=1&pageSize=5&testId=Hematology');
+    expect(r.status()).toBe(400);
+    expect((await r.json()).message).toContain('Unknown test: Hematology');
   });
 
-  test('TC-DEEP-13: WorkPlanByTest accepts ?testTypeID=36 parameter', async ({ page }) => {
-    const result = await page.evaluate(async () => {
-      const csrf = localStorage.getItem('CSRF') || '';
-      const res = await fetch('/api/OpenELIS-Global/rest/WorkPlanByTest?testTypeID=36', {
-        headers: { 'X-CSRF-Token': csrf },
-      });
-      const data = await res.json();
-      return { status: res.status, workplanTests: data.workplanTests?.length || 0 };
-    });
-
-    expect(result.status).toBe(200);
+  test('TC-DEEP-13: pending tests refuse a page larger than 100', async ({ page }) => {
+    const r = await page.request.get('/api/OpenELIS-Global/rest/batch-workplans/pending-tests/page?page=1&pageSize=101');
+    expect(r.status()).toBe(400);
+    expect((await r.json()).message).toContain('page size between 1 and 100');
   });
 
   test('TC-DEEP-14: ReferredOutTests accepts ?testUnitId=36 filter', async ({ page }) => {

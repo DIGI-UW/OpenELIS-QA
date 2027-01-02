@@ -125,7 +125,7 @@ test.describe('Sample Type Editor — create', () => {
       'a created sample type is expected to start inactive; if this flips, the create contract changed').toBe(false);
   });
 
-  test('STW-4: [SPEC-DIVERGENCE OGC-1156] the Description typed on the form is persisted [FIXED OGC-1156]', async ({ page }) => {
+  test('STW-4: the Description typed on the form is persisted (OGC-1156)', async ({ page }) => {
     // The form marks Description REQUIRED and will not enable Create without it, yet the
     // backend stores description = name. Marked failing so the suite is green while the defect
     // is open and turns RED the moment it is fixed. Do NOT assert the buggy behaviour.

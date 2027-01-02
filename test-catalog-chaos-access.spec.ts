@@ -86,7 +86,7 @@ test.describe('Test Catalog chaos: permissions and session (TC-CX-PS)', () => {
       const r = await resp;
       await page.waitForTimeout(3000);
       test.info().annotations.push({ type: 'observed', description: `save answered ${r?.status()}; dialogs ${JSON.stringify(dialogs)}; url now ${page.url()}` });
-      const typedStillThere = await page.locator(sel).inputValue().then((v) => v.includes(`QA CX PS typed ${RUN}`)).catch(() => false);
+      const typedStillThere = await page.locator(sel).inputValue({ timeout: 5_000 }).then((v) => v.includes(`QA CX PS typed ${RUN}`)).catch(() => false);
       const success = (await successToasts(page).catch(() => [])).length;
       // read the server with a fresh admin context
       const admin = await (await browser.newContext({ storageState: '.auth/user.json', ignoreHTTPSErrors: true })).newPage();

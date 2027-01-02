@@ -59,10 +59,8 @@ const ROUTES: Array<{ id: string; path: string; label: string }> = [
   { id: 'ViewNCE', path: '/ViewNonConformingEvent', label: 'View New Non-Conforming Events' },
   { id: 'NCECorrectiveAction', path: '/NCECorrectiveAction', label: 'NCE Corrective actions' },
   { id: 'Alerts', path: '/Alerts', label: 'Alerts' },
-  { id: 'WorkPlanByTest', path: '/WorkPlanByTest?type=test', label: 'WorkPlan By Test Type' },
-  { id: 'WorkPlanByPanel', path: '/WorkPlanByPanel?type=panel', label: 'WorkPlan By Panel' },
-  { id: 'WorkPlanByTestSection', path: '/WorkPlanByTestSection?type=', label: 'WorkPlan By Unit' },
-  { id: 'WorkPlanByPriority', path: '/WorkPlanByPriority?type=priority', label: 'WorkPlan By Priority' },
+  // By Test, Panel, Unit and Priority became its filters on 31 Dec 2026 (OGC-1807).
+  { id: 'Workplan', path: '/Workplan', label: 'Batch Workplan' },
   { id: 'PathologyDashboard', path: '/PathologyDashboard', label: 'Pathology' },
   { id: 'IHCDashboard', path: '/ImmunohistochemistryDashboard', label: 'Immunohistochemistry' },
   { id: 'CytologyDashboard', path: '/CytologyDashboard', label: 'Cytology' },

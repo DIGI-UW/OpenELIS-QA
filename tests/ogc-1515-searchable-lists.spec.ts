@@ -1,4 +1,5 @@
 import { test, expect, Page, Locator } from '@playwright/test';
+import { chooseFilter, filterBox, openWorkplan, pending } from '../helpers/batch-workplan';
 
 /**
  * OGC-1515 part 1 (OpenELIS-Global-2 #4922): long site-data lists become type-to-search comboboxes.
@@ -117,19 +118,29 @@ test.describe('OGC-1515 part 1: searchable lists (#4922)', () => {
     await open(page, '/Dashboard');
   });
 
-  for (const [id, route, name] of [
-    ['TC-1515-01', '/WorkPlanByTest', 'Test Type'],
-    ['TC-1515-02', '/WorkPlanByPanel', 'Panel Type'],
-    ['TC-1515-03', '/WorkPlanByTestSection', 'Unit Type'],
+  for (const [id, filter, param] of [
+    ['TC-1515-01', 'test', 'testId'],
+    ['TC-1515-02', 'panel', 'panelId'],
+    ['TC-1515-03', 'unit', 'testSectionId'],
   ] as const) {
-    test(`${id} Workplan ${name}: type to search, pick, worklist loads`, async ({ page }) => {
-      await open(page, route);
-      const box = page.getByRole('combobox', { name });
-      const listCall = page.waitForResponse((r) => /\/rest\/.*[Ww]ork[Pp]lan/i.test(r.url()) && r.request().method() === 'GET', { timeout: 60_000 }).catch(() => null);
-      await checkSearch(page, box);
-      const resp = await listCall;
-      expect(resp, 'picking loads the worklist').not.toBeNull();
-      expect(resp!.status(), 'worklist request answers 200').toBe(200);
+    test(`${id} Workplan ${filter} filter: type to search, pick, worklist loads`, async ({ page }) => {
+      // The three pages became filters of Batch Workplan on 31 Dec 2026 (OGC-1807). The filters take
+      // several values, so a pick ticks the option instead of filling the box.
+      const all = await pending(page);
+      const offered = { test: all.tests, panel: all.panels, unit: all.units }[filter];
+      test.skip(offered.length === 0, `no ${filter} has pending work on this instance`);
+      await openWorkplan(page);
+      const box = filterBox(page, filter);
+      const target = offered.find((o) => fold(o.name) !== o.name.toLowerCase().trim()) ?? offered[Math.floor(offered.length / 2)];
+      const word = fold(target.name).split(/[^a-z0-9]+/).find((w) => w.length >= 4) ?? fold(target.name).slice(0, 4);
+      await box.click();
+      await box.fill('zzqxjw');
+      await expect.poll(() => options(page, box), { message: 'a query nothing matches offers nothing' }).toEqual([]);
+      await box.fill(word.slice(0, 4).toUpperCase());
+      await expect.poll(async () => (await options(page, box)).map(fold), { message: `"${word.slice(0, 4).toUpperCase()}" finds ${target.name}` }).toContain(fold(target.name));
+      await page.keyboard.press('Escape');
+      const asked = await chooseFilter(page, filter, param, target);
+      expect(asked.searchParams.getAll(param), 'picking loads that worklist').toEqual([target.id]);
     });
   }
 

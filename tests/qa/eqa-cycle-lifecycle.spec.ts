@@ -15,7 +15,7 @@
  *    slice cannot is whether the states actually move and the numbers actually join up.
  *
  *  - It is not a rewrite of the old distributions chain. Distributions are superseded:
- *    `EQADistributionRestController` still compiles but no screen on demo-png calls it.
+ *    `EQADistributionRestController` still compiles but no screen calls it.
  *    Cycles are the shipping concept.
  *
  * Every endpoint and body key was read off the controllers on `demo-png`. Where a name is
@@ -27,7 +27,7 @@
 import { test, expect } from '@playwright/test';
 import { apiCall, API } from '../chains/_common';
 
-const BASE = process.env.BASE ?? 'https://pngdemo.openelis-global.org';
+const BASE = process.env.BASE ?? 'https://testing.openelis-global.org';
 const EQA = `${API}/eqa`;
 const TAG = `QA_AUTO_${Date.now()}`;
 /** Unique per run within a scheme — see EQA-CY-01. */
@@ -44,6 +44,7 @@ test.describe.serial('EQA V2 cycle lifecycle', () => {
   let schemeId: number | undefined;
   let cycleId: number | undefined;
   let panelId: number | undefined;
+  let panelTestId: string | undefined;
 
   test.beforeEach(async ({ page }) => {
     await page.goto(BASE);
@@ -51,15 +52,40 @@ test.describe.serial('EQA V2 cycle lifecycle', () => {
   });
 
   test('EQA-CY-00 — a scheme exists to hang a cycle on (CANARY)', async ({ page }) => {
-    // Unmarked. pngdemo ships seeded CPHL schemes; if this instance has none, every step
+    // Unmarked. CI seeds one (ensureEqaSchemes); if this instance has none, every step
     // below would be reporting an empty fixture rather than a product behaviour.
-    const r = await apiCall<Array<{ id?: number; name?: string }>>(page, `${EQA}/programs`);
+    const r = await apiCall<Array<{ id?: number; name?: string; schemeType?: string }>>(page, `${EQA}/programs`);
     expect(r.ok, `GET /rest/eqa/programs -> ${r.status}`).toBeTruthy();
-    const schemes = Array.isArray(r.body) ? r.body : [];
-    expect(schemes.length, 'at least one EQA scheme is configured on this instance').toBeGreaterThan(0);
-    schemeId = Number(schemes[0]?.id);
+    // An IN_HOUSE scheme has its own machine (PLANNED -> SCORED -> CLOSED, EQACycleServiceImpl
+    // IN_HOUSE_EDGES), so EQA-CY-03 needs a scheme from an outside provider.
+    const schemes = (Array.isArray(r.body) ? r.body : []).filter((s) => s.schemeType !== 'IN_HOUSE');
+    expect(schemes.length, 'at least one EQA scheme that is not in-house is configured on this instance').toBeGreaterThan(0);
+
+    // EQA-CY-05 needs a test that is both assigned to the scheme (the panel endpoint answers 422
+    // "Test N is not assigned to this scheme" otherwise) and testable. Use a scheme that has one.
+    const list = <T>(body: unknown): T[] => (Array.isArray(body) ? (body as T[]) : []);
+    const testable = list<string>((await apiCall<string[]>(page, `${EQA}/testable-tests`)).body).map(String);
+    const assigned = async (id: unknown) =>
+      list<{ id?: number | string; testId?: number | string } | string>((await apiCall<unknown>(page, `${EQA}/programs/${id}/tests`)).body)
+        .map((t) => String(typeof t === 'object' ? t.testId ?? t.id : t));
+    let scheme = schemes[0];
+    for (const s of schemes) {
+      const hit = (await assigned(s.id)).find((id) => testable.includes(id));
+      if (hit) { scheme = s; panelTestId = hit; break; }
+    }
+    if (!panelTestId) {
+      // None has one: add a testable test to a QA scheme (never a lab's own), keeping what it has.
+      const own = schemes.find((s) => /^QA-EQA/.test(s.name ?? ''));
+      expect(own, 'a scheme with a testable test, or a QA-EQA scheme to add one to').toBeTruthy();
+      const ids = [...(await assigned(own!.id)), testable[0]].map(Number);
+      const put = await apiCall<unknown>(page, `${EQA}/programs/${own!.id}/tests`, { method: 'PUT', body: { testIds: ids } } as never);
+      expect(put.ok, `assign test ${testable[0]} to scheme ${own!.id} -> ${put.status}`).toBeTruthy();
+      scheme = own!;
+      panelTestId = testable[0];
+    }
+    schemeId = Number(scheme.id);
     // eslint-disable-next-line no-console
-    console.log(`[EQA cycle] scheme ${schemeId} "${schemes[0]?.name}" of ${schemes.length}`);
+    console.log(`[EQA cycle] scheme ${schemeId} "${scheme.name}" of ${schemes.length}, test ${panelTestId}`);
   });
 
   test('EQA-CY-01 — a cycle can be created against a scheme and read back (ROUND-TRIP)', async ({ page }) => {
@@ -152,11 +178,9 @@ test.describe.serial('EQA V2 cycle lifecycle', () => {
     // the controller takes `analyteId` directly, or derives it from `testId`. A test with no
     // analyte behind it is refused with "Every panel sample needs an analyte", which is why
     // /eqa/testable-tests exists — it is the set of test ids a sample can legally be built on,
-    // and the wizard offers only those. Picking from /rest/test-list instead would fail here
-    // for reasons that look like a product fault and are not.
-    const testable = await apiCall<string[]>(page, `${EQA}/testable-tests`);
-    const testId = (Array.isArray(testable.body) ? testable.body : [])[0];
-    expect(testId, 'the instance offers at least one test a panel sample can be built on').toBeTruthy();
+    // and the wizard offers only those. It must also be assigned to the scheme. EQA-CY-00 picked
+    // one that is both.
+    const testId = panelTestId;
 
     const made = await apiCall<{ id?: number; panelName?: string; samples?: unknown[] }>(page, `${EQA}/panels`, {
       method: 'POST',

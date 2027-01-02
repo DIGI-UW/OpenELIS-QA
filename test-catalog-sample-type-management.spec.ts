@@ -28,9 +28,9 @@
  * Two derived behaviors matter for the assertions below:
  *   - `abbreviation` is never supplied by the client. The backend derives it from
  *     name.slice(0, 10). Confirmed on ids 38/39/40/41.
- *   - `description` is not part of the create contract at all. Adding a `description` key to
- *     the payload is rejected with 400 HttpMessageNotReadableException. The backend stores
- *     description = name.
+ *   - `description` is optional and holds at most 40 characters; a longer one answers 400 with a
+ *     field error. Left out, the backend stores description = name. (Since OGC-1156; before that
+ *     the key was refused outright.)
  *
  * ── Divergence policy ─────────────────────────────────────────────────────────────────
  * Tests that encode behavior the FRS requires but the product does not yet deliver are marked
@@ -167,31 +167,26 @@ test.describe('Sample Type Management — create flow (OGC-296)', () => {
     await deactivate(page, created);
   });
 
-  test('ST-2b: [SPEC-DIVERGENCE — OGC-1156] the Description captured on the create form is persisted', async ({ page }) => {
-    // FRS/OGC-296: Basic Info carries "Name, description, active status", and the UI marks
-    // Description required ("Provide a description of this sample type for lab staff reference").
-    //
-    // SPEC-DIVERGENCE (OGC-1156): the create contract has no description field. Sending one is
-    // rejected 400 HttpMessageNotReadableException; omitting it stores description = name. So the
-    // text an admin types is discarded with no error. Note this is NOT purely a backend
-    // field-mapping defect as OGC-1156 currently states — the React form never sends the value
-    // either (payload carries only sampleTypeEnglishName/FrenchName/domain/active), so the fix
-    // spans both the create DTO and the form.
-    test.fail();
-
+  test('ST-2b: the Description sent on create is stored as typed (OGC-1156)', async ({ page }) => {
+    // FRS/OGC-296: Basic Info carries "Name, description, active status".
+    // FIXED OGC-1156, flipped 2027-01-02 (passes on testing); was a test.fail() tripwire. It had
+    // stayed "expected to fail" for its own reason: it sent 51 characters and the form allows 40
+    // (SampleTypeCreateForm @Size(max = 40)), so the create answered 400 however well the fix worked.
     const name = `${uniqueBase()}_DESC`;
-    const typed = 'QA probe description that must survive the round-trip';
+    const typed = `QA desc ${Date.now()}`;
 
     const create = await api(page, '/SampleTypeCreate', 'POST', createPayload(name, { description: typed }));
     expect(create.status, 'create accepts a description field').toBeLessThan(300);
 
     const created = await findByName(page, name);
-    expect(created?.description, 'description persists as typed, not overwritten with name').toBe(typed);
-
-    await deactivate(page, created);
+    try {
+      expect(created?.description, 'description persists as typed, not overwritten with name').toBe(typed);
+    } finally {
+      if (created) await deactivate(page, created);
+    }
   });
 
-  test('ST-3: [SPEC-DIVERGENCE OGC-1157] a duplicate sample type name is rejected with a validation error [FIXED OGC-1157]', async ({ page }) => {
+  test('ST-3: a duplicate sample type name is rejected with a validation error (OGC-1157)', async ({ page }) => {
     // OGC-296 AC: "Sample type names must be unique."
     //
     // SPEC-DIVERGENCE (OGC-1157): a duplicate name necessarily produces a duplicate derived

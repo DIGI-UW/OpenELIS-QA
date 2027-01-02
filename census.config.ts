@@ -13,6 +13,7 @@ export default defineConfig({
     baseURL: BASE,
     // Pinned 2026-11-17: specs read English text; an unset locale follows the machine.
     locale: 'en-US', extraHTTPHeaders: { 'Accept-Language': 'en-US' },
+    launchOptions: process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {},
     headless: true,
     ignoreHTTPSErrors: true,
   },  projects: [

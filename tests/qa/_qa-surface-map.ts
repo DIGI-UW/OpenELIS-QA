@@ -1,8 +1,8 @@
 /**
  * tests/qa/_qa-surface-map.ts
  *
- * The /qa module as it actually ships on demo-png, captured from a live census of
- * pngdemo.openelis-global.org rather than written from the source or from memory.
+ * The /qa module as it ships, captured from a live census (pngdemo, Sep 2026; rechecked on
+ * testing against develop, 2 Jan 2027) rather than written from the source or from memory.
  *
  * Why this file exists as data: the module is 22 routes across four lanes, and the thing
  * that breaks is rarely one screen — it is a lane losing its endpoint, or a route quietly
@@ -39,11 +39,11 @@ export const QA_SURFACES: QaSurface[] = [
   // ── Quality Control ────────────────────────────────────────────────────────────────
   { route: '/qa/qc/dashboard', label: 'QC Dashboard', lane: 'qc',
     calls: 'qc/dashboard/summary', heading: /Quality Control Dashboard/i,
-    tabs: ['Instruments', 'Alerts', 'Bench QC'],
-    columns: ['Instrument Name', 'Type', 'Location', 'Status', 'Analytes', 'Recent Violations'] },
+    tabs: ['Analyzers', 'Alerts', 'Bench QC'],
+    columns: ['Analyzer Name', 'Type', 'Location', 'Status', 'Analytes', 'Recent Violations'] },
   { route: '/qa/qc/alerts', label: 'QC Alerts', lane: 'qc',
     calls: 'qc/violations', heading: /Quality Control Dashboard/i,
-    tabs: ['Instruments', 'Alerts', 'Bench QC'] },
+    tabs: ['Analyzers', 'Alerts', 'Bench QC'] },
   { route: '/qa/qc/control-lots', label: 'QC Lot Management', lane: 'qc',
     calls: 'qc/control-lots', heading: null,
     columns: ['Lot Number', 'Control Material', 'Manufacturer', 'Control Level', 'Status', 'Calculation Method', 'Expiration Date'] },
@@ -57,14 +57,13 @@ export const QA_SURFACES: QaSurface[] = [
 
   // ── EQA ────────────────────────────────────────────────────────────────────────────
   { route: '/qa/eqa/management', label: 'Programs', lane: 'eqa',
-    calls: 'eqa/programs', heading: /Program Administration/i,
-    tabs: ['EQA Programs', 'System Settings'],
-    columns: ['Program Name', 'Provider', 'Scheme type', 'Enrolled Participants', 'Status'] },
+    calls: 'eqa/programs', heading: /Scheme Administration/i,
+    columns: ['Scheme Name', 'Provider', 'Scheme type', 'Enrolled Participants', 'Status'] },
   { route: '/qa/eqa/participants', label: 'Participants', lane: 'eqa',
     calls: 'eqa/programs', heading: /Participants/i },
   { route: '/qa/eqa/my-programs', label: 'My Programs', lane: 'eqa',
-    calls: 'eqa/my-programs', heading: /My EQA Programs/i,
-    columns: ['Program Name', 'Provider', 'Lab Unit(s)', 'Tests', 'Panels', 'Status'] },
+    calls: 'eqa/my-programs', heading: /My EQA Schemes/i,
+    columns: ['Scheme Name', 'Provider', 'Lab Unit(s)', 'Tests', 'Test panels', 'Status'] },
   { route: '/qa/eqa/my-cycles', label: 'My Cycles', lane: 'eqa',
     calls: 'eqa/cycles/mine', heading: /My EQA Cycles/i,
     columns: ['Scheme', 'Type', 'Cycle', 'Status', 'Deadline', 'Progress'] },
@@ -109,9 +108,10 @@ export const QA_SURFACES: QaSurface[] = [
 export const UNBUILT_ROUTES = ['/qa/qc/reagent-qc', '/qa/qc/manual-qc'];
 
 /**
- * The two screens whose page title is not a heading element.
+ * Two screens whose page title was not a heading element until the fix seen on 2 Jan 2027.
+ * QA-S-TITLE guards them.
  *
- * Both render their title through a `page-title-breadcrumb` component: a row of
+ * Both rendered their title through a `page-title-breadcrumb` component: a row of
  * `<button class="page-title-breadcrumb-link">` and `<span class="page-title-breadcrumb-current">`
  * at 28px — visually the largest text on the page and unmistakably its title — with no h1..h6
  * and no role="heading". Verified in Chrome on pngdemo, 2026-09-17.

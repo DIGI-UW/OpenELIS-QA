@@ -14,7 +14,7 @@
 import { test, expect } from '@playwright/test';
 import { QA_SURFACES, BREADCRUMB_TITLE_ROUTES } from './_qa-surface-map';
 
-const BASE = process.env.BASE ?? 'https://pngdemo.openelis-global.org';
+const BASE = process.env.BASE ?? 'https://testing.openelis-global.org';
 
 interface Visit {
   status?: number;
@@ -157,28 +157,9 @@ test.describe('QA module screens', () => {
 
   for (const route of BREADCRUMB_TITLE_ROUTES) {
     test(`QA-S-TITLE-${route.split('/').pop()} — ${route} marks its page title up as a heading (SPEC)`, async ({ page }) => {
-      test.fail(); // The title is rendered by a `page-title-breadcrumb` component as a row of
-                   // <button class="page-title-breadcrumb-link"> and
-                   // <span class="page-title-breadcrumb-current"> at 28px — visually the largest
-                   // text on the page and unmistakably its title — with no h1..h6 and no
-                   // role="heading". The only heading in the DOM is the session-timeout modal.
-                   //
-                   // Three consequences, in the order a lab would meet them:
-                   //   1. Heading navigation, which is how screen-reader users move around a
-                   //      page, finds nothing here.
-                   //   2. On /qa/qc/rule-config the outline starts at <h4> "Configured Rule
-                   //      Sets" with nothing above it — a heading-order break as well as a
-                   //      missing one.
-                   //   3. There is no fallback: document.title is "OpenELIS" on every route, so
-                   //      the page has no programmatic name at all.
-                   //
-                   // WCAG 1.3.1 Info and Relationships (A): a visual heading has to be marked up
-                   // as one. The other twenty /qa screens already do it — /qa/eqa/management has
-                   // <h2>Program Administration</h2> with <h4> sections beneath — so this is one
-                   // component out of step, not a module-wide pattern.
-                   //
-                   // It also duplicates the real Carbon <nav class="cds--breadcrumb"> directly
-                   // above it, so the fix can be as small as making the current segment an <h1>.
+      // FIXED, flipped 2027-01-02 (passes on testing); was a test.fail() tripwire. Both screens
+      // painted their title at 28px as a row of buttons with no heading element, so heading
+      // navigation found nothing (WCAG 1.3.1).
       const r = await visit(page, route);
 
       // Assert the SPEC, and say what was actually painted, so a failure reads as evidence.

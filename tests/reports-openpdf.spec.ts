@@ -59,7 +59,8 @@ test.beforeAll(async ({ browser }, testInfo) => {
 // with dashes added), the results table, "End of report", the legend and a footer
 // "Version n · Issued <date> <lab number> · <patient id> Page n of N".
 const bare = (s: string) => s.replace(/[\s-]/g, '');
-const NOTICE = /^Results: (final|partial) report$/;
+// US English reads "preliminary report" and "Specimen rejected" since the 31 Dec 2026 Transifex update.
+const NOTICE = /^Results: (final|amended|partial|preliminary) report$/;
 const LEGEND = /Legend: ↑ H above normal ↓ L below normal/;
 
 /** Index of the details line that carries this order's lab number. */
@@ -142,7 +143,7 @@ test.describe('Patient Status Report (PatientResultsPdf)', () => {
     expect(row('Amylase'), 'Amylase 600 above 1-486: flag H').toMatch(/ 600 ↑ H 1-486 U[Il]\/[lL] /);
     expect(row('GPT/ALAT'), 'GPT 25 in 7-40: no flag').toMatch(/ 25 7-40 U[Il]\/[lL] /);
     expect(noticeFor(doc, seed.complete), 'every test validated').toBe('Results: final report');
-    expect(noticeFor(doc, seed.partial), 'one test never resulted').toBe('Results: partial report');
+    expect(noticeFor(doc, seed.partial), 'one test never resulted').toMatch(/^Results: (partial|preliminary) report$/);
     expect(orderBlock(doc, seed.partial).join('\n'), 'the unresulted test is listed In progress').toMatch(/HDL cholesterol.*In progress/i);
     expect(doc.pages.at(-1)!.lines.join('\n'), 'legend at the foot').toMatch(LEGEND);
     expect(a.join('\n'), 'validated and released by').toMatch(/VALIDATED AND RELEASED BY/);
@@ -153,7 +154,7 @@ test.describe('Patient Status Report (PatientResultsPdf)', () => {
     const w = orderBlock(doc, seed.awaiting).join('\n');
     expect(w, 'awaiting validation is shown as such').toMatch(/Amylase \(Serum\).*Awaiting validation/);
     expect(w, 'the entered value 30 is not released on the report').not.toMatch(/Amylase \(Serum\)( †)? 1 30\b/);
-    expect(orderBlock(doc, seed.rejected).join('\n'), 'rejected sample').toMatch(/Sample rejected/);
+    expect(orderBlock(doc, seed.rejected).join('\n'), 'rejected sample').toMatch(/(Sample|Specimen) rejected/);
   });
 
   test('TC-RPTPDF-04 every page names the patient and order it belongs to', async ({ page }) => {
@@ -346,54 +347,8 @@ test.describe('Aggregate reports (IndicatorReport, StatisticsReport, ValidationB
   });
 });
 
-// ------------------------------------------------------------ workplans
-test.describe('Printed workplans (WorkplanPdf)', () => {
-  async function printWorkplan(page: Page, route: string, value: string): Promise<PdfDoc & { sentLabs: string[] }> {
-    await page.goto(route);
-    // By Test and By Unit are searchable lists since OGC-1515 (#4922) (#workplan-test, #workplan-unit).
-    const unitScreen = /ByTestSection/i.test(route);
-    await pickId(page.locator(unitScreen ? '#workplan-unit' : '#workplan-test'), value,
-      unitScreen ? '/rest/user-test-sections/Results' : '/rest/test-list');
-    const print = page.locator('#print-top');
-    await expect(print, 'the workplan lists tests and offers Print').toBeVisible({ timeout: 60_000 });
-    const resp = page.waitForResponse((x) => x.url().includes('PrintWorkplanReport'), { timeout: 120_000 });
-    await print.click();
-    const sent = await resp;
-    // The page reads the PDF as a blob, so Playwright reports an empty body: send the same POST again.
-    const again = await page.evaluate(async ({ url, data }) => {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': localStorage.getItem('CSRF') || '' }, body: data });
-      const b = new Uint8Array(await res.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
-      return { status: res.status, b64: btoa(s) };
-    }, { url: sent.url(), data: sent.request().postData() || '' });
-    expect(again.status, 'PrintWorkplanReport answers 200').toBe(200);
-    const { readPdf, isPdf } = await import('../helpers/report-pdf.js');
-    const buf = Buffer.from(again.b64, 'base64');
-    expect(isPdf(buf), 'a PDF').toBe(true);
-    for (const p of page.context().pages()) if (p !== page) await p.close().catch(() => {});
-    const sentLabs = ((JSON.parse(sent.request().postData() || '{}').workplanTests ?? []) as any[])
-      .filter((t) => !t.notIncludedInWorkplan).map((t) => String(t.accessionNumber));
-    return { ...(await readPdf(buf)), sentLabs };
-  }
-
-  test('TC-RPTPDF-30 Workplan by unit prints the unit and every row the screen listed', async ({ page }) => {
-    const doc = await printWorkplan(page, '/WorkPlanByTestSection?type=', '56');
-    expect(doc.pages[0].lines[0], 'title').toBe('Work plan: Biochemistry');
-    expect(doc.sentLabs.length, 'the screen listed tests to print').toBeGreaterThan(0);
-    const missing = [...new Set(doc.sentLabs)].filter((lab) => !doc.text.includes(lab));
-    expect(missing, 'every lab number the screen listed is on the printed sheet').toEqual([]);
-    for (const p of doc.pages.slice(1)) expect(p.lines.join('\n'), 'title repeats on every page').toMatch(/Work plan: Biochemistry/);
-  });
-
-  test('TC-RPTPDF-31 Workplan by test prints which test it is for', async ({ page }) => {
-    // FLIP-WHEN-FIXED (not from the port). Observed 2026-10-08: the title is "Work plan:"
-    // with nothing after it, and the by-test sheet has no test column, so the printout
-    // does not say which test it is. The screen sends the test id as testSectionId and
-    // an empty testTypeID; PrintWorkplanReportRestController names the plan from testTypeID.
-    test.fail();
-    const doc = await printWorkplan(page, '/WorkPlanByTest?type=test', TEST_IDS.Glucose);
-    expect(doc.pages[0].lines[0], 'title names the test').toMatch(/^Work plan: \S+/);
-  });
-});
+// Workplans no longer print through WorkplanPdf: TC-RPTPDF-30 and 31 were retired with the legacy
+// pages (OGC-1807). Print list is checked by TC-WPP-10 in tests/workplan.spec.ts.
 
 // ------------------------------------------------------------ cold storage
 test.describe('Cold storage temperature log (FreezerTemperatureReportPdf)', () => {
@@ -438,32 +393,20 @@ test.describe('Cold storage temperature log (FreezerTemperatureReportPdf)', () =
 });
 
 // ------------------------------------------------------------ site settings
-test.describe('Printed Reports Configuration: paper size and page numbers', () => {
+test.describe('Report Management print defaults: paper size and page numbers', () => {
   async function setConfig(page: Page, name: 'reportPaperSize' | 'reportPageNumbers', value: string) {
-    await page.goto('/MasterListsPage/PrintedReportsConfigurationMenu', { waitUntil: 'domcontentloaded' });
-    // The table shows each setting's label, not its key, since #5481 (Dec 2026).
-    const label = { reportPaperSize: /paper size/i, reportPageNumbers: /page numbers on reports/i }[name];
-    const row = page.locator('tr').filter({ has: page.getByRole('cell', { name: label }) }).first();
-    await expect(row, `${name} is listed`).toBeVisible({ timeout: 30_000 });
-    const modify = page.getByRole('button', { name: /Modify/i }).first();
-    const save = page.getByRole('button', { name: /^Save$/i }).first();
-    // same two-stage form as ci-fixtures ensureEqaEnabled: the row radio is a hidden input
-    await expect(async () => {
-      await row.locator('input[type=radio]').first().evaluate((el) => (el as HTMLInputElement).click());
-      await expect(modify).toBeEnabled({ timeout: 3_000 });
-      await modify.click({ timeout: 5_000 });
-      await expect(save).toBeVisible({ timeout: 5_000 });
-    }, `Modify on ${name} opens its form`).toPass({ timeout: 45_000 });
-    if (name === 'reportPaperSize') {
-      // Carbon Dropdown toggle (downshift); its text is the current value
-      await page.locator('main button[id$="-toggle-button"]').first().click();
-      await page.getByRole('option', { name: value }).click();
-    } else {
-      await page.locator(`input[type=radio][value="${value}"]`).first().check({ force: true });
+    // Print defaults moved to Report Management, and the old page redirects there, on 31 Dec 2026
+    // (OGC-1111, develop #5952, #5999).
+    await page.goto('/MasterListsPage/reportManagement', { waitUntil: 'domcontentloaded' });
+    const box = page.locator(name === 'reportPaperSize' ? `#report-paper-size-${value}` : '#report-page-numbers');
+    await expect(box, `${name} is on the page`).toBeAttached({ timeout: 30_000 });
+    const isSet = name === 'reportPaperSize' ? await box.isChecked() : (await box.getAttribute('aria-checked')) === value;
+    if (!isSet) {
+      await page.locator(`label[for="${await box.getAttribute('id')}"]`).first().click();
+      const resp = page.waitForResponse((x) => x.url().includes('/rest/PrintedReportsConfiguration?ID=') && x.request().method() === 'POST', { timeout: 20_000 });
+      await page.getByRole('button', { name: 'Save', exact: true }).click();
+      expect((await resp).status(), `${name}=${value} saves`).toBeLessThan(300);
     }
-    const resp = page.waitForResponse((x) => x.url().includes('PrintedReportsConfiguration') && x.request().method() === 'POST', { timeout: 20_000 });
-    await save.click();
-    expect((await resp).status(), `${name}=${value} saves`).toBeLessThan(300);
     const list = await page.evaluate(async (api) => (await fetch(`${api}/PrintedReportsConfigurationMenu`)).json(), API);
     expect((list.menuList ?? []).find((x: any) => x.name === name)?.value, `${name} reads back`).toBe(value);
   }
@@ -475,19 +418,20 @@ test.describe('Printed Reports Configuration: paper size and page numbers', () =
     const was = (n: string) => String((before.menuList ?? []).find((x: any) => x.name === n)?.value ?? '');
     const paper = was('reportPaperSize') || 'A4';
     const numbers = was('reportPageNumbers') || 'false';
+    // Orders of its own: one an earlier case already printed comes back on the paper it was first
+    // printed on (seen on testing, 2 Jan 2027: A4 after the switch to Letter).
+    const own = await seedReportData(page);
     await setConfig(page, 'reportPaperSize', 'Letter');
     try {
       await setConfig(page, 'reportPageNumbers', 'true');
-      const doc = await patientReport(page, seed.complete, seed.ordered);
+      const doc = await patientReport(page, own.complete, own.ordered);
       // The V1 report numbers each order's pages on their own ("Page 1 of 1" per order).
       doc.pages.forEach((p, i) => expect(p.lines.join('\n'), `patient report page ${i + 1} is numbered`).toMatch(/Page \d+ of \d+/));
-      expect(labLineAt(doc.pages[0].lines, seed.complete), 'on Letter the lab number fits on one line').not.toBe(-1);
-      const act = await dateReport(page, '/Report?type=indicator&report=activityReportByTestSection', seed.date, seed.date, '56');
+      expect(labLineAt(doc.pages[0].lines, own.complete), 'on Letter the lab number fits on one line').not.toBe(-1);
+      const act = await dateReport(page, '/Report?type=indicator&report=activityReportByTestSection', own.date, own.date, '56');
       const ap = act.r.pdf!.pages;
       expect([ap[0].width, ap[0].height].sort((a, b) => a - b), 'activity report on Letter (landscape)').toEqual([612, 792]);
       expect(ap.at(-1)!.lines.join('\n'), 'last page reads Page N of N').toMatch(new RegExp(`Page ${ap.length} of ${ap.length}`));
-      // Last, so the checks above still run: on testing a362f638 (16 Dec 2026) the V1 patient report
-      // stays A4 with reportPaperSize=Letter (lead in ci-known-reds.json).
       for (const p of doc.pages) expect([p.width, p.height], 'patient report on Letter portrait').toEqual([612, 792]);
     } finally {
       await setConfig(page, 'reportPageNumbers', numbers).catch(() => {});

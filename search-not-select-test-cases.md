@@ -11,7 +11,7 @@ Every sweep row is a guard since 4 Nov (parts 1 and 2 on testing). The searchabl
 | TC-H12-G01 | Tests and panels have a search box | Batch Order Entry | Guard | |
 | TC-H12-G02 | Test and panel search on the new-sample section | Modify Order | Guard | |
 | TC-H12-01 | Adding a test to the existing sample has a search; list alphabetical | Modify Order | Guard | OGC-1514 |
-| TC-H12-02 | Test list is searchable | Workplan by test | Guard (4 Nov) | OGC-1515 part 1 |
+| TC-H12-02 | Test list is searchable | Batch Workplan (Workplan by test until OGC-1807) | Guard (4 Nov) | OGC-1515 part 1 |
 | TC-H12-03 | Search By is searchable | Activity report by test | Guard (4 Nov) | OGC-1515 part 1 |
 | TC-H12-04 | Tests and panels for a sample type are searchable | Print Barcode (pre-print) | Guard (4 Nov) | OGC-1515 part 2 |
 | TC-H12-05 | Sample type and tests are searchable | Batch test reassignment | Guard (4 Nov) | OGC-1515 part 1 |
@@ -26,9 +26,9 @@ Every sweep row is a guard since 4 Nov (parts 1 and 2 on testing). The searchabl
 | TC-H12-12b | Settings table is searchable | Result Configuration | Guard (4 Nov) | OGC-1515 part 2 |
 | TC-H12-12c | Settings table is searchable | Sample Entry Configuration | Guard (4 Nov) | OGC-1515 part 2 |
 | TC-H12-12d | Log is searchable | QMS e-signature log | Guard (4 Nov) | OGC-1515 part 2 |
-| TC-1515-01 | Test Type: narrows ignoring case and accents, no match leaves nothing, pick loads the worklist | Workplan by test | Guard | OGC-1515 part 1 |
-| TC-1515-02 | Panel Type: as above | Workplan by panel | Guard | OGC-1515 part 1 |
-| TC-1515-03 | Unit Type: as above | Workplan by test section | Guard | OGC-1515 part 1 |
+| TC-1515-01 | Test Type: narrows ignoring case and accents, no match leaves nothing, pick narrows the worklist | Batch Workplan, Test filter | Guard | OGC-1515 part 1 |
+| TC-1515-02 | Panel Type: as above | Batch Workplan, Panel filter | Guard | OGC-1515 part 1 |
+| TC-1515-03 | Unit Type: as above | Batch Workplan, Lab unit filter | Guard | OGC-1515 part 1 |
 | TC-1515-04 | Search By is searchable; the by-test report prints a PDF (was 500 for every test) | Activity report by test | Guard | OGC-1515 part 1 |
 | TC-1515-05 | Search By is searchable; the report prints a PDF | Activity report by panel | Guard | OGC-1515 part 1 |
 | TC-1515-06 | Search By is searchable; the report prints a PDF | Activity report by test section | Guard | OGC-1515 part 1 |

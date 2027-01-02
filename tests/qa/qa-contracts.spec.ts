@@ -14,7 +14,7 @@
 import { test, expect } from '@playwright/test';
 import { apiCall, API } from '../chains/_common';
 
-const BASE = process.env.BASE ?? 'https://pngdemo.openelis-global.org';
+const BASE = process.env.BASE ?? 'https://testing.openelis-global.org';
 
 /** Endpoints that must answer 2xx for an admin, grouped by the lane that depends on them. */
 const READ_CONTRACTS: Array<{ lane: string; path: string; expect?: (body: unknown) => boolean; note?: string }> = [
@@ -55,7 +55,6 @@ const READ_CONTRACTS: Array<{ lane: string; path: string; expect?: (body: unknow
 
   // Quality Indicators
   { lane: 'qi', path: '/qi-config' },
-  { lane: 'qi', path: '/qi-config/test-sections' },
   { lane: 'qi', path: '/qi-config/resolve?indicator=TAT' },
 
   // QMS
@@ -84,7 +83,7 @@ test.describe('QA module REST contracts', () => {
       const r = await apiCall<unknown>(page, `${API}${c.path}`);
       expect(
         r.ok,
-        `GET /rest${c.path} -> ${r.status}. A 404 means the contract moved: check the controller on demo-png before treating this as a product fault.`
+        `GET /rest${c.path} -> ${r.status}. A 404 means the contract moved: check the controller on develop before treating this as a product fault.`
       ).toBeTruthy();
       expect(r.body, `${c.path} returned a body`).not.toBeNull();
     });

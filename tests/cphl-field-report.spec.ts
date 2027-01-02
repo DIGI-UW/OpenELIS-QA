@@ -345,7 +345,7 @@ test.describe('Results entry Method list (OGC-1614)', () => {
     expect(opts.length, 'at least one method').toBeGreaterThan(0);
   });
 
-  test('TC-CPHL-31: the Method list offers the test\'s linked active methods, A to Z', async ({ page }) => {
+  test('TC-CPHL-31: the Method list offers the test\'s linked active methods and the manual method, A to Z', async ({ page }) => {
     // Was a tripwire for OGC-1614 (whole dictionary in id order, inactive CULTURE included, 9 Nov).
     // Fixed by #5007; guard since 10 Nov 2026 on testing cb17cfcb. The row first shows the full
     // list and then the test's own methods, so the options are polled until they settle.
@@ -355,6 +355,9 @@ test.describe('Results entry Method list (OGC-1614)', () => {
     const want = linked.filter((l: any) => !inactiveIds.has(String(l.methodId))).map((l: any) => String(l.methodName))
       .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
     expect(want.length, 'Creatinine has an active linked method').toBeGreaterThan(0);
+    // Since #5742 (#3481, 30 Dec 2026) the manual method is always offered beside the linked ones.
+    if (!want.includes('MANUAL')) want.push('MANUAL');
+    want.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
     await methodOptions(page);
     await expect.poll(async () => (await page.locator('select[id^="method-"]').first().locator('option').allInnerTexts())
       .map((t) => t.trim()).filter(Boolean), { timeout: 15_000, message: 'the linked active methods, A to Z' }).toEqual(want);

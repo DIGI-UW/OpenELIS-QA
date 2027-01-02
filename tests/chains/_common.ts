@@ -845,10 +845,9 @@ export async function getSampleItems(page: import('@playwright/test').Page, acce
 // =============================================================================
 
 // --- Chain T — Workplan (by test / panel / unit / priority) ----------------
-export const WORKPLAN_BY_TEST = (testId: string | number) => `${API}/WorkPlanByTest?test_id=${testId}`;
-export const WORKPLAN_BY_PANEL = (panelId: string | number) => `${API}/WorkPlanByPanel?panel_id=${panelId}`;
-export const WORKPLAN_BY_TESTSECTION = (sectionId: string | number) => `${API}/WorkPlanByTestSection?test_section_id=${sectionId}`;
-export const WORKPLAN_BY_PRIORITY = (priority: string) => `${API}/WorkPlanByPriority?priority=${encodeURIComponent(priority)}`;
+// Pending Tests of Batch Workplan; the WorkPlanBy* endpoints were retired 31 Dec 2026 (OGC-1807).
+export const WORKPLAN_BY_TESTSECTION = (sectionId: string | number) => `${API}/batch-workplans/pending-tests/page?page=1&pageSize=100&testSectionId=${sectionId}`;
+export const WORKPLAN_BY_PRIORITY = (priority: string) => `${API}/batch-workplans/pending-tests/page?page=1&pageSize=100&priority=${encodeURIComponent(priority)}`;
 export const DISPLAYLIST_ALL_TESTS = `${API}/displayList/ALL_TESTS`;
 export const DISPLAYLIST_PANELS = `${API}/displayList/PANELS`;
 export const DISPLAYLIST_ORDER_PRIORITY = `${API}/displayList/ORDER_PRIORITY`;

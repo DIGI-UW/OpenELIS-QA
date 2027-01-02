@@ -174,7 +174,7 @@ test.describe('H12 search, not manual select', () => {
 
   // guard: true = fixed and held. false = a tripwire (test.fail) until its fix is on testing.
   const SWEEP: { id: string; route: string | (() => Promise<string>) | null; menuNeedle?: string; prep?: (p: Page) => Promise<void>; ticket: string; guard: boolean }[] = [
-    { id: 'TC-H12-02', route: '/WorkPlanByTest', ticket: 'OGC-1515 row 2 (Test, 170)', guard: true },
+    { id: 'TC-H12-02', route: '/Workplan', ticket: 'OGC-1515 row 2 (workplan filters; the By Test page until OGC-1807)', guard: true },
     { id: 'TC-H12-03', route: null, menuNeedle: 'report=activityReportByTest', ticket: 'OGC-1515 row 3 (Search By, 170)', guard: true },
     { id: 'TC-H12-04', route: '/PrintBarcode', prep: (p) => pickCombo(p, 'Sample Type', 'Serum'), ticket: 'OGC-1515 row 4 (tests 25 for Serum)', guard: true },
     { id: 'TC-H12-05', route: '/MasterListsPage/batchTestReassignment', prep: (p) => pickCombo(p, 'Sample Type', 'Serum'), ticket: 'OGC-1515 row 5 (Sample Type 19, Test 26)', guard: true },
