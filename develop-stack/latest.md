@@ -1,10 +1,10 @@
-# develop-stack: develop `d9172947`
+# develop-stack: develop `09623985`
 
-fix(amr): the patient report names only the agents a reference laboratory tested (OGC-1741) (#6105)
+fix(microbiology): case fixes for nonconformance, lost status, critical calls, AST start and reports (#6113)
 
-Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/53202924956 · TZ UTC · 2027-01-01T23:39:32.485Z
+Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/53249536913 · TZ UTC · 2027-01-02T06:43:41.372Z
 
-**50 NEW FAILURE(S)**: 81 failing = 31 known + 50 new; 2 known reds now pass.
+**50 NEW FAILURE(S)**: 81 failing = 31 known + 50 new; 1 known reds now pass.
 
 | suite | passed | failing | new | known reds now passing | minutes | helper waits over 5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,19 +13,19 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/53202924956 · TZ UTC �
 | cfg | 3 | 0 | 0 | 0 | 1 | 0 |
 | deep | 7 | 0 | 0 | 0 | 3 | 0 |
 | disc | 1 | 0 | 0 | 0 | 1 | 0 |
-| e2e | 18 | 0 | 0 | 0 | 4 | 0 |
+| e2e | 18 | 0 | 0 | 0 | 5 | 0 |
 | envseed | 3 | 0 | 0 | 0 | 0 | 0 |
 | eqa | 3 | 0 | 0 | 0 | 0 | 0 |
 | guards | 19 | 0 | 0 | 0 | 4 | 0 |
 | lp | 10 | 0 | 0 | 0 | 3 | 0 |
 | modify-order | 7 | 0 | 0 | 0 | 1 | 0 |
-| modules | 1325 | 65 | 44 | 2 | 115 | 8 |
+| modules | 1324 | 65 | 44 | 1 | 114 | 8 |
 | multicomponent | 3 | 0 | 0 | 0 | 0 | 0 |
 | ogc1192 | 9 | 0 | 0 | 0 | 0 | 0 |
 | panel-leak | 5 | 0 | 0 | 0 | 0 | 0 |
 | personas-admin | 16 | 0 | 0 | 0 | 0 | 0 |
 | personas-roles | 16 | 0 | 0 | 0 | 1 | 0 |
-| pr3987 | 10 | 0 | 0 | 0 | 1 | 0 |
+| pr3987 | 10 | 0 | 0 | 0 | 0 | 0 |
 | preflight | 4 | 0 | 0 | 0 | 0 | 0 |
 | probe-combo | 3 | 0 | 0 | 0 | 0 | 0 |
 | rbac | 57 | 0 | 0 | 0 | 4 | 0 |
@@ -39,20 +39,21 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/53202924956 · TZ UTC �
 
 ## Slowest tests
 
-- 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-03: the session ends while editing basic-info: Save is not shown as saved, nothing is written, and the typing is not thrown away`
 - 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-04: the session ends while editing sample-results: Save is not shown as saved, nothing is written, and the typing is not thrown away`
 - 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-05: the session ends while editing storage: Save is not shown as saved, nothing is written, and the typing is not thrown away`
-- 430 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
-- 306 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
+- 540 s `all-tc|test-catalog|test-catalog-chaos-access.spec.ts|Test Catalog chaos: permissions and session (TC-CX-PS) > TC-CX-PS-03: the session ends while editing basic-info: Save is not shown as saved, nothing is written, and the typing is not thrown away`
+- 432 s `modules|modules|tests/ux-heuristics-sweep.spec.ts|TC-HEUR-00: heuristic pass over every menu page`
 - 213 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-01: no page in the menu shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
 - 200 s `modules|modules|tests/a11y-control-names.spec.ts|TC-AXE-03: every visible form control on every menu page has an accessible name`
+- 200 s `all-tc|test-catalog|test-catalog-lab-unit-management-write.spec.ts|Lab Unit Management — write paths (OGC-189, PR #4121) > LU-W-5: Basic Info save round-trips the name, the French name, the Active toggle and a truncated description`
 - 129 s `modules|modules|tests/ui-text-sweep.spec.ts|TC-UIX-02: no Admin page shows [object Object], NaN, undefined, raw i18n keys or a server error, or gets a 5xx while loading`
-- 76 s `modules|modules|tests/result-alerts.spec.ts|Alerts and notices a released result sends (TC-RALERT) > TC-RALERT-07: a patient gets one ready notice, after the last test is released; one with no email is recorded as Skipped`
-- 64 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 93 s `modules|modules|tests/order-entry-v4-handoff.spec.ts|R-NET network resilience > TC-OEV4-NET-02 a 60 s outage shows Reconnecting and recovers, with no dead-end modal (R-NET-1, M12, was TC-NET-02)`
+- 75 s `modules|modules|tests/result-alerts.spec.ts|Alerts and notices a released result sends (TC-RALERT) > TC-RALERT-07: a patient gets one ready notice, after the last test is released; one with no email is recorded as Skipped`
 
 ## New failures (50)
 
 - `modules|modules|tests/cphl-field-report.spec.ts|Results entry Method list (OGC-1614) > TC-CPHL-31: the Method list offers the test's linked active methods, A to Z`
+- `modules|modules|tests/dashboard.spec.ts|Suite DASH-DEEP — Dashboard API Deep Validation (TC-DASH-DEEP) > TC-DASH-DEEP-03: Dashboard KPI values are numeric (non-negative)`
 - `modules|modules|tests/deep-endpoint-testing.spec.ts|Deep GET Endpoint Structure (Phase 31) > TC-DEEP-02: WorkPlanByTest returns form with testTypes`
 - `modules|modules|tests/deep-endpoint-testing.spec.ts|Deep GET Endpoint Structure (Phase 31) > TC-DEEP-03: WorkPlanByPanel returns form with panelTypes`
 - `modules|modules|tests/deep-endpoint-testing.spec.ts|Parameterized GET Tests (Phase 31) > TC-DEEP-12: WorkPlanByTest accepts ?type=Hematology parameter`
@@ -67,7 +68,6 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/53202924956 · TZ UTC �
 - `modules|modules|tests/reflex-refusal-and-section-category.spec.ts|Reflex rule refusals (TC-RFXV) > TC-RFXV-02: the reflex editor shows the reason a rule was refused`
 - `modules|modules|tests/reports-openpdf.spec.ts|Patient Status Report (PatientResultsPdf) > TC-RPTPDF-02 results, flags, ranges and units print as stored; Complete vs Partial per order`
 - `modules|modules|tests/reports-openpdf.spec.ts|Patient Status Report (PatientResultsPdf) > TC-RPTPDF-03 unvalidated results are not printed; a rejected sample says so`
-- `modules|modules|tests/reports-openpdf.spec.ts|Aggregate reports (IndicatorReport, StatisticsReport, ValidationBacklogReport) > TC-RPTPDF-20 Statistics Report counts this month's validated tests, on the next paper size up`
 - `modules|modules|tests/reports-openpdf.spec.ts|Printed workplans (WorkplanPdf) > TC-RPTPDF-30 Workplan by unit prints the unit and every row the screen listed`
 - `modules|modules|tests/reports-openpdf.spec.ts|Printed Reports Configuration: paper size and page numbers > TC-RPTPDF-50 Letter with page numbers: the reports follow the setting, then the saved settings come back`
 - `modules|modules|tests/result-alerts.spec.ts|Alerts and notices a released result sends (TC-RALERT) > TC-RALERT-07: a patient gets one ready notice, after the last test is released; one with no email is recorded as Skipped`
@@ -103,9 +103,8 @@ Run: https://github.com/DIGI-UW/OpenELIS-QA/actions/runs/53202924956 · TZ UTC �
 - `workplan|workplan|tests/workplan-by-unit-crash.spec.ts|TC-WP-UNIT — Workplan By Unit > TC-WP-UNIT-1: every unit in the picker answers without a 5xx`
 - `workplan|workplan|tests/workplan-by-unit-crash.spec.ts|TC-WP-UNIT — Workplan By Unit > TC-WP-UNIT-2: a 5xx on the workplan query must not unmount the app`
 
-## Known reds now passing (remove from ci-known-reds.json, check the ticket) (2)
+## Known reds now passing (remove from ci-known-reds.json, check the ticket) (1)
 
-- `modules|modules|tests/pathology-workflow.spec.ts|Pathology workflow (TC-PATHW) > TC-IHCW-06: an empty IHC case cannot be saved as Completed`
 - `modules|modules|tests/programs-admin.spec.ts|Programs admin (TC-PRGW) > TC-PRGW-03: Order Programs lists each order once`
 
 ## Known reds by ticket
